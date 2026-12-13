@@ -1,0 +1,1079 @@
+[
+  {
+    "index": 5,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
+    "identity": [
+      73946,
+      "Mühendislik",
+      "Cornell University · QS 16 · Engineering / Arts and Sciences (2026-27)"
+    ]
+  },
+  {
+    "index": 6,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      72500,
+      "Mühendislik",
+      "Yale University · QS 16 · Yale College genel tarife (2026-27)"
+    ]
+  },
+  {
+    "index": 8,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      75960,
+      "Mühendislik",
+      "University of Chicago · QS 24 · College genel tarife (2026-27)"
+    ]
+  },
+  {
+    "index": 10,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      12537,
+      "Mühendislik",
+      "Yonsei University · QS 42 · Underwood International College Integrated Science and Engineering — Nano Science and Engineering (2026, ilk yıl)"
+    ]
+  },
+  {
+    "index": 12,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.engineering.columbia.edu/admissions-aid/undergraduate-admissions",
+    "identity": [
+      72800,
+      "Mühendislik",
+      "Columbia University · QS 43 · Columbia College / Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 17,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      73740,
+      "Mühendislik",
+      "Duke University · QS 70 · Pratt Engineering / Trinity Arts & Sciences (2026-27)"
+    ]
+  },
+  {
+    "index": 20,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      10248,
+      "Mühendislik",
+      "Sungkyunkwan University (SKKU) · QS 108 · Computer Science and Engineering — English Track (2026 tarife (2027 giriş kılavuzu))"
+    ]
+  },
+  {
+    "index": 24,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/4bad55cf33436519f06a243547ec2a6e.pdf#page=7",
+    "identity": [
+      10502,
+      "Mühendislik",
+      "Hanyang University · QS 155 · Data Science — English Track, Seoul (2026 tarife (2027 bahar kılavuzu))"
+    ]
+  },
+  {
+    "index": 28,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://uclouvain.be/prog-2026-fsa1ba-cond_adm",
+    "identity": [
+      5809,
+      "Mühendislik",
+      "Université catholique de Louvain (UCLouvain) · QS 196 · Standart mühendislik lisansı (2026–27)"
+    ]
+  },
+  {
+    "index": 35,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.rochester.edu/applying/international-students/",
+    "identity": [
+      71750,
+      "Mühendislik",
+      "University of Rochester · QS 251 · Arts & Sciences / Hajim Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 37,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.utp.edu.my/admissions/entry-requirements/",
+    "identity": [
+      9885,
+      "Mühendislik",
+      "Universiti Teknologi PETRONAS (UTP) · QS 261 · Chemical Engineering BEng (Mayıs 2026+)"
+    ]
+  },
+  {
+    "index": 41,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.ucsiuniversity.edu.my/programmes/bachelor-mechanical-engineering-honours",
+    "identity": [
+      6698,
+      "Mühendislik",
+      "UCSI University · QS 282 · Mechanical Engineering, ilk yıl (2026 sonu liste)"
+    ]
+  },
+  {
+    "index": 42,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      74520,
+      "Mühendislik",
+      "Georgetown University · QS 289 · Computer Science BS, College of Arts & Sciences (2026-27)"
+    ]
+  },
+  {
+    "index": 45,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      74862,
+      "Mühendislik",
+      "Tufts University · QS 338 · Arts & Sciences / Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 46,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      66312,
+      "Mühendislik",
+      "University of Miami · QS 338 · Coral Gables, 12–20 kredi tam zamanlı (2026-27)"
+    ]
+  },
+  {
+    "index": 56,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      9566,
+      "Mühendislik",
+      "Sejong University · QS 398 · Computer Science and Engineering — English Track (2026 asıl tarife (2027 başvuru kılavuzu))"
+    ]
+  },
+  {
+    "index": 59,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://shooliniuniversity.com/b-tech-cse-data-science",
+    "identity": [
+      5000,
+      "Mühendislik",
+      "Shoolini University of Biotechnology and Management Sciences · QS 452 · B.Tech. Computer Science and Engineering, Data Science (2026/27)"
+    ]
+  },
+  {
+    "index": 65,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.bc.edu/content/bc-web/admission/apply/international.html",
+    "identity": [
+      75070,
+      "Mühendislik",
+      "Boston College · QS 549 · Human-Centered Engineering BS (2026–27)"
+    ]
+  },
+  {
+    "index": 66,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.engineering.aau.ac.ae/en/admission/undergraduate/general-admission-requirements",
+    "identity": [
+      14295,
+      "Mühendislik",
+      "Al Ain University · QS 559 · BS Civil Engineering — Al Ain kampüsü (2026/27)"
+    ]
+  },
+  {
+    "index": 68,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://undergrad.admissions.rpi.edu/apply/international-applicants",
+    "identity": [
+      66300,
+      "Mühendislik",
+      "Rensselaer Polytechnic Institute · QS 581 · Mechanical Engineering BS (2026–27)"
+    ]
+  },
+  {
+    "index": 69,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admission.tulane.edu/international",
+    "identity": [
+      70622,
+      "Mühendislik",
+      "Tulane University · QS 597 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 72,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      22363,
+      "Mühendislik",
+      "Canadian University Dubai · QS 616 · BS Power and Renewable Energy Engineering (Güncel ücret sayfası; tarife 2023/24’ten itibaren)"
+    ]
+  },
+  {
+    "index": 74,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/international-first-year-students-freshmen",
+    "identity": [
+      53198,
+      "Mühendislik",
+      "Illinois Institute of Technology · QS 620 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 76,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.american.edu/admissions/international/instructions.cfm",
+    "identity": [
+      62680,
+      "Mühendislik",
+      "American University · QS 646 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 78,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      20102,
+      "Mühendislik",
+      "Applied Science University - Bahrain · QS 655 · BEng (Hons) Civil Engineering – ASU/LSBU çift diploma (2025/26 (son yayımlanan tarife))"
+    ]
+  },
+  {
+    "index": 82,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      7102,
+      "Mühendislik",
+      "Universidad de Concepción · QS 662 · Ingeniería Civil (Campus Concepción) (2026)"
+    ]
+  },
+  {
+    "index": 84,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www2.lehigh.edu/admissions/international-students",
+    "identity": [
+      69420,
+      "Mühendislik",
+      "Lehigh University · QS 670 · BS Computer Science, Rossin College (2026/27)"
+    ]
+  },
+  {
+    "index": 85,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.stevens.edu/admission-aid/undergraduate-admissions/international-students",
+    "identity": [
+      65530,
+      "Mühendislik",
+      "Stevens Institute of Technology · QS 675 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 88,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.syracuse.edu/admissions-aid/apply/international/undergraduate/credentials/",
+    "identity": [
+      69180,
+      "Mühendislik",
+      "Syracuse University · QS 731–740 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 89,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.brandeis.edu/admissions/apply/application-process/first-year.html",
+    "identity": [
+      73080,
+      "Mühendislik",
+      "Brandeis University · QS 751–760 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 90,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://drexel.edu/admissions/apply/undergrad-instructions/international-instructions",
+    "identity": [
+      63078,
+      "Mühendislik",
+      "Drexel University · QS 771–780 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 98,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.wfu.edu/become-a-deacon/international/",
+    "identity": [
+      71894,
+      "Mühendislik",
+      "Wake Forest University · QS 801–850 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 100,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.williams.edu/admission-aid/how-to-apply/first-year/",
+    "identity": [
+      76300,
+      "Mühendislik",
+      "Williams College · QS 851–900 · BA – Computer Science major (2026/27)"
+    ]
+  },
+  {
+    "index": 101,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      7108,
+      "Mühendislik",
+      "Amity University · QS 901–950 · B.Tech Computer Science & Engineering (Data Science), Noida (2026–27)"
+    ]
+  },
+  {
+    "index": 102,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://io.binus.ac.id/international-student-full-degree/requirements-for-undergraduate/",
+    "identity": [
+      12600,
+      "Mühendislik",
+      "Bina Nusantara University (BINUS) · QS 901–950 · Computer Science, BINUS International (Yayımdaki B30 yabancı tarife (Aralık 2026))"
+    ]
+  },
+  {
+    "index": 107,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.wpi.edu/admissions/undergraduate/apply/international-students",
+    "identity": [
+      63936,
+      "Mühendislik",
+      "Worcester Polytechnic Institute · QS 901–950 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 108,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://apply.yu.edu/freshman",
+    "identity": [
+      49550,
+      "Mühendislik",
+      "Yeshiva University · QS 901–950 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 109,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.clarku.edu/undergraduate-admissions/apply/international-students/",
+    "identity": [
+      62070,
+      "Mühendislik",
+      "Clark University · QS 951–1000 · BS Computer Science (2026/27)"
+    ]
+  },
+  {
+    "index": 113,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.rit.edu/admissions/first-year",
+    "identity": [
+      63508,
+      "Mühendislik",
+      "Rochester Institute of Technology (RIT) · QS 951–1000 · BS Computer Science, Rochester (2026/27)"
+    ]
+  },
+  {
+    "index": 117,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      61594,
+      "Mühendislik",
+      "Clarkson University · QS 1001–1200 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 119,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      37996,
+      "Mühendislik",
+      "Howard University · QS 1001–1200 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 123,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      58960,
+      "Mühendislik",
+      "Saint Louis University · QS 1001–1200 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 125,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      63736,
+      "Mühendislik",
+      "Southern Methodist University · QS 1001–1200 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 136,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      67756,
+      "Mühendislik",
+      "Baylor University · QS 1201–1400 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 137,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      14192,
+      "Mühendislik",
+      "Brigham Young University · QS 1201–1400 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 140,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      20286,
+      "Mühendislik",
+      "German University of Technology in Oman (GUtech) · QS 1201–1400 · BEng Mechanical Engineering (Güncel yayımlanan tarife)"
+    ]
+  },
+  {
+    "index": 142,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      56930,
+      "Mühendislik",
+      "Loyola University Chicago · QS 1201–1400 · BS in Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 145,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      59400,
+      "Mühendislik",
+      "Seattle University · QS 1201–1400 · BS in Mechanical Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 147,
+    "entryRoute": "direct",
+    "entryRouteBasis": "published-admission-note",
+    "identity": [
+      1957,
+      "Mühendislik",
+      "Telkom University · QS 1201–1400 · Electrical Engineering, International Class (Bandung) (2027 giriş dönemi)"
+    ]
+  },
+  {
+    "index": 154,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.usfca.edu/admission/undergraduate/international-first-year",
+    "identity": [
+      63880,
+      "Mühendislik",
+      "University of San Francisco · QS 1201–1400 · BS in Engineering (2026/27)"
+    ]
+  },
+  {
+    "index": 248,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.cornell.edu/how-to-apply/first-year-applicants",
+    "identity": [
+      73946,
+      "Diğer",
+      "Cornell University · QS 16 · Engineering / Arts and Sciences (2026-27)"
+    ]
+  },
+  {
+    "index": 249,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.yale.edu/international",
+    "identity": [
+      72500,
+      "Diğer",
+      "Yale University · QS 16 · Yale College genel tarife (2026-27)"
+    ]
+  },
+  {
+    "index": 251,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://collegeadmissions.uchicago.edu/apply/international-applicants/",
+    "identity": [
+      75960,
+      "Diğer",
+      "University of Chicago · QS 24 · College genel tarife (2026-27)"
+    ]
+  },
+  {
+    "index": 253,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://uic.yonsei.ac.kr/admission.php?mid=m04_02_02",
+    "identity": [
+      12537,
+      "Diğer",
+      "Yonsei University · QS 42 · Underwood International College — Economics (İngilizce) (2026, ilk yıl)"
+    ]
+  },
+  {
+    "index": 255,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://opir.columbia.edu/understanding-columbias-common-data-set",
+    "identity": [
+      72800,
+      "Diğer",
+      "Columbia University · QS 43 · Columbia College / Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 261,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.duke.edu/apply/",
+    "identity": [
+      73740,
+      "Diğer",
+      "Duke University · QS 70 · Pratt Engineering / Trinity Arts & Sciences (2026-27)"
+    ]
+  },
+  {
+    "index": 264,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://ccrf.skku.edu/oiss/admission_undergraduate.do?articleNo=227492&attachNo=204351&mode=download#page=10",
+    "identity": [
+      10885,
+      "Diğer",
+      "Sungkyunkwan University (SKKU) · QS 108 · Global Economics — English Track (2026 tarife (2027 giriş kılavuzu))"
+    ]
+  },
+  {
+    "index": 268,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://oia.hanyang.ac.kr/files/attach/filebox/2026/08/24/4bad55cf33436519f06a243547ec2a6e.pdf#page=10",
+    "identity": [
+      7965,
+      "Diğer",
+      "Hanyang University · QS 155 · International Studies — English Track, Seoul (2026 tarife (2027 bahar kılavuzu))"
+    ]
+  },
+  {
+    "index": 270,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://apply.emory.edu/apply/international",
+    "identity": [
+      70300,
+      "Diğer",
+      "Emory University · QS 183 · Emory College genel tarifesi (2026-27)"
+    ]
+  },
+  {
+    "index": 274,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.keio.ac.jp/en/admissions/faculty/examinations/pearl/",
+    "identity": [
+      6452,
+      "Diğer",
+      "Keio University · QS 213 · PEARL — B.A. Economics (İngilizce) (2027 giriş)"
+    ]
+  },
+  {
+    "index": 278,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.rochester.edu/applying/first-year-students/",
+    "identity": [
+      71750,
+      "Diğer",
+      "University of Rochester · QS 251 · Arts & Sciences / Hajim Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 279,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.aus.edu/admissions/bachelors-degrees/application-requirements",
+    "identity": [
+      30191,
+      "Diğer",
+      "American University of Sharjah · QS 258 · Finance BSBA (2026–27)"
+    ]
+  },
+  {
+    "index": 280,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.utp.edu.my/study/undergraduate/programme/bachelor-in-business-management-hons/",
+    "identity": [
+      7908,
+      "Diğer",
+      "Universiti Teknologi PETRONAS (UTP) · QS 261 · Business Management (Hons) (Mayıs 2026+)"
+    ]
+  },
+  {
+    "index": 285,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.ucsiuniversity.edu.my/node/18472",
+    "identity": [
+      7225,
+      "Diğer",
+      "UCSI University · QS 282 · Business Administration (Hons), ilk yıl (2026 sonu liste)"
+    ]
+  },
+  {
+    "index": 288,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://iadmission.khu.ac.kr/upload/contents/202602/202602201249323600.pdf#page=12",
+    "identity": [
+      7510,
+      "Diğer",
+      "Kyung Hee University · QS 309 · International Studies — English Track (2026 bahar tarifesi)"
+    ]
+  },
+  {
+    "index": 291,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admissions.tufts.edu/apply/applying-as-an-international-s/faqs/",
+    "identity": [
+      74862,
+      "Diğer",
+      "Tufts University · QS 338 · Arts & Sciences / Engineering (2026-27)"
+    ]
+  },
+  {
+    "index": 292,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://bulletin.miami.edu/general-university-information/undergraduate-policies-and-procedures/admission/undergraduate-international-admission/",
+    "identity": [
+      66312,
+      "Diğer",
+      "University of Miami · QS 338 · Coral Gables, 12–20 kredi tam zamanlı (2026-27)"
+    ]
+  },
+  {
+    "index": 293,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.adu.ac.ae/academics/program-finder/programdetail/bachelor-of-business-administration-bba",
+    "identity": [
+      14704,
+      "Diğer",
+      "Abu Dhabi University · QS 348 · Business Administration BBA (Dubai) (2026–27)"
+    ]
+  },
+  {
+    "index": 301,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://en.sejong.ac.kr/_res/sejong/eng/etc/2027_Spring_Semester_Undergraduate_Admission_Guide_for_International_Students%28eng%29_20260903.pdf#page=9",
+    "identity": [
+      7045,
+      "Diğer",
+      "Sejong University · QS 398 · Business Administration — English Track (2026 asıl tarife (2027 başvuru kılavuzu))"
+    ]
+  },
+  {
+    "index": 303,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.ie.edu/university/studies/academic-programs/bachelor-business-administration/admissions-fees/",
+    "identity": [
+      32330,
+      "Diğer",
+      "IE University · QS 446 · Business Administration BBA (2027–28)"
+    ]
+  },
+  {
+    "index": 312,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.bc.edu/content/bc-web/admission/apply.html",
+    "identity": [
+      75070,
+      "Diğer",
+      "Boston College · QS 549 · Economics BA (2026–27)"
+    ]
+  },
+  {
+    "index": 316,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://undergrad.admissions.rpi.edu/apply",
+    "identity": [
+      66300,
+      "Diğer",
+      "Rensselaer Polytechnic Institute · QS 581 · Business Analytics BS (2026–27)"
+    ]
+  },
+  {
+    "index": 317,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admission.tulane.edu/international",
+    "identity": [
+      70622,
+      "Diğer",
+      "Tulane University · QS 597 · BSM – Management (2026/27)"
+    ]
+  },
+  {
+    "index": 322,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/international-first-year-students-freshmen",
+    "identity": [
+      53198,
+      "Diğer",
+      "Illinois Institute of Technology · QS 620 · BS Business Administration (2026/27)"
+    ]
+  },
+  {
+    "index": 326,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://american.edu/admissions/international/instructions.cfm",
+    "identity": [
+      62680,
+      "Diğer",
+      "American University · QS 646 · BS Business Administration (2026/27)"
+    ]
+  },
+  {
+    "index": 331,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www2.lehigh.edu/admissions/international-students",
+    "identity": [
+      69420,
+      "Diğer",
+      "Lehigh University · QS 670 · BS Business and Economics – Management (2026/27)"
+    ]
+  },
+  {
+    "index": 332,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.stevens.edu/admission-aid/undergraduate-admissions/first-year-students",
+    "identity": [
+      65530,
+      "Diğer",
+      "Stevens Institute of Technology · QS 675 · BS Business & Technology (2026/27)"
+    ]
+  },
+  {
+    "index": 336,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.syracuse.edu/admissions-aid/apply/international/undergraduate/first-year-checklist/",
+    "identity": [
+      69180,
+      "Diğer",
+      "Syracuse University · QS 731–740 · BS Management (2026/27)"
+    ]
+  },
+  {
+    "index": 337,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.brandeis.edu/admissions/apply/application-process/",
+    "identity": [
+      73080,
+      "Diğer",
+      "Brandeis University · QS 751–760 · BA Business (2026/27)"
+    ]
+  },
+  {
+    "index": 338,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://jgu.edu.in/jgbs/admissions/bbahons",
+    "identity": [
+      5680,
+      "Diğer",
+      "O.P. Jindal Global University (JGU) · QS 751–760 · BBA (Hons.), Jindal Global Business School (Yayımdaki BBA birinci yıl tarifesi (Aralık 2026))"
+    ]
+  },
+  {
+    "index": 340,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://drexel.edu/admissions/apply/undergrad-instructions/international-instructions/transcript-requirements",
+    "identity": [
+      63078,
+      "Diğer",
+      "Drexel University · QS 771–780 · BS Business Administration – Management (2026/27)"
+    ]
+  },
+  {
+    "index": 341,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.mmu.edu.my/programmes-by-faculty-all/programmes-by-faculty-fob/bachelor-of-business-administration-hons-international-business/",
+    "identity": [
+      5919,
+      "Diğer",
+      "Multimedia University (MMU) · QS 771–780 · BBA (Honours), International Business (Ekim 2026’dan geçerli)"
+    ]
+  },
+  {
+    "index": 349,
+    "entryRoute": "prior-university",
+    "entryRouteBasis": "official-programme-prerequisites",
+    "admissionUrl": "https://bulletin.wfu.edu/undergraduate/school-business/undergraduate-business-program-admission/",
+    "identity": [
+      71894,
+      "Diğer",
+      "Wake Forest University · QS 801–850 · BS Business and Enterprise Management (2026/27)"
+    ]
+  },
+  {
+    "index": 350,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.newschool.edu/parsons/bba-design-management-curriculum/",
+    "identity": [
+      62348,
+      "Diğer",
+      "The New School, New York City and Paris · QS 851–900 · BBA Strategic Design and Management, Parsons New York (2026/27)"
+    ]
+  },
+  {
+    "index": 351,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.williams.edu/admission-aid/how-to-apply/",
+    "identity": [
+      76300,
+      "Diğer",
+      "Williams College · QS 851–900 · BA – Economics major (2026/27)"
+    ]
+  },
+  {
+    "index": 358,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.wpi.edu/admissions/undergraduate/apply/international-students",
+    "identity": [
+      63936,
+      "Diğer",
+      "Worcester Polytechnic Institute · QS 901–950 · BS Business (2026/27)"
+    ]
+  },
+  {
+    "index": 359,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://apply.yu.edu/freshman",
+    "identity": [
+      49550,
+      "Diğer",
+      "Yeshiva University · QS 901–950 · BS Finance (2026/27)"
+    ]
+  },
+  {
+    "index": 360,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.clarku.edu/undergraduate-admissions/apply/international-students/",
+    "identity": [
+      62070,
+      "Diğer",
+      "Clark University · QS 951–1000 · BS Business Administration (2026/27)"
+    ]
+  },
+  {
+    "index": 364,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.rit.edu/business/first-year-admissions",
+    "identity": [
+      63508,
+      "Diğer",
+      "Rochester Institute of Technology (RIT) · QS 951–1000 · BS Global Business Management, Rochester (2026/27)"
+    ]
+  },
+  {
+    "index": 370,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.clarkson.edu/international-admissions-requirements",
+    "identity": [
+      61594,
+      "Diğer",
+      "Clarkson University · QS 1001–1200 · BS in Business Administration (2026/27)"
+    ]
+  },
+  {
+    "index": 372,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.fordham.edu/undergraduate-admission/majors-and-minors/business-administration/",
+    "identity": [
+      68886,
+      "Diğer",
+      "Fordham University · QS 1001–1200 · BS in Business Administration (2026/27)"
+    ]
+  },
+  {
+    "index": 375,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admission.howard.edu/undergraduate/intl-first-year",
+    "identity": [
+      37996,
+      "Diğer",
+      "Howard University · QS 1001–1200 · BBA in International Business (2026/27)"
+    ]
+  },
+  {
+    "index": 380,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://enroll.slu.edu/admission/freshman/requirements.php",
+    "identity": [
+      58960,
+      "Diğer",
+      "Saint Louis University · QS 1001–1200 · BSBA in International Business (2026/27)"
+    ]
+  },
+  {
+    "index": 388,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.deusto.es/en/home/study/admissions/undergraduate/undergraduate-application-for-admission/tramite",
+    "identity": [
+      11686,
+      "Diğer",
+      "University of Deusto · QS 1001–1200 · Business Management and Administration (English) – Bilbao (2027/28)"
+    ]
+  },
+  {
+    "index": 393,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.amrita.edu/international/admissions/policies/",
+    "identity": [
+      2975,
+      "Diğer",
+      "Amrita Vishwa Vidyapeetham · QS 1201–1400 · B.Com International Finance (Mysuru) (2025–26 (yayımdaki resmî yabancı tarife))"
+    ]
+  },
+  {
+    "index": 395,
+    "entryRoute": "prior-university",
+    "entryRouteBasis": "official-programme-prerequisites",
+    "admissionUrl": "https://marriott.byu.edu/bsfin/admissions/faq/generalquestions/",
+    "identity": [
+      14192,
+      "Diğer",
+      "Brigham Young University · QS 1201–1400 · BS in Finance (2026/27)"
+    ]
+  },
+  {
+    "index": 402,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.luc.edu/undergrad/admissions/internationalstudents/",
+    "identity": [
+      56930,
+      "Diğer",
+      "Loyola University Chicago · QS 1201–1400 · BBA in International Business (2026/27)"
+    ]
+  },
+  {
+    "index": 405,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://riphah.edu.pk/programs/detail/?p=141",
+    "identity": [
+      4170,
+      "Diğer",
+      "Riphah International University · QS 1201–1400 · BS Medical Laboratory Technology (Al-Mizan, Rawalpindi) (Yayımdaki uluslararası tarife (Aralık 2026))"
+    ]
+  },
+  {
+    "index": 409,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://admission.telkomuniversity.ac.id/registration-process/",
+    "identity": [
+      1957,
+      "Diğer",
+      "Telkom University · QS 1201–1400 · ICT Business, International Class (Bandung) (2027 giriş dönemi)"
+    ]
+  },
+  {
+    "index": 417,
+    "entryRoute": "direct",
+    "entryRouteBasis": "official-admission-page",
+    "admissionUrl": "https://www.usfca.edu/admission/undergraduate/international-first-year",
+    "identity": [
+      63880,
+      "Diğer",
+      "University of San Francisco · QS 1201–1400 · BS in Business Administration (2026/27)"
+    ]
+  }
+]

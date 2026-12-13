@@ -36,7 +36,7 @@ Bu sürüm, QS 2027 ilk 1.400 bandındaki **194 yurt dışı özel üniversitesi
 
 ### Ücret kaynakları ve hekimlik emsalleri
 
-Arşivdeki **449 ücret kaydının tamamı** bir ücret kaynağına bağlıdır. **430 kayıtta ücret dönemi** belgeli, **19 kayıtta** dönem açık kalıyor. **309 kayıtta kabul bağlantısı**, **16 kayıtta açıkça belgelenen net USD tutarı** var. Ücret bağlantıları tarihsel arşivden taşındı. Tabloda kaynağı, kabul notunu, uygulanan kuru ve eksik alanları kayıt düzeyinde inceleyebilirsiniz. Burs sonrası tutarlar ayrıca gösterilir. Grafik ve emsal hesabı grafikteki yıllık fiyatı kullanır.
+Arşivdeki **449 ücret kaydının tamamı** bir ücret kaynağına bağlıdır. **430 kayıtta ücret dönemi** belgeli, **19 kayıtta** dönem açık kalıyor. **354 kayıtta kabul bağlantısı**, **16 kayıtta açıkça belgelenen net USD tutarı** var. Ücret bağlantıları tarihsel arşivden taşındı. Tabloda kaynağı, kabul notunu, uygulanan kuru ve eksik alanları kayıt düzeyinde inceleyebilirsiniz. Burs sonrası tutarlar ayrıca gösterilir. Grafik ve emsal hesabı grafikteki yıllık fiyatı kullanır.
 
 Hekimlik grafiği tıp ve diş hekimliğini **tek seride** gösterir. Emsal hesabı lise veya dengi yeterlikle giriş ve önceki üniversite eğitimiyle giriş yollarını ayrı eşler. Giriş yolu teyit edilmeyen kayıtlar emsal hesabının dışında kalır. Ülke filtresi etkindir ve bir üniversite, her giriş yolunda yıllık ücretlerinin medyanıyla bir kez hesaba girer. Ücret farkının yanında eşleşen üniversite sayısı gösterilir.
 

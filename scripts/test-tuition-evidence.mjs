@@ -17,6 +17,7 @@ test("binds source records by observation, preserving each chart value", () => {
   assert.ok(enriched.every(row => /^https?:\/\//u.test(row[5].tuition.sourceUrl)));
   assert.ok(enriched.every(row => row[5].tuition.academicYear && Number.isFinite(row[5].tuition.amount) &&
     Number.isFinite(row[5].tuition.fxUsdPerUnit)));
+  assert.ok(enriched.every(row => ["direct", "prior-university"].includes(row[5].entryRoute)));
   assert.throws(() => attachTuitionEvidence([rows[1], rows[0]], records.slice(0, 2)), /eşleşmiyor/u);
 });
 

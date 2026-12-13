@@ -259,12 +259,26 @@ def complete_metadata(tariff, rates):
     return {"entryRoute": route, "entryRouteBasis": route_basis, "tuition": metadata}
 
 
+def apply_source_updates(records):
+    path = Path(__file__).with_name("tuition-source-updates.json")
+    for update in json.loads(path.read_text()):
+        record = records[update["index"]]
+        if record["identity"] != update["identity"]:
+            raise ValueError("Verified admissions update does not match the fee observation")
+        record["entryRoute"] = update["entryRoute"]
+        record["entryRouteBasis"] = update["entryRouteBasis"]
+        tuition = record["tuition"]
+        if update.get("admissionUrl"):
+            tuition["admissionUrl"] = update["admissionUrl"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workbook", type=Path, help="Original archived workbook .xlsx")
     parser.add_argument("--fees", type=Path, default=Path("dist/fees.json"))
     parser.add_argument("--sidecar", type=Path, default=Path("dist/tuition-provenance.json"))
     parser.add_argument("--merge", action="store_true", help="Apply the cited metadata in-place to --fees")
+    parser.add_argument("--apply-updates", action="store_true", help="Refresh the sidecar with verified route sources")
     args = parser.parse_args()
 
     fee_data = json.loads(args.fees.read_text())
@@ -290,7 +304,6 @@ def main():
             "workbookSha256": hashlib.sha256(args.workbook.read_bytes()).hexdigest(),
             "records": records,
         }
-        args.sidecar.write_text(json.dumps(sidecar, ensure_ascii=False, separators=(",", ":")) + "\n")
     else:
         sidecar = json.loads(args.sidecar.read_text())
 
@@ -300,6 +313,9 @@ def main():
         for i, (row, record) in enumerate(zip(fee_data["rows"], records))
     ):
         raise ValueError("Provenance rows do not match the current fee snapshot")
+    if args.workbook is not None or args.apply_updates:
+        apply_source_updates(records)
+        args.sidecar.write_text(json.dumps(sidecar, ensure_ascii=False, separators=(",", ":")) + "\n")
     if args.merge:
         for row, record in zip(fee_data["rows"], records):
             row[5].update({name: record[name] for name in ("entryRoute", "entryRouteBasis", "tuition")})

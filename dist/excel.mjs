@@ -85,15 +85,14 @@ export function exportTables({
     if (!listOnly) for (const area of applies) row.fees[area.id].push(fee);
     schools.set(school, row);
     const comparison = benchmarks.get(record);
-    const route = applies.some(area => area.id === "medicine")
-      ? entryRouteLabels[entryRoute ?? "unknown"] ?? entryRouteLabels.unknown
-      : entryRouteLabels[entryRoute] ?? null;
+    const route = entryRouteLabels[entryRoute] ?? entryRouteLabels.unknown;
+    const period = tuition.periodStatus === "undated" ? "Dönem belirtilmemiş" : tuition.academicYear ?? details.period;
     const eligibilityStatus = tuition.admissionUrl ? "Kaynak bağlantısı var"
       : tuition.eligibilityStatus === "documented-note" ? "Arşiv notu" : "Teyit bekliyor";
     const eligibility = tuition.eligibilityStatus === "not-detailed" ? null : tuition.eligibility;
     programRows.push([
       school, country, officialRank, position, applies.map(area => area.name).join(" / "),
-      details.program, tuition.academicYear ?? details.period, fee, details.basis,
+      details.program, period, fee, details.basis,
       tuition.currency, tuition.amount, tuition.amountMax, tuition.fxUsdPerUnit, tuition.fxDate,
       tuition.netAmount, tuition.netUsd, tuition.netBasis, route, eligibility, eligibilityStatus, tuition.language,
       comparison?.peerCount, comparison?.peerMedian,

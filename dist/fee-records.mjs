@@ -42,7 +42,7 @@ function card(row, comparison) {
   const article = node("article", "");
   article.className = "fee-record";
   const program = tuition.program ?? title.split(" · ")[2];
-  article.append(node("h4", info.school), node("p", [program, tuition.academicYear].filter(Boolean).join(" · ")));
+  article.append(node("h4", info.school), node("p", [program, tuition.periodStatus === "undated" ? "Dönem belirtilmemiş" : tuition.academicYear].filter(Boolean).join(" · ")));
 
   const prices = [nativeAmount(tuition)];
   if (Number.isFinite(tuition.fxUsdPerUnit)) {
@@ -53,7 +53,7 @@ function card(row, comparison) {
   }
   if (prices.some(Boolean)) article.append(node("p", prices.filter(Boolean).join(" · ")));
 
-  const route = entryRouteLabels[info.entryRoute];
+  const route = entryRouteLabels[info.entryRoute ?? "unknown"];
   const eligibility = tuition.eligibilityStatus === "not-detailed" ? null : tuition.eligibility;
   if (route || eligibility) article.append(node("p", [route, eligibility].filter(Boolean).join(" · ")));
   if (tuition.netBasis) article.append(node("p", tuition.netBasis));
