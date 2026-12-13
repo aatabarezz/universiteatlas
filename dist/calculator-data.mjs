@@ -1,4 +1,5 @@
 import { loadRankingSnapshot, rankAt, supportedInterval } from "./ranking-data.mjs";
+import { historyForecast, overallHistory, parseHistoryRank, rankMidpoint } from "./calculator/history-model.mjs";
 
 const rorDirectory = "https://api.ror.org/v2/organizations";
 const openAlex = "https://api.openalex.org";
@@ -7,6 +8,7 @@ const windowEnd = 2025;
 const previousArticleEnd = 2024;
 const windowYears = windowEnd - windowStart + 1;
 const previousArticleYears = previousArticleEnd - windowStart + 1;
+const rankingYear = 2027;
 const resultLimit = 8;
 const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 const generic = new Set(["universite", "of", "the", "de", "la", "ve", "and", "faculty", "fakultesi"]);
@@ -49,7 +51,7 @@ function institutionDomains(school) {
   return [...new Set([school.domain, ...(school.domains ?? [])].map(domainOf).filter(Boolean))];
 }
 
-function prepareCatalog(calibration, directory, publicationSnapshot, articleWindow) {
+function prepareCatalog(calibration, directory, publicationSnapshot, articleWindow, historyModel) {
   const schools = directory.schools.map(school => ({
     school,
     keys: searchKeys(school),
@@ -57,7 +59,7 @@ function prepareCatalog(calibration, directory, publicationSnapshot, articleWind
     places: normalize([school.geography?.city, school.geography?.region, school.country].join(" ")),
     address: normalize(school.geography?.address)
   }));
-  return { ...calibration, schools, publicationSnapshot, articleWindow };
+  return { ...calibration, schools, publicationSnapshot, articleWindow, historyModel };
 }
 
 async function loadTable(name, optional = false) {
@@ -69,7 +71,8 @@ async function loadTable(name, optional = false) {
 
 export function loadCatalog() {
   const tables = ["institutions", "articles"];
-  catalogRequest ??= Promise.all([loadRankingSnapshot(), ...tables.map(name => loadTable(name)), loadTable("article-window", true)])
+  catalogRequest ??= Promise.all([loadRankingSnapshot(), ...tables.map(name => loadTable(name)),
+    loadTable("article-window", true), loadTable("history-model", true)])
     .then(files => prepareCatalog(...files)).catch(error => {
       catalogRequest = null;
       throw error;
@@ -244,13 +247,13 @@ async function articlesFor(institution, catalog, signal) {
     : archive;
 }
 
-async function researchFor(institution, signal) {
+async function verifiedInstitutionFeed(route, institution, signal, timeoutMs) {
   const reference = institution.externalIds?.ror?.split("/").at(-1);
-  const url = new URL("/api/research", import.meta.url);
+  const url = new URL(`/api/${route}`, import.meta.url);
   url.searchParams.set("id", institution.id);
   if (reference) url.searchParams.set("ror", reference);
   try {
-    return await readSource(url, signal, 24500);
+    return await readSource(url, signal, timeoutMs);
   } catch (error) {
     if (signal?.aborted) throw error;
     return null;
@@ -386,11 +389,24 @@ function scoreRange(institution, catalog, articles, patents, campus) {
   });
 }
 
-export async function estimateInstitution(institution, catalog, {signal} = {}) {
-  const [articles, research] = await Promise.all([
-    articlesFor(institution, catalog, signal),
-    researchFor(institution, signal)
+function currentRank(history, provider) {
+  return overallHistory(history?.observations, provider).find(row => row.year === rankingYear);
+}
+
+export async function estimateInstitution(foundInstitution, catalog, {signal} = {}) {
+  const [articles, research, history] = await Promise.all([
+    articlesFor(foundInstitution, catalog, signal),
+    verifiedInstitutionFeed("research", foundInstitution, signal, 24500),
+    verifiedInstitutionFeed("ranking-history", foundInstitution, signal, 6500)
   ]);
+  const currentQS = currentRank(history, "QS");
+  const currentTHE = currentRank(history, "THE");
+  const institution = { ...foundInstitution };
+  if (currentQS) institution.qs = { label: currentQS.label, url: currentQS.url };
+  if (currentTHE) {
+    institution.the = { ...institution.the, rank: currentTHE.label, url: currentTHE.url,
+      position: currentTHE.high === null ? currentTHE.low : rankMidpoint(currentTHE) };
+  }
   const patents = patentsFor(institution, research?.patents);
   const completeVolumes = articles?.complete === true && patents?.complete === true;
   const rubric = scoreRange(institution, catalog, articles, patents, research?.campus);
@@ -400,20 +416,44 @@ export async function estimateInstitution(institution, catalog, {signal} = {}) {
   const coverage = complete ? 100 : Math.round(clamp(100 - (potential - score), 0, 99));
   const evidence = rubric.map(({possible, scored, ...details}) => ({ ...details, points: scored ? details.points : null }));
   const published = Object.values(catalog.estimates).find(entry => entry.schoolId === institution.id);
-  const base = { institution, score, coverage, evidence, published, forecastVersion: catalog.version,
-    validationMAE: catalog.validation.countryHoldout.rubric.midpointMAE, estimate: null, range: null, reason: null };
+  const base = { institution, score, coverage, evidence, published, history, forecastVersion: catalog.version,
+    validationMAE: catalog.validation.countryHoldout.rubric.midpointMAE, estimate: null, range: null,
+    historical: null, reason: null };
   const position = institution.the?.position;
-  if (!Number.isFinite(position)) return { ...base, reason: "THE 2027 genel sıralama bandı bulunamadı. Modelin sıra hesaplaması için bu veri gerekli." };
   const { model } = catalog;
-  const [peerMin, peerMax] = supportedInterval(model, position);
-  const rawRank = (rubricScore, privateCampus) => rankAt(model, position, clamp(rubricScore, peerMin, peerMax), privateCampus);
   const round = (rank, direction = Math.round) => Math.max(1, direction(rank / model.displayIncrement) * model.displayIncrement);
   const privateValues = typeof institution.private === "boolean" ? [institution.private] : [false, true];
-  const bounds = privateValues.flatMap(privateCampus => [rawRank(score, privateCampus), rawRank(potential, privateCampus)]);
-  const range = complete && privateValues.length === 1 ? null
-    : [round(Math.min(...bounds), Math.floor), round(Math.max(...bounds), Math.ceil)];
+  const rankBounds = positions => {
+    const bounds = positions.flatMap(thePosition => {
+      const [peerMin, peerMax] = supportedInterval(model, thePosition);
+      return privateValues.flatMap(privateCampus => [score, potential].map(rubricScore =>
+        rankAt(model, thePosition, clamp(rubricScore, peerMin, peerMax), privateCampus)));
+    });
+    return [round(Math.min(...bounds), Math.floor), round(Math.max(...bounds), Math.ceil)];
+  };
+
+  if (!parseHistoryRank(institution.qs?.label)) {
+    const qs = historyForecast(history?.observations, catalog.historyModel, { provider: "QS", targetYear: rankingYear });
+    if (Number.isFinite(qs?.point)) base.historical = { forecast: qs, range: [qs.low, qs.high] };
+    if (!Number.isFinite(position) && !base.historical) {
+      const the = historyForecast(history?.observations, catalog.historyModel, { provider: "THE", targetYear: rankingYear });
+      if (Number.isFinite(the?.point)) {
+        base.historical = { forecast: the, range: rankBounds([the.low, the.point, the.high]) };
+      } else if (the || qs) {
+        base.reason = "Geçmiş sıralama kaydı var. Üst sınırı açık bantlar ve doğrulanmamış tahmin ufukları sıra aralığı hesabına alınmıyor.";
+      } else {
+        const archiveAvailable = ["QS", "THE"].every(provider => [0, 1, 2, 3]
+          .every(gap => Object.hasOwn(history?.sources?.[provider] ?? {}, rankingYear - gap)));
+        base.reason = archiveAvailable ? "2024–2027 genel listelerinde tahmine girecek sayısal QS veya THE kaydı bulunamadı."
+          : "Güncel sayısal sıralama girdisi bulunamadı. Geçmiş arşiv bu sorguda tam olarak doğrulanamadı.";
+      }
+    }
+  }
+  if (!Number.isFinite(position)) return base;
+  const [peerMin, peerMax] = supportedInterval(model, position);
+  const range = complete && privateValues.length === 1 ? null : rankBounds([position]);
   const estimate = completeVolumes && privateValues.length === 1 && (institution.atlas || complete)
-    ? round(rawRank(score, institution.private)) : null;
+    ? round(rankAt(model, position, clamp(score, peerMin, peerMax), institution.private)) : null;
   const reason = privateValues.length > 1 ? "Kamu veya özel statüsü teyit edilemediği için hesap iki olasılığı da kapsıyor." : null;
   return { ...base, estimate, range, reason };
 }

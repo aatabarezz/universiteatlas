@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "targetYear": 2027,
+  "minimumSample": 50,
+  "providers": {
+    "QS": {
+      "releases": {
+        "2021": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2021",
+          "ranked": 1157,
+          "openEnded": 155
+        },
+        "2022": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2022",
+          "ranked": 1300,
+          "openEnded": 98
+        },
+        "2023": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2023",
+          "ranked": 1422,
+          "openEnded": 20
+        },
+        "2024": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2024",
+          "ranked": 1498,
+          "openEnded": 85
+        },
+        "2025": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2025",
+          "ranked": 1503,
+          "openEnded": 102
+        },
+        "2026": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2026",
+          "ranked": 1501,
+          "openEnded": 95
+        },
+        "2027": {
+          "source": "https://www.topuniversities.com/world-university-rankings/2027",
+          "ranked": 1504,
+          "openEnded": 102
+        }
+      },
+      "horizons": {
+        "1": {
+          "gap": 1,
+          "supported": true,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": 0.1402439024390244,
+          "tuning": {
+            "outcomeYears": [
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "baseline": {
+              "count": 3497,
+              "exactCount": 1675,
+              "bandCount": 1822,
+              "distanceToBandMAE": 39.698026880183015,
+              "midpointMAE": 50.05519016299685,
+              "exactRankMAE": 31.859701492537315
+            },
+            "trend": {
+              "count": 3497,
+              "exactCount": 1675,
+              "bandCount": 1822,
+              "distanceToBandMAE": 40.44466685730626,
+              "midpointMAE": 56.06977409207892,
+              "exactRankMAE": 32.21850746268657
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 1318,
+          "testYear": 2027,
+          "testedBasisYear": 2026,
+          "eligibleTestCount": 1406,
+          "missingOutcomeCount": 29,
+          "openEndedOutcomeCount": 65,
+          "validation": {
+            "selected": {
+              "count": 1312,
+              "exactCount": 691,
+              "bandCount": 621,
+              "distanceToBandMAE": 27.964939024390244,
+              "midpointMAE": 38.286204268292686,
+              "exactRankMAE": 24.021707670043416,
+              "fullBandCoverage": 0.8414634146341463,
+              "exactCoverage": 0.9175108538350217,
+              "meanWidth": 187.77591463414635
+            },
+            "baseline": {
+              "count": 1312,
+              "exactCount": 691,
+              "bandCount": 621,
+              "distanceToBandMAE": 27.964939024390244,
+              "midpointMAE": 38.286204268292686,
+              "exactRankMAE": 24.021707670043416
+            },
+            "trend": {
+              "count": 1312,
+              "exactCount": 691,
+              "bandCount": 621,
+              "distanceToBandMAE": 28.977896341463413,
+              "midpointMAE": 42.52477134146341,
+              "exactRankMAE": 25.577424023154848
+            }
+          }
+        },
+        "2": {
+          "gap": 2,
+          "supported": true,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": 0.22950819672131148,
+          "tuning": {
+            "outcomeYears": [
+              2023,
+              2024,
+              2025
+            ],
+            "baseline": {
+              "count": 2178,
+              "exactCount": 1171,
+              "bandCount": 1007,
+              "distanceToBandMAE": 75.16207529843894,
+              "midpointMAE": 88.67102846648301,
+              "exactRankMAE": 55.582408198121264
+            },
+            "trend": {
+              "count": 2178,
+              "exactCount": 1171,
+              "bandCount": 1007,
+              "distanceToBandMAE": 82.65381083562902,
+              "midpointMAE": 99.62052341597796,
+              "exactRankMAE": 56.58070025619129
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 1290,
+          "testYear": 2027,
+          "testedBasisYear": 2025,
+          "eligibleTestCount": 1401,
+          "missingOutcomeCount": 88,
+          "openEndedOutcomeCount": 65,
+          "validation": {
+            "selected": {
+              "count": 1248,
+              "exactCount": 686,
+              "bandCount": 562,
+              "distanceToBandMAE": 49.017628205128204,
+              "midpointMAE": 64.72836538461539,
+              "exactRankMAE": 39.457725947521865,
+              "fullBandCoverage": 0.8293269230769231,
+              "exactCoverage": 0.9183673469387755,
+              "meanWidth": 293.77884615384613
+            },
+            "baseline": {
+              "count": 1248,
+              "exactCount": 686,
+              "bandCount": 562,
+              "distanceToBandMAE": 49.017628205128204,
+              "midpointMAE": 64.72836538461539,
+              "exactRankMAE": 39.457725947521865
+            },
+            "trend": {
+              "count": 1248,
+              "exactCount": 686,
+              "bandCount": 562,
+              "distanceToBandMAE": 54.04727564102564,
+              "midpointMAE": 71.1963141025641,
+              "exactRankMAE": 46.524781341107875
+            }
+          }
+        },
+        "3": {
+          "gap": 3,
+          "supported": true,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": 0.3318534961154273,
+          "tuning": {
+            "outcomeYears": [
+              2024,
+              2025
+            ],
+            "baseline": {
+              "count": 989,
+              "exactCount": 577,
+              "bandCount": 412,
+              "distanceToBandMAE": 85.56016177957532,
+              "midpointMAE": 98.72497472194135,
+              "exactRankMAE": 63.403812824956674
+            },
+            "trend": {
+              "count": 989,
+              "exactCount": 577,
+              "bandCount": 412,
+              "distanceToBandMAE": 96.07684529828109,
+              "midpointMAE": 110.29828109201213,
+              "exactRankMAE": 67.36395147313692
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 1250,
+          "testYear": 2027,
+          "testedBasisYear": 2024,
+          "eligibleTestCount": 1413,
+          "missingOutcomeCount": 128,
+          "openEndedOutcomeCount": 61,
+          "validation": {
+            "selected": {
+              "count": 1224,
+              "exactCount": 678,
+              "bandCount": 546,
+              "distanceToBandMAE": 70.51470588235294,
+              "midpointMAE": 87.76062091503267,
+              "exactRankMAE": 56.190265486725664,
+              "fullBandCoverage": 0.8970588235294118,
+              "exactCoverage": 0.9306784660766961,
+              "meanWidth": 419.531045751634
+            },
+            "baseline": {
+              "count": 1224,
+              "exactCount": 678,
+              "bandCount": 546,
+              "distanceToBandMAE": 70.51470588235294,
+              "midpointMAE": 87.76062091503267,
+              "exactRankMAE": 56.190265486725664
+            },
+            "trend": {
+              "count": 1224,
+              "exactCount": 678,
+              "bandCount": 546,
+              "distanceToBandMAE": 79.78839869281046,
+              "midpointMAE": 99.74509803921569,
+              "exactRankMAE": 65.07964601769912
+            }
+          }
+        }
+      }
+    },
+    "THE": {
+      "releases": {
+        "2024": {
+          "source": "https://www.timeshighereducation.com/world-university-rankings/2024/world-ranking",
+          "ranked": 1907,
+          "openEnded": 404
+        },
+        "2025": {
+          "source": "https://www.timeshighereducation.com/world-university-rankings/2025/world-ranking",
+          "ranked": 2092,
+          "openEnded": 591
+        },
+        "2026": {
+          "source": "https://www.timeshighereducation.com/world-university-rankings/2026/world-ranking",
+          "ranked": 2191,
+          "openEnded": 689
+        },
+        "2027": {
+          "source": "https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking",
+          "ranked": 2297,
+          "openEnded": 292
+        }
+      },
+      "horizons": {
+        "1": {
+          "gap": 1,
+          "supported": true,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": 0.2717391304347826,
+          "tuning": {
+            "outcomeYears": [
+              2025
+            ],
+            "baseline": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            },
+            "trend": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 1393,
+          "testYear": 2027,
+          "testedBasisYear": 2026,
+          "eligibleTestCount": 1502,
+          "missingOutcomeCount": 64,
+          "openEndedOutcomeCount": 1,
+          "validation": {
+            "selected": {
+              "count": 1437,
+              "exactCount": 298,
+              "bandCount": 1139,
+              "distanceToBandMAE": 34.57689631176061,
+              "midpointMAE": 69.55462769659012,
+              "exactRankMAE": 11.95973154362416,
+              "fullBandCoverage": 0.9081419624217119,
+              "exactCoverage": 0.9865771812080537,
+              "meanWidth": 403.8253305497564
+            },
+            "baseline": {
+              "count": 1437,
+              "exactCount": 298,
+              "bandCount": 1139,
+              "distanceToBandMAE": 34.57689631176061,
+              "midpointMAE": 69.55462769659012,
+              "exactRankMAE": 11.95973154362416
+            },
+            "trend": {
+              "count": 1437,
+              "exactCount": 298,
+              "bandCount": 1139,
+              "distanceToBandMAE": 37.32707028531663,
+              "midpointMAE": 77.18093249826026,
+              "exactRankMAE": 12.523489932885907
+            }
+          }
+        },
+        "2": {
+          "gap": 2,
+          "supported": true,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": 0.33296337402885684,
+          "tuning": {
+            "outcomeYears": [],
+            "baseline": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            },
+            "trend": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 1289,
+          "testYear": 2027,
+          "testedBasisYear": 2025,
+          "eligibleTestCount": 1501,
+          "missingOutcomeCount": 96,
+          "openEndedOutcomeCount": 1,
+          "validation": {
+            "selected": {
+              "count": 1404,
+              "exactCount": 291,
+              "bandCount": 1113,
+              "distanceToBandMAE": 59.02635327635328,
+              "midpointMAE": 98.73397435897436,
+              "exactRankMAE": 16.83848797250859,
+              "fullBandCoverage": 0.905982905982906,
+              "exactCoverage": 0.9896907216494846,
+              "meanWidth": 493.7236467236467
+            },
+            "baseline": {
+              "count": 1404,
+              "exactCount": 291,
+              "bandCount": 1113,
+              "distanceToBandMAE": 59.02635327635328,
+              "midpointMAE": 98.73397435897436,
+              "exactRankMAE": 16.83848797250859
+            },
+            "trend": {
+              "count": 1404,
+              "exactCount": 291,
+              "bandCount": 1113,
+              "distanceToBandMAE": 79.10327635327636,
+              "midpointMAE": 122.9198717948718,
+              "exactRankMAE": 20.302405498281786
+            }
+          }
+        },
+        "3": {
+          "gap": 3,
+          "supported": false,
+          "method": "last",
+          "nominalCoverage": 0.8,
+          "relativeRadius": null,
+          "tuning": {
+            "outcomeYears": [],
+            "baseline": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            },
+            "trend": {
+              "count": 0,
+              "exactCount": 0,
+              "bandCount": 0,
+              "distanceToBandMAE": null,
+              "midpointMAE": null,
+              "exactRankMAE": null
+            }
+          },
+          "calibrationYear": 2026,
+          "calibrationCount": 0,
+          "testYear": 2027,
+          "testedBasisYear": 2024,
+          "eligibleTestCount": 1503,
+          "missingOutcomeCount": 97,
+          "openEndedOutcomeCount": 7,
+          "validation": {
+            "selected": {
+              "count": 1399,
+              "exactCount": 290,
+              "bandCount": 1109,
+              "distanceToBandMAE": 90.93209435310936,
+              "midpointMAE": 136.57183702644747,
+              "exactRankMAE": 24.072413793103447
+            },
+            "baseline": {
+              "count": 1399,
+              "exactCount": 290,
+              "bandCount": 1109,
+              "distanceToBandMAE": 90.93209435310936,
+              "midpointMAE": 136.57183702644747,
+              "exactRankMAE": 24.072413793103447
+            },
+            "trend": {
+              "count": 1399,
+              "exactCount": 290,
+              "bandCount": 1109,
+              "distanceToBandMAE": 90.93209435310936,
+              "midpointMAE": 136.57183702644747,
+              "exactRankMAE": 24.072413793103447
+            }
+          }
+        }
+      }
+    }
+  }
+}

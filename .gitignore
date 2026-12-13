@@ -1,3 +1,4 @@
 /dist/server/
+/worker/ranking-history-index.json
 /.env*
 !/.env.example

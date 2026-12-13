@@ -121,7 +121,59 @@ function displayName(institution) {
   return institution.atlas?.name || institution.name;
 }
 
-function renderResult({ institution, estimate, range, score, coverage, evidence, reason, published, forecastVersion, validationMAE }) {
+function historyTable(history, institution) {
+  const section = element("section");
+  section.setAttribute("aria-labelledby", "calculator-history-title");
+  const title = element("h4", "Genel dünya sıralaması · 2024–2027");
+  title.id = "calculator-history-title";
+  const table = element("table");
+  table.className = "calculator-history";
+  const head = table.createTHead().insertRow();
+  for (const label of ["Yıl", "QS", "THE"]) {
+    const column = element("th", label);
+    column.scope = "col";
+    head.append(column);
+  }
+  const body = table.createTBody();
+  const catalogRanks = { QS: { label: institution.qs?.label, url: institution.qs?.url },
+    THE: { label: institution.the?.rank, url: institution.the?.url } };
+  for (const year of [2027, 2026, 2025, 2024]) {
+    const row = body.insertRow();
+    const heading = element("th", year);
+    heading.scope = "row";
+    row.append(heading);
+    for (const provider of ["QS", "THE"]) {
+      const cell = row.insertCell();
+      const source = history?.sources?.[provider]?.[year];
+      const archived = history?.observations?.find(record => record.provider === provider && record.year === year);
+      const known = year === 2027 && catalogRanks[provider].label != null ? catalogRanks[provider] : null;
+      const grade = archived ?? known;
+      const label = grade?.label != null ? String(grade.label) : source ? "Kayıt yok" : "Arşiv yüklenemedi";
+      cell.append(sourceLink({ url: grade?.url ?? source }, label) ?? label);
+    }
+  }
+  const footnote = element("p", "Tablo genel dünya sıralamasını kapsar. Reporter, THE’de sayısal sırası yayımlanmayan kurumu gösterir. Bölge ve alan sıralamaları ayrı endekslerdir.");
+  footnote.className = "calculator-note";
+  section.append(title, table, footnote);
+  return section;
+}
+
+const formatRange = range => range.map(value => integer.format(value)).join("–");
+
+function historyNote({ forecast }) {
+  const provider = forecast.provider;
+  const stats = forecast.validation.validation.selected;
+  const text = [
+    `Geçmiş sıra dayanağı ${provider} ${forecast.basisYear} (${forecast.basis.label}).`,
+    provider === "THE" && `THE geçmişinden tahmin edilen ${formatRange([forecast.low, forecast.high])} bandı rubrikle QS ölçeğine çevrildi. Bu dönüşüm aralığının birleşik kapsaması ölçülmedi.`,
+    `${forecast.validation.testYear} testinde ${integer.format(stats.count)} kurumda tahminin resmî ${provider} bandına ortalama uzaklığı ${number.format(stats.distanceToBandMAE)} sıraydı. Test, sayısal ve kapalı bandı iki edisyonda da yayımlanan kurumları kapsıyor.`
+  ].filter(Boolean).join(" ");
+  const note = element("p", text);
+  note.className = "calculator-note";
+  return note;
+}
+
+function renderResult({ institution, estimate, range, score, coverage, evidence, reason, published, history, historical, forecastVersion, validationMAE }) {
   const title = element("h3", displayName(institution));
   title.id = "calculator-result-title";
   title.tabIndex = -1;
@@ -140,20 +192,29 @@ function renderResult({ institution, estimate, range, score, coverage, evidence,
   const validRange = Array.isArray(range) && range.length === 2
     && range.every(value => Number.isFinite(value) && value > 0) && range[0] <= range[1];
   if (hasEstimate) addDatum(summary, published ? "Grafik ve tablodaki tahmini QS" : "Tahmini QS sırası", "≈" + integer.format(displayEstimate), true);
-  if (validRange) addDatum(summary, "Canlı kanıta göre QS aralığı", range.map(value => integer.format(value)).join("–"), !hasEstimate);
-  if (!hasEstimate && !validRange) addDatum(summary, "Tahmini QS sırası", "Hesaplanamadı", true);
+  if (validRange) addDatum(summary, "Canlı kanıta göre QS aralığı", formatRange(range), !hasEstimate);
+  if (historical) {
+    const provider = historical.forecast.provider;
+    const label = provider === "QS" ? "QS geçmişinden tahmin" : "THE geçmişinden QS aralığı";
+    const band = formatRange(historical.range);
+    const value = provider === "QS" ? `≈${integer.format(historical.forecast.point)} (${band})` : band;
+    addDatum(summary, label, value, !hasEstimate && !validRange);
+  }
   const qs = institution.qs;
+  if (!hasEstimate && !validRange && !historical && qs?.label == null) addDatum(summary, "Tahmini QS sırası", "Hesaplanamadı", true);
   if (qs?.label != null) {
-    addDatum(summary, "Resmî QS 2027", sourceLink(qs, String(qs.label)) ?? String(qs.label));
+    addDatum(summary, "Resmî QS 2027", sourceLink(qs, String(qs.label)) ?? String(qs.label), !hasEstimate && !validRange && !historical);
   } else {
-    addDatum(summary, "Resmî QS 2027", "Katalogda kayıt yok");
+    addDatum(summary, "Resmî QS 2027", history?.sources?.QS?.[2027] ? "Kayıt yok" : "Katalogda kayıt yok");
   }
   const the = institution.the;
   if (the?.rank != null) {
     const band = typeof the.rank === "number" ? integer.format(the.rank) : the.rank;
     addDatum(summary, "THE 2027", sourceLink(the, band) ?? band);
   } else {
-    addDatum(summary, "THE 2027", "Katalogda sıra yok");
+    const record = history?.observations?.find(row => row.provider === "THE" && row.year === 2027);
+    const label = record?.label ?? (history?.sources?.THE?.[2027] ? "Kayıt yok" : "Katalogda sıra yok");
+    addDatum(summary, "THE 2027", sourceLink(record, label) ?? label);
   }
   if (Number.isFinite(score)) addDatum(summary, "Rubrik alt puanı", (coverage ? number.format(score) : "—") + " / 100");
   if (Number.isFinite(coverage)) addDatum(summary, "Kanıt kapsamı", "%" + number.format(coverage));
@@ -176,6 +237,8 @@ function renderResult({ institution, estimate, range, score, coverage, evidence,
     note.className = "calculator-note";
     result.append(note);
   }
+  if (historical) result.append(historyNote(historical));
+  result.append(historyTable(history, institution));
   if (evidence?.length) result.append(makeEvidence(evidence));
   result.hidden = false;
   title.focus();

@@ -28,7 +28,7 @@ Görüntüler sitenin ilk yayımından alınmıştır.
 - **Grafikteki noktalar** üniversiteyi, alanı, yıllık ücreti ve QS sırasını özetler. Çizgiler hesaplanan regresyon denklemini gösterir. İçi boş bir nokta, tam ücretli YKS kontenjanı açılmamış bir liste ücretidir. Kesik çerçeve tahmini QS konumunu belirtir.
 - QS bantları için **rubrik konumu** ile **bant ortası** arasında geçiş yapabilir ve yatay ekseni logaritmik ölçeğe alabilirsiniz.
 - Seçili ülke ve alan filtreleriyle **karşılaştırma tablosunu Excel olarak** indirin. Ücret kayıtlarında özgün tutarı, para birimini, kuru, kaynakları ve varsa belgelenen burs sonrası ücreti inceleyin.
-- **Hesaplayıcıda** üniversite adı veya resmî web adresiyle arama yapın. Sonuç, tahmini QS konumunu veya aralığını ve rubrik kanıtlarını kaynak bağlantılarıyla gösterir.
+- **Hesaplayıcıda** üniversite adı veya resmî web adresiyle arama yapın. Sonuç, tahmini QS konumunu veya aralığını, 2024–2027 resmî sıralama geçmişini ve rubrik kanıtlarını kaynak bağlantılarıyla gösterir.
 
 ## Veriler ve yöntem
 
@@ -60,6 +60,12 @@ Canlı hesaplayıcı üniversite kimliğini ROR ile eşler. Kampüs puanında yu
 
 Yayın ve patent hacmi için hedef dönem 2021–2025’tir. Patentler ortak DOCDB aile kimliğine göre tekilleştirilir. Kapsama göre eldeki tesciller alt sınır olarak işaretlenir. EPO ve USPTO’nun canlı sorguları sunucu anahtarı gerektirir. TÜRKPATENT kapsamı yerel arşive ve EPO DOCDB’de teyit edilebilen belgelere bağlıdır. [OpenAlex](https://openalex.org/) · [ROR](https://ror.org/) · [EPO OPS](https://www.epo.org/en/searching-for-patents/data/web-services/ops) · [USPTO ODP](https://data.uspto.gov/apis/getting-started) · [TÜRKPATENT bültenleri](https://www.turkpatent.gov.tr/bultenler)
 
+### Sıralama geçmişi ve tahmin aralığı
+
+Hesaplayıcı 2024–2027 genel dünya sıralamalarını edisyon ve kaynak bağlantısıyla gösterir. Kesin sıralar, eşitlikler, bantlar ve THE Reporter durumu korunur. QS 2027 sonucu bulunmadığında son genel QS sırası veya kapalı bandın orta noktası tahmine girdi olur. QS geçmişi ve sayısal THE 2027 kaydı yoksa geçmiş THE tahmin aralığı rubrikle QS ölçeğine çevrilir. Bu dönüşümün birleşik kapsaması henüz ölçülmedi. [QS genel sıralama arşivi](https://www.topuniversities.com/world-university-rankings) · [THE genel sıralama arşivi](https://www.timeshighereducation.com/world-university-rankings)
+
+QS geçmiş tahmininde yöntem seçimi 2025 ve önceki sonuçlarla yapıldı. Tahmin aralıkları 2026 sonuçlarıyla kalibre edildi ve 2027 sonuçları bağımsız test için ayrıldı. Bir yıl ileriye dönük tahminde 1.312 kurumda ortalama hata **28 sıra** oldu. Tahmin yayımlanan bandın içine düştüğünde hata sıfır, dışında kaldığında bandın en yakın sınırına uzaklık olarak hesaplandı. Kesin sıra yayımlanan 691 kurumda ortalama hata **24 sıra** oldu. Tahmin aralığı testte yayımlanan sıra veya bandın tamamını kurumların **%84,1’inde** kapsadı. Bu ölçümler QS geçmişinden yapılan tahmine aittir.
+
 ## Yerelde çalıştırma
 
 Derleme ve test için Node.js 22 veya üzerini kullanın. Statik önizleme komutu Python 3 gerektirir.
@@ -88,6 +94,20 @@ Modeli yeniden yazmak için `fit-ranking.py` komutunu `--check` seçeneği olmad
 ```sh
 python3 -m pip install openpyxl
 python3 scripts/enrich-tuition.py --workbook /yerel/yol/atlas-arsivi.xlsx
+```
+
+Yerel sıralama geçmişini oluşturmak için sağlayıcıların resmî genel dünya tablolarından normalize edilmiş iki JSON girdisi hazırlayın. Her dosya `years` altında edisyon bazında kurum kayıtlarını, `sources` altında edisyon bağlantılarını içerir. Kurum adını, sağlayıcı kimliğini ve yayımlanan sıra etiketini koruyun. Arşiv verisi Git tarafından yok sayılır ve statik site dosyaları arasında dağıtılmaz.
+
+```sh
+node scripts/import-ranking-history.mjs /path/qs.json /path/the.json
+node scripts/build-worker.mjs
+```
+
+İçe aktarıcı, resmî ham JSON dosyalarını da edisyon başına doğrudan okuyabilir. `{year}` deseni 2024–2027 olarak genişletilir. QS ham dosya kimlikleri sırasıyla `3897789`, `3990755`, `4061771` ve `4153156`dır. [QS örnek JSON](https://www.topuniversities.com/sites/default/files/qs-rankings-data/en/4061771.txt) · [THE örnek JSON](https://www.timeshighereducation.com/json/ranking_tables/world_university_rankings/2026)
+
+```sh
+node scripts/import-ranking-history.mjs --raw '/path/qs-{year}.json' '/path/the-{year}.json'
+node scripts/build-worker.mjs
 ```
 
 | Dizin | İçerik |

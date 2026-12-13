@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -22,8 +22,16 @@ for (const entry of readdirSync(dist, { withFileTypes: true, recursive: true }))
   assets[`/${route}`] = [type, readFileSync(filename, binary ? "base64" : "utf8"), binary];
 }
 const directory = JSON.parse(assets["/calculator/institutions.json"][1]);
-const identities = Object.fromEntries(directory.schools.map(({id, name, country, domain, aliases, geography, externalIds}) =>
-  [id, { name, country, domain, aliases, countryCode: geography?.countryCode, state: geography?.region, ror: externalIds?.ror }]));
+const identities = Object.fromEntries(directory.schools.map(({id, name, country, domain, aliases, geography, externalIds, the, qs}) =>
+  [id, {
+    name, country, domain, aliases, countryCode: geography?.countryCode, state: geography?.region, ror: externalIds?.ror,
+    rankingProfiles: {
+      THE: the?.url?.match(/^https:\/\/www\.timeshighereducation\.com\/world-university-rankings\/([a-z\d-]+)\/?$/i)?.[1],
+      QS: qs?.url?.match(/^https:\/\/www\.topuniversities\.com\/universities\/([a-z\d-]+)\/?$/i)?.[1]
+    }
+  }]));
+const historyPath = join(root, "worker/ranking-history-index.json");
+const historyArchive = existsSync(historyPath) ? readFileSync(historyPath, "utf8") : "null";
 
 function moduleSource(filename, method) {
   const source = readFileSync(join(root, "worker", filename), "utf8")
@@ -36,6 +44,9 @@ const source = `const assets = ${JSON.stringify(assets)};\nconst identities = ${
   + `const grantIndex = ${readFileSync(join(root, "worker/grant-index.json"), "utf8")};\n`
   + moduleSource("campus.mjs", "campusSources") + moduleSource("patents.mjs", "patentRecords")
   + moduleSource("ops-provider.mjs", "queryOps") + moduleSource("odp-provider.mjs", "queryOdp")
+  + moduleSource("ranking-history.mjs", "createRankingHistory")
+  + `const rankingHistoryArchive = ${historyArchive};\n`
+  + "const lookupRankingHistory = rankingHistoryArchive && createRankingHistory(rankingHistoryArchive);\n"
   + readFileSync(join(root, "worker/index.mjs"), "utf8");
 const revision = createHash("sha256").update(source).digest("hex").slice(0, 12);
 mkdirSync(dirname(output), { recursive: true });

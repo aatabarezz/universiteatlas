@@ -36,7 +36,8 @@ async function organization(id, ror) {
       domain: profile?.domain ?? domain,
       country: profile?.country ?? location?.country_name,
       countryCode: profile?.countryCode ?? location?.country_code,
-      state: profile?.state ?? location?.country_subdivision_name
+      state: profile?.state ?? location?.country_subdivision_name,
+      rankingProfiles: profile?.rankingProfiles
     };
   } catch {
     return profile;
@@ -70,6 +71,13 @@ async function research(url, env, ctx) {
   return result;
 }
 
+async function rankingHistoryFor(url) {
+  const institution = await organization(url.searchParams.get("id") ?? "", url.searchParams.get("ror") ?? "");
+  if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
+  if (!lookupRankingHistory) return response({ error: "Sıralama geçmişi şu anda kullanılamıyor." }, 503);
+  return response(lookupRankingHistory(institution), 200, "public, max-age=1200");
+}
+
 function serveAsset(request, url) {
   let path = url.pathname;
   if (path === "/") path = "/index.html";
@@ -89,6 +97,7 @@ export default {
       return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
     }
     if (url.pathname === "/api/research" && request.method === "GET") return research(url, env, ctx);
+    if (url.pathname === "/api/ranking-history" && request.method === "GET") return rankingHistoryFor(url);
     return serveAsset(request, url);
   }
 };
