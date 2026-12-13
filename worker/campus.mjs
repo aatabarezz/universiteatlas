@@ -1,0 +1,498 @@
+const criteria = [
+  {
+    id: "housing", label: "Öğrenci yurdu",
+    topic: /\b(?:barinma|ogrenci yurt\w*|yurtlarimiz|\d+ yurt\w*|yurt hizmet\w*|konaklama (?:ve )?yeme icme|(?:kiz|erkek) yurd\w*|student (?:housing|residence\w*)|accommodation|residence halls?|dormitor\w*)\b/,
+    facts: /\b(?:yatak|bed capacity|capacity of dormitor\w*|dormitory services|rooms? for students|yurt kapasitesi|odalar|konaklama|kalacak yer|yurt hizmet\w*|residents?|kiz ogrenci yurdu|erkek ogrenci yurdu|individual rooms?)\b/,
+    operation: /\b(?:yurtlarimiz|yurtlarinda|ogrencilere barinma|ogrencilerimiz\w*|ogrencilerine|ogrencimize|yerleskelerimiz\w*|yurt hizmeti sun\w*|yurtlari islet\w*|kampus\w* (?:nde )?(?:icinde|yer alan|bulunan)|kalacak yer sagl\w*|our (?:campus )?dormitor\w*|office of dormitories|campus residences?|located on (?:the )?(?:main )?campus|operated by (?:the )?(?:university|directorate|department)|provides? (?:student )?(?:housing|accommodation)|residences? (?:offer|provide|are located)|residence halls? (?:offer|have|are))\b/,
+  },
+  {
+    id: "sports", label: "Spor alanı",
+    topic: /\b(?:spor (?:tesis\w*|hizmet\w*|alan\w*|olanak\w*|merkez\w*|salon\w*)|saglik (?:ve )?spor|sportif faaliyet\w*|stadium|sports? (?:facilit\w*|cent\w*|complex)|athletic facilities|recreation center)\b/,
+    facts: /\b(?:olimpik yuzme havuzu|yuzme havuzu|tenis kort\w*|fitness salon\w*|stadyum|swimming pool|tennis courts?|athletics? track|fitness cent\w*|basketbol saha\w*|gymnasium)\b/,
+    operation: /\b(?:kampus\w*|yerleske\w*|tesislerimiz|ogrenciler\w*|bunyesinde|tesislerin hizmet verme\w*|campus|students|facilities include|sports services)\b/,
+  },
+  {
+    id: "labs", label: "Laboratuvar",
+    topic: /\b(?:laboratuvar\w*|laborator\w*|research labs?)\b/,
+    facts: /\b(?:arastirma|research|test|deney|analiz|analysis|spectroscop\w*|mikroskop\w*|laboratory services|cihaz\w*|equipment)\b/,
+    operation: /\b(?:laboratuvarlarimiz|laboratuvar yonetim (?:bilgi )?sistemi|laboratuvar rehberi|laboratuvar listesi|universite personelimiz|laboratory facilities|laboratory services|research laboratories|merkezi laboratuvar|central laboratory)\b/,
+  },
+  {
+    id: "tech", label: "Yüksek teknoloji",
+    topic: /\b(?:temiz ?(?:oda|alan)\w*|clean ?room\w*|nano[ -]?(?:teknoloji|technology|fabrication|uretim)\w*|mems|mikro fabrikasyon|high performance computing|scientific computing|advanced computing|yuksek (?:basarimli|performansl[ai]) (?:hesaplama|bilgi islem)|supercomputer\w*|supercomput\w*|super ?bilgisayar\w*|field emission scanning electron microscop\w*|high resolution transmission electron microscop\w*|fe sem|hrtem|icp ms|atomik kuvvet mikroskob\w*)\b/,
+    facts: /\b(?:altyapi\w*|facility|facilities|infrastructure|microfabrication|mikro uretim|fabrikasyon\w*|litografi\w*|class \d+|sinif \d+|compute nodes|gpu sunucu\w*|chip fabrication|electron microscop\w*|cihaz listesi|instrument list|spectrometr\w*|kalite altyapi\w*)\b/,
+    operation: /\b(?:arastirma merkez\w*|research cent\w*|hizmet\w*|operat\w*|faaliyet goster\w*|erisim\w*|available|access|kullan\w*|sunmaktadir|sunuyor|provides?|offer\w*|equipped|sahip)\b/,
+  },
+  {
+    id: "park", label: "Teknopark",
+    topic: /\b(?:teknopark\w*|teknokent\w*|technology development zone|science park|technology park|techno ?park\w*|technopolis|research park|cyber ?park|parc scientifique|technologiepark)\b/,
+    facts: /\b(?:kampus\w*|yerleske\w*|campus|research and development|university industry|ar ge|yer alan sirket\w*|incubat\w*|kulucka|teknoloji gelistirme bolge\w*)\b/,
+    operation: /\b(?:yonetici sirket|isletmeci|universitemizin|universitemiz\w*|istirak\w*|teknokent tarafindan yonetil\w*|(?:kampus|yerleske)\w* (?:nde )?(?:faaliyet goster|bunyesinde|icinde)\w*|universite\w* (?:tarafindan|ortakliginda|ve (?:\w+ ){1,4}tarafindan|(?:\w+ ){0,3}(?:kampusunde|yerleskesinde))|university (?:owns|operates|hosts|founded|s campus|campus)|(?:located|based) (?:on|at|in) (?:the )?(?:main |university )?campus|jointly operat\w*)\b/,
+  },
+  {
+    id: "fund", label: "Girişimci fonu",
+    topic: /\b(?:girisim\w* (?:sermaye\w*|fon\w*|yatirim fonu|hibe\w*)|kulucka fonu|seed fund\w*|venture (?:capital|fund|funding)|startup fund\w*|entrepreneurship fund\w*|pre seed fund\w*|bigg yatirim)\b/,
+    facts: /\b(?:hibe\w*|yatirim\w*|destek\w*|allocation|grant\w*|funding|investment|capital)\b/,
+    operation: /\b(?:yatirim yap\w*|destek sagla\w*|hibe sagla\w*|fon sagla\w*|fondan yararlan\w*|hisse karsiliginda|uygulayici kurulus|offers? (?:grants?|funding|seed)|invests? in|provides? (?:seed|grant\w*|funding)|administers? (?:the )?fund)\b/
+  }
+];
+
+const specialtyFacilities = [
+  {
+    key: "robotics", id: "tech", label: "Robotik laboratuvarı",
+    topic: /\b(?:robotic\w*|robotik\w*|robot (?:training|hand|control|laborator\w*)|robotique|robotiklabor)\b/,
+    facts: /\b(?:robot arms?|robotic arms?|mobile robots?|autonomous robots?|humanoid\w*|robot kol\w*|otonom robot\w*|robotic systems?|motion capture|mechatronic\w*|mekatroni\w*|test ?bed\w*)\b/,
+  },
+  {
+    key: "gpu", id: "tech", label: "GPU kümesi",
+    topic: /\b(?:gpu\w*|accelerated computing|gpucluster\w*|graphic\w+ processing units?)\b/,
+    facts: /\b(?:gpu (?:cluster\w*|kume\w*|nodes|dugumleri)|gpu (?:enabled|accelerated) (?:cluster\w*|compute nodes?)|(?:cluster|kume)\w* (?:of|with|ile) [2-9]\d* gpus?)\b/,
+  },
+  {
+    key: "chip", id: "tech", label: "Çip laboratuvarı",
+    topic: /\b(?:microelectronic\w*|mikro ?elektroni\w*|integrated circuits?|tumlesik devre\w*|entegre devre\w*|micro ?chips?|chip (?:design|fabrication|laborator\w*)|cip (?:tasarim\w*|uretim\w*|laboratuvar\w*)|yonga\w*|vlsi|asic|semiconductor\w*|yari iletken\w*)\b/,
+    facts: /\b(?:fabricat\w*|fabrikasyon\w*|uretim\w*|wafer\w*|litogra\w*|lithograph\w*|electronic design automation|devre tasarim\w*|chip design|vlsi design|process equipment|temiz ?oda\w*|clean ?room\w*)\b/,
+  },
+  {
+    key: "electronics", id: "tech", label: "Elektronik laboratuvarı",
+    topic: /\b(?:electronics?|elektronik\w*|electronique|elektroniklabor) (?:research |teaching |education |test(?:ing)? |egitim )?(?:lab\w*|laboratuvar\w*)\b|\b(?:electronics laboratories|elektronik deney laboratuvar\w*|elektroniklabor)\b/,
+    facts: /\b(?:oscilloscop\w*|osiloskop\w*|signal generator\w*|sinyal uretec\w*|measurement\w*|olcum\w*|circuit board\w*|devre kart\w*|test equipment|deney duzen\w*|spectrum analy[sz]er\w*|microwave|mikrodalga)\b/,
+  },
+  {
+    key: "chemistry", id: "labs", label: "Kimya laboratuvarı",
+    topic: /\b(?:chemistry|kimya|chemical analysis|kimyasal analiz|chimie)\b/,
+    facts: /\b(?:spectromet\w*|spektromet\w*|chromatograph\w*|kromatogra\w*|chemical analysis|kimyasal analiz|deney\w*|experiments?|synthesis|sentez|analysis instruments?|equipment|cihaz\w*)\b/,
+  },
+  {
+    key: "nuclear", id: "tech", label: "Nükleer ve radyasyon laboratuvarı",
+    topic: /\b(?:nuclear (?:research|physics|engineering|laborator\w*|reactor\w*|science)|nukleer (?:arastirma|fizik|muhendislik|laboratuvar\w*|reaktor\w*|bilim\w*)|research reactor\w*|radioactive isotope\w*|radioisotope\w*|radyoaktif izotop\w*|radyasyon (?:olcum\w*|laboratuvar\w*|arastirma)|radiation (?:measurement\w*|laborator\w*|research)|laboratoire nucleaire|kernforschungslabor)\b/,
+    facts: /\b(?:research reactor\w*|radiation|radyasyon|iyoniz\w*|dosimetr\w*|dozimetr\w*|isotope\w*|izotop\w*|radyoaktivite\w*|radioactiv\w*|reactor\w*|reaktor\w*)\b/,
+  },
+];
+const multiGpu = /\b(?:[2-9]|[1-9]\d+) (?:(?:x|adet) (?:nvidia|amd) (?:\w+ ){0,2})?(?:gpus?|gpu kart\w*)\b/;
+const clusteredComputing = /\b(?:compute nodes?|computing nodes?|islem dugum\w*|hesaplama dugum\w*|compute cluster\w*|hesaplama kume\w*)\b/;
+const parkActivity = /\b(?:tenant companies|companies (?:that are )?operating|active (?:technology |research )?companies|r d operations|faaliyetteki sirket\w*|faaliyet gosteren firma\w*|kiraci sirket\w*)\b/;
+const facilityName = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|research cent\w*|arastirma merkez\w*|research reactor\w*|reaktor\w*)\b/;
+const facilityDirectory = /\b(?:list of laboratories|laboratory (?:directory|inventory|list)|research (?:and )?(?:laboratories|labs)|educational labs|laboratuvar (?:listesi|rehberi|envanteri)|arastirma laboratuvar\w*|egitim laboratuvar\w*)\b/;
+const researchHub = /\b(?:research cent\w*|arastirma merkez\w*|research infrastructure|arastirma altyapi\w*|faculties institutes schools|core facilities|instrument list|equipment inventory|cihaz listesi)\b/;
+const facilityOperation = /\b(?:equipped|available|includes?|provides?|offers?|hosts?|operat\w*|in use|used for|uses?|serves?|researchers can|access|arastirmaci\w*|kullan\w*|sun\w*|sahip|hizmet\w*|faaliyet goster\w*|bulunmakta\w*)\b/;
+const futureFacility = /\b(?:will (?:be built|open|host)|proposed|to be (?:built|established)|planlan\w*|kurulacak|acilacak|construction|insaat)\b/;
+const academicListItem = /\b(?:course\w*|curricul\w*|syllabus|lesson\w*|ders\w*|staj\w*|internship\w*|workshop\w*|seminar\w*|call for)\b/;
+
+const maxRequests = 36;
+const maxTotalBytes = 4_000_000;
+const maxBodyBytes = 625_000;
+const deadlineMs = 14_000;
+const perRequestMs = 3_300;
+const relevantPath = /\b(?:campus|kampus\w*|yerleske\w*|sks|life|student\w*|ogrenci\w*|research|arastirma|infrastructure|altyapi|facilities|tesisler|giris\w*|innovation|inovasyon|teknoloji|technology transfer|tto)\b/;
+const directHub = /\b(?:campus life|student life|prospective students?|aday ogrenci\w*|adayogrenci|kampus\w* yasam\w*|ogrenci yasam\w*|sks)\b/;
+const researchDirectory = /^(?:tr |en )?(?:research cent(?:ers|res)|arastirma merkezleri|merkezler ve forumlar|research centers and forums|faculties institutes schools|list (?:of )?laboratories|laboratuvar(?:lar| listesi))$/;
+const computingRoute = /\b(?:high performance computing|scientific computing|advanced computing|supercomput\w*|hpc|yuksek (?:basarimli|performansl[ai]) (?:hesaplama|bilgi islem)|wind energy research|ruzgar enerjisi arastirma)\b/;
+const parkDomain = /(?:teknopark|teknokent|technopark|sciencepark|researchpark|technologypark|cyberpark)/i;
+const parkInformation = /\b(?:about|campus|yerleske\w*|hakkimizda|who we are|biz kimiz|our history|notre histoire|ueber uns)\b/;
+const administrative = /\b(?:stickers?|vehicles?|parking|otopark|duzenleme\w*|yonerge\w*)\b/;
+const press = /\b(?:haber\w*|gazete\w*|news|press|announcements?|duyuru\w*|video\w*|conference\w*|summit\w*|zirve\w*|sempozyum\w*|congress\w*|project call|arastirma\w* cagrisi)\b/;
+const excludedAsset = /\.(?:pdf|docx?|xlsx?|pptx?|zip|rar|png|jpe?g|svg|mp4|ics|json|webp|rss)(?:$|\?)/i;
+const excludedPath = /\b(?:login|giris yap|signin|admin|logout|iletisim|contact|privacy|kvkk|cookie|duyuru\w*|news|etkinlik\w*|event\w*|gallery|arama|search|player|policy)\b/;
+const absence = /\b(?:bulunmamaktadir|sunulmuyor|verilmemektedir|hizmet vermiyor|insaat asamasinda|planned for construction|temporarily closed|not (?:available|provided)|does not (?:offer|provide)|no (?:student housing|residence halls|sports facilities|campus))\b/;
+const housingReferral = /\b(?:yakinlardaki|universite disindaki|off campus only|municipal dormitor\w*|kyk yurt\w*|kredi ve yurtlar kurum\w*)\b/;
+
+function entities(value) {
+  const named = { amp: "&", nbsp: " ", lt: "<", gt: ">", apos: "'", quot: '"', ndash: "–", mdash: "—", rsquo:"’", lsquo:"‘", rdquo:"”", ldquo:"“",
+    ccedil:"ç", Ccedil:"Ç", scedil:"ş", Scedil:"Ş", gbreve:"ğ", Gbreve:"Ğ", uuml:"ü", Uuml:"Ü", ouml:"ö", Ouml:"Ö",
+    Idot:"İ", inodot:"ı" };
+  return value.replace(/&(#x[\da-fA-F]+|#\d+|[a-zA-Z]+);/g, (raw, key) => {
+    if (key[0] !== "#") return named[key] ?? raw;
+    const n = key[1].toLowerCase() === "x" ? parseInt(key.slice(2),16) : Number(key.slice(1));
+    return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : raw;
+  });
+}
+
+function plain(html) {
+  return entities(html.replace(/<[^>]*>/g," ")).replace(/\s+/g," ").trim();
+}
+
+function normalize(value) {
+  return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replaceAll("ı","i")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+
+function safeDomain(input) {
+  if (typeof input !== "string" || !input.trim() || input.length > 255) return null;
+  try {
+    const text = input.trim();
+    const url = new URL(/^https?:\/\//i.test(text) ? text : "https://" + text);
+    const host = url.hostname.toLowerCase().replace(/^www\./,"").replace(/\.$/,"");
+    if (!["https:","http:"].includes(url.protocol) || url.port || url.username || url.password
+      || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,60}[a-z0-9])$/.test(host)
+      || /\.(?:localhost|local|internal|test|example|invalid|onion)$/.test(host)) return null;
+    return host;
+  } catch {
+    return null;
+  }
+}
+
+function within(raw, base, domain, allowHttpUpgrade = false) {
+  try {
+    const url = new URL(entities(raw), base);
+    const host = url.hostname.replace(/\.$/,"").toLowerCase();
+    if (host !== domain && !host.endsWith("." + domain)) return null;
+    if ((url.protocol !== "https:" && !(allowHttpUpgrade && url.protocol === "http:")) || url.username || url.password || url.port) return null;
+    url.protocol = "https:";
+    url.hash = "";
+    if (url.href.length > 450) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+async function limitedText(response, budget, allowance) {
+  if (Number(response.headers.get("Content-Length")) > allowance) return null;
+  const mime = response.headers.get("Content-Type") ?? "";
+  if (mime && !/text|html|xml|octet-stream/i.test(mime)) return null;
+  const reader = response.body?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder();
+  let contents = "";
+  let accrued = 0;
+  try {
+    while (true) {
+      const {done,value} = await reader.read();
+      if (done) break;
+      accrued += value.byteLength;
+      budget.bytes += value.byteLength;
+      if (accrued > allowance || budget.bytes > maxTotalBytes) return null;
+      contents += decoder.decode(value,{stream:true});
+    }
+    return contents + decoder.decode();
+  } finally {
+    await reader.cancel().catch(() => {});
+  }
+}
+
+function parseRobots(txt) {
+  const sitemaps = [];
+  const rules = [];
+  let active = false;
+  let hasRules = false;
+  for (const line of txt.split(/\r?\n/)) {
+    const match = line.split("#",1)[0].match(/^\s*([^:]+):\s*(.*?)\s*$/);
+    if (!match) continue;
+    const [,type,value] = match;
+    if (type.toLowerCase() === "sitemap" && value) sitemaps.push(value);
+    if (type.toLowerCase() === "user-agent") {
+      if (hasRules) { active = false; hasRules = false; }
+      active ||= value === "*" || /universiteatlas/i.test(value);
+    }
+    if (/^(?:allow|disallow)$/i.test(type)) {
+      hasRules = true;
+      if (active && value.startsWith("/")) {
+        const terminal = value.endsWith("$");
+        const pattern = value.slice(0,terminal ? -1 : undefined).split("*")
+          .map(piece=>piece.replace(/[.+?^${}()|[\]\\]/g,"\\$&")).join(".*");
+        rules.push({ re:new RegExp("^"+pattern+(terminal?"$":"")), length:value.length, allow:/^allow$/i.test(type) });
+      }
+    }
+  }
+  return { sitemaps, rules };
+}
+
+function allowed(url, rules) {
+  const relevant = rules.filter(rule => rule.re.test(url.pathname + url.search));
+  return !relevant.length || relevant.sort((a,b)=>b.length-a.length || Number(b.allow)-Number(a.allow))[0].allow;
+}
+
+function routeKey(url) {
+  const host = url.hostname.replace(/^www\./,"");
+  return host + url.pathname.replace(/\/+$/, "") + url.search;
+}
+
+function inspectHtml(html) {
+  const clean = html.replace(/<!--[\s\S]*?-->/g," ").replace(/<(script|style|template|svg)\b[^>]*>[\s\S]*?<\/\1>/gi," ");
+  const title = plain(clean.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "");
+  const main = clean.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0]
+    ?? clean.match(/<article\b[^>]*>[\s\S]*?<\/article>/i)?.[0]
+    ?? clean.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)?.[1]
+    ?? clean;
+  const body = main.replace(/<(nav|header|footer|aside|menu)\b[^>]*>[\s\S]*?<\/\1>/gi," ");
+  const headings = [...body.matchAll(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>/gi)].map(group=>plain(group[1])).filter(Boolean);
+  const sections = body.split(/<\/(?:p|li|div|tr|section|h[1-6])\b[^>]*>/gi)
+    .map(plain).filter(line=>line.length >= 24 && line.length <= 1450);
+  const links = [...clean.matchAll(/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>([\s\S]*?)<\/a>/gi)]
+    .slice(0,3000).map(([,a,b,c,label])=>[a??b??c,plain(label)]);
+  const listItems = [...body.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)]
+    .slice(0,1500).map(group=>plain(group[1])).filter(line=>line.length < 180);
+  return { title, headings, sections, listItems, links };
+}
+
+function assess(page, url) {
+  const titles = normalize([page.title,...page.headings].join(" "));
+  const lines = page.sections.map(line=>[line,normalize(line)]).filter(([,line])=>!absence.test(line));
+  const sources = [];
+  for (const rubric of criteria) {
+    const relevant = rubric.id === "housing" ? lines.filter(([,line])=>!housingReferral.test(line)) : lines;
+    const body = relevant.map(([,line])=>line).join(" ");
+    const named = rubric.topic.test(titles);
+    const statements = relevant.filter(([,line]) => rubric.topic.test(line) && rubric.facts.test(line) && rubric.operation.test(line));
+    const evidence = statements[0]?.[0] ?? relevant.find(([,line])=>rubric.topic.test(line) && rubric.facts.test(line))?.[0];
+    const supported = rubric.facts.test(body) && rubric.operation.test(body);
+    const supportingSections = ["sports","labs","tech"].includes(rubric.id) && named && supported && evidence;
+    const verified = Boolean(statements.length || supportingSections);
+    if (verified || (named && evidence)) {
+      sources.push({id:rubric.id,label:rubric.label,url:url.href,excerpt:evidence?.slice(0,350),verified});
+    }
+  }
+  const inventory = facilityDirectory.test(normalize([page.title,page.headings[0] ?? ""].join(" ")));
+  const computingFacility = computingRoute.test(titles+" "+normalize(url.pathname));
+  const computingHardware = lines.find(([,line])=>clusteredComputing.test(line) && !futureFacility.test(line));
+  const current = lines.filter(([,line])=>!futureFacility.test(line) && !academicListItem.test(line));
+  for (const facility of specialtyFacilities) {
+    const listed = inventory && facility.key !== "gpu" && [...page.listItems,...page.headings].find(item=>{
+      const label = normalize(item);
+      return facility.topic.test(label) && facilityName.test(label)
+        && !academicListItem.test(label) && !absence.test(label) && !futureFacility.test(label);
+    });
+    const named = facility.topic.test(titles) && facilityName.test(titles);
+    const equipment = facility.key === "gpu" && computingFacility && computingHardware &&
+      current.find(([,line])=>multiGpu.test(line));
+    const statement = current.find(([,line])=>facility.topic.test(line) && facility.facts.test(line) &&
+      facilityOperation.test(line) && (facility.key === "gpu" || facilityName.test(line)));
+    const description = named && facility.key !== "gpu" && current.find(([,line])=>
+      facility.topic.test(line) && facility.facts.test(line) && facilityOperation.test(line));
+    const evidence = listed || statement?.[0] || description?.[0] ||
+      (equipment && [computingHardware[0], equipment[0]].join(" · "));
+    if (evidence) sources.push({id:facility.id,specialty:facility.key,label:facility.label,url:url.href,excerpt:evidence.slice(0,350),verified:true});
+  }
+  return sources;
+}
+
+function routeSignal(url, title) {
+  const path = normalize(decodeURIComponent(url.pathname));
+  const combined = normalize(`${path} ${title} ${url.hostname.replace(/\./g," ")}`);
+  const specialties = specialtyFacilities.filter(facility=>facility.topic.test(combined)).map(facility=>facility.key);
+  const topics = criteria.filter(rubric=>rubric.topic.test(combined)).map(rubric=>rubric.id);
+  const isServicePage = /^(?:tr |en )?(?:accommodation|barinma|housing|student housing|sports facilities|spor olanaklari|laboratories|laboratuvarlar)$/.test(path);
+  const setting = /\b(?:altyapimiz|alt yapi|infrastructure|laboratories|laboratuvarlar|clean room|cleanroom|pre seed fund)\b/.test(path);
+  const directory = researchDirectory.test(normalize(decodeURIComponent(url.pathname.split("/").filter(Boolean).at(-1) ?? "")));
+  const technologyOffice = /\btto\b/.test(combined) && topics.includes("fund");
+  const hub = researchHub.test(combined) || facilityDirectory.test(combined);
+  if (computingRoute.test(combined) && !specialties.includes("gpu")) specialties.push("gpu");
+  const relevance = administrative.test(path) || press.test(combined) ? 0
+    : directory ? 15 : isServicePage ? 13 : technologyOffice ? 12 : setting ? 11 : hub ? 10 : specialties.length ? 10 : topics.length ? 7
+      : directHub.test(combined) ? 6 : relevantPath.test(combined) ? 2 : 0;
+  return { topics, specialties, relevance };
+}
+
+export async function campusSources(rootDomain, fetcher = fetch) {
+  const domain = safeDomain(rootDomain);
+  if (!domain) return {sources:[],status:"unavailable"};
+  const root = new URL("https://" + domain + "/");
+  const start = Date.now();
+  const budget = {requests:0,bytes:0};
+  const robots = new Map();
+  const queued = new Map();
+  const fetched = new Set();
+  const result = new Map();
+  let parkHost = null;
+  let accessible = false;
+
+  const verified = id => result.get(id)?.verified || specialtyFacilities.some(facility=>
+    facility.id === id && result.has(facility.key));
+
+  async function read(requestUrl, allowance, enforceRobots = false) {
+    const scope = within(requestUrl.href,root,domain) ? domain : parkHost;
+    if (!scope) return null;
+    let url = requestUrl;
+    for (let hop=0; hop<3; hop++) {
+      if (budget.requests >= maxRequests || budget.bytes >= maxTotalBytes) return null;
+      const remaining = Math.min(perRequestMs,deadlineMs-(Date.now()-start));
+      if (remaining <= 0) return null;
+      const controller = new AbortController();
+      let timer;
+      budget.requests++;
+      try {
+        const timedOut = new Promise(resolve=> {
+          timer=setTimeout(()=>{ controller.abort(); resolve(null); },remaining);
+        });
+        const fetching = (async () => {
+          const response = await fetcher(url.href, {
+            method:"GET",redirect:"manual",signal:controller.signal,credentials:"omit",referrerPolicy:"no-referrer",
+            headers:{Accept:"text/html, application/xml, text/plain;q=0.9, */*;q=0.1","User-Agent":"UniversiteAtlas/1.0"},
+          });
+          if (response.url && !within(response.url,url,scope)) {
+            await response.body?.cancel().catch(()=>{});
+            return null;
+          }
+          if ([301,302,303,307,308].includes(response.status)) {
+            const to = response.headers.get("Location");
+            await response.body?.cancel().catch(()=>{});
+            // Older university sites sometimes advertise HTTP on a canonical-host
+            // redirect. Follow only the verified domain, always over HTTPS.
+            return to ? {next:within(to,url,scope,true)} : null;
+          }
+          if (!response.ok) {
+            await response.body?.cancel().catch(()=>{});
+            return null;
+          }
+          const text = await limitedText(response,budget,allowance);
+          return text === null ? null : {url,text};
+        })();
+        const found = await Promise.race([timedOut,fetching]);
+        if (!found || !Object.hasOwn(found,"next")) return found;
+        if (!found.next || found.next.href === url.href) return null;
+        if (enforceRobots && !allowed(found.next,(await robotFor(found.next)).rules)) return null;
+        url = found.next;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
+  async function robotFor(url) {
+    if (!robots.has(url.origin)) {
+      const task=read(new URL("/robots.txt",url),72_000)
+        .then(file=>{
+          const parsed=parseRobots(file?.text??"");
+          if (file && file.url.origin !== url.origin && !robots.has(file.url.origin)) {
+            robots.set(file.url.origin,Promise.resolve(parsed));
+          }
+          return parsed;
+        });
+      robots.set(url.origin,task);
+    }
+    return robots.get(url.origin);
+  }
+
+  function nominatePark(raw, base, description, depth) {
+    const park = criteria.find(item=>item.id==="park");
+    if (!park.topic.test(normalize(description))) return;
+    let target;
+    try { target = new URL(entities(raw),base); } catch { return; }
+    if (!parkDomain.test(target.hostname)) return;
+    const host = safeDomain(target.href);
+    if (!host || (parkHost && host!==parkHost) || !within(target.href,base,host,true)) return;
+    parkHost = host;
+    enqueue(raw,base,description,depth,true);
+  }
+
+  function enqueue(raw, base, description, depth, externalPark = false) {
+    const scope = externalPark ? parkHost : domain;
+    const url=within(raw,base,scope,true);
+    if (!url || excludedAsset.test(url.pathname) || fetched.has(routeKey(url)) || !url.pathname.startsWith("/")) return;
+    if (url.search && !/^[?](?:id|page_id|lang)=[a-z\d_-]{1,16}$/i.test(url.search)) return;
+    let signal;
+    try {
+      const path=normalize(decodeURIComponent(url.pathname));
+      if (externalPark && depth > 1 && !parkInformation.test(path+" "+normalize(description))) return;
+      signal=externalPark ? {topics:["park"],specialties:[],relevance:14+(parkInformation.test(path)?2:0)+Number(Boolean(path))}
+        : routeSignal(url,description);
+      if (!signal.relevance || excludedPath.test(path)) return;
+    } catch { return; }
+    const key=routeKey(url);
+    const current=queued.get(key);
+    if (!current || signal.relevance > current.signal.relevance) queued.set(key,{url,signal,depth,externalPark});
+  }
+
+  async function visit(url, depth, externalPark = false) {
+    if (fetched.has(routeKey(url))) return;
+    fetched.add(routeKey(url));
+    const rules=await robotFor(url);
+    if (!allowed(url,rules.rules)) return;
+    const file=await read(url,maxBodyBytes,true);
+    if (!file || !/<(?:html|body|title|main)\b/i.test(file.text)) return;
+    fetched.add(routeKey(file.url));
+    accessible=true;
+    const page=inspectHtml(file.text);
+    const backlinks = externalPark && page.links.some(([href])=>within(href,file.url,domain,true));
+    const sources = assess(page,file.url);
+    if (backlinks) {
+      const park = criteria.find(item=>item.id==="park");
+      const name = normalize([page.title,...page.headings].join(" "));
+      const operating = park.topic.test(name) && page.sections.find(item=>
+        parkActivity.test(normalize(item)) && !futureFacility.test(normalize(item)));
+      if (operating) sources.push({id:"park",label:park.label,url:file.url.href,excerpt:operating.slice(0,350),verified:true});
+    }
+    for (const source of sources) {
+      if (externalPark && (source.id!=="park" || !backlinks || !source.verified)) continue;
+      const key = source.specialty ?? source.id;
+      const existing = result.get(key);
+      if (!existing || (!existing.verified && source.verified)) result.set(key,source);
+    }
+    if (externalPark) {
+      if (depth < 2 && !verified("park")) {
+        for (const [href,title] of page.links) enqueue(href,file.url,title,depth+1,true);
+      }
+      return;
+    }
+    const research = researchHub.test(normalize([page.title,...page.headings,file.url.pathname].join(" ")));
+    const subdomain = file.url.hostname.replace(/^www\./,"")!==domain;
+    const inventory = facilityDirectory.test(normalize([page.title,...page.headings].join(" "))) ||
+      /\b(?:laboratories|laboratuvarlar|infrastructure|alt yapi)\b/.test(normalize(file.url.pathname));
+    if (depth < 2 || (depth < 3 && (research || subdomain)) || (depth < 4 && subdomain && inventory)) {
+      for (const [href,title] of page.links) {
+        if (depth < 3 || computingRoute.test(normalize(href+" "+title)) ||
+            specialtyFacilities.some(facility=>facility.topic.test(normalize(title)))) {
+          enqueue(href,file.url,title,depth+1);
+        }
+        if (depth === 0 && !verified("park") && !within(href,file.url,domain,true)) nominatePark(href,file.url,title,depth+1);
+      }
+    }
+    return file.url;
+  }
+
+  async function sitemap(raw,depth=0) {
+    const url=within(raw,root,domain,true);
+    if (!url || fetched.has(routeKey(url)) || depth > 1) return;
+    fetched.add(routeKey(url));
+    const rules=await robotFor(url);
+    if (!allowed(url,rules.rules)) return;
+    const file=await read(url,maxBodyBytes,true);
+    if (!file) return;
+    const links=[...file.text.matchAll(/<loc(?:\s[^>]*)?>([^<]+)<\/loc>/gi)].slice(0,3500).map(match=>match[1].trim());
+    if (/<sitemapindex\b/i.test(file.text)) {
+      await Promise.all(links.slice(0,2).map(child=>sitemap(child,depth+1)));
+    } else {
+      for (const href of links) enqueue(href,file.url,"",1);
+    }
+  }
+
+  const rootRules=await robotFor(root);
+  await Promise.all([visit(root,0),sitemap(rootRules.sitemaps[0]??new URL("/sitemap.xml",root).href)]);
+  if (accessible && domain.endsWith(".edu.tr")) {
+    const nominations = [
+      ["sks", "Kampüs yaşamı, spor tesisleri ve öğrenci yurtları"],
+      ["merkezlab", "Merkezi araştırma laboratuvarı"],
+      ["labsis", "Laboratuvar yönetim sistemi"],
+      ["tto", "Teknoloji transfer ofisi girişimci fonu"],
+    ];
+    for (const [site, description] of nominations) enqueue(`https://${site}.${domain}/`,root,description,1);
+  }
+  while (queued.size && budget.requests < maxRequests && Date.now()-start < deadlineMs) {
+    if (criteria.every(item=>verified(item.id)) &&
+        specialtyFacilities.every(facility=>result.has(facility.key))) break;
+    const batch=[];
+    const tried=new Set();
+    const value=entry=>{
+      const remaining=entry.signal.topics.filter(id=>!verified(id)&&!tried.has(id)).length;
+      const newSpecialties=entry.signal.specialties.filter(key=>!result.has(key)&&!tried.has(key)).length;
+      return entry.signal.relevance+remaining*5+newSpecialties*5-entry.depth;
+    };
+    while (queued.size && batch.length < 3) {
+      const next=[...queued.values()].sort((a,b)=>value(b)-value(a))[0];
+      batch.push(next);
+      queued.delete(routeKey(next.url));
+      for (const id of [...next.signal.topics,...next.signal.specialties]) tried.add(id);
+    }
+    await Promise.all(batch.map(({url,depth,externalPark})=>
+      externalPark && verified("park") ? null : visit(url,depth,externalPark)));
+  }
+
+  const sources=criteria.flatMap(({id})=>[...result.values()].filter(source=>source.id===id));
+  const count=criteria.filter(({id})=>verified(id)).length;
+  const status=count===criteria.length?"verified":count?"partial":accessible?"unverified":"unavailable";
+  return {sources,status};
+}

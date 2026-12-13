@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102632">
+  <meta name="description" content="Türkiye vakıf üniversiteleri ile dünyadaki özel üniversitelerin yıllık öğrenim ücretlerini QS sırası, ülke grubu ve alana göre karşılaştırın.">
+  <title>universiteatlas | Türkiye ve dünya</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./chart-tooltip.js" defer></script>
+  <script src="./chart.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#karsilastirma">Karşılaştırmaya geç</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="./" aria-label="universiteatlas, ana sayfa"><img src="./logo.png" width="30" height="30" alt="">universiteatlas</a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#karsilastirma">Karşılaştırma</a>
+        <a href="./rubrik.html">Rubrik</a>
+        <a href="#yontem">Yöntem</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="frame hero-layout">
+        <div>
+          <p class="kicker">QS 2027 VERİLERİYLE ÜCRET KARŞILAŞTIRMASI</p>
+          <h1 id="page-title">Özel üniversite ücretleri<br>Türkiye ve dünyada</h1>
+          <p class="hero-copy">Türkiye’deki vakıf üniversitelerini dünyadaki özel üniversitelerle karşılaştırın. Yıllık ücretleri mühendislik, hekimlik ve diğer alanlarda inceleyin.</p>
+          <a class="hero-link" href="#karsilastirma">Karşılaştırmayı aç</a>
+        </div>
+        <dl class="hero-data" aria-label="Veri kapsamı">
+          <div><dt>Yurt dışı özel üniversitesi</dt><dd>194</dd></div>
+          <div><dt>Türkiye vakıf üniversitesi</dt><dd>13</dd></div>
+          <div><dt>Program ücreti kaydı</dt><dd>449</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="karsilastirma" class="frame comparison" aria-labelledby="comparison-title">
+      <div id="atlas-chart">
+        <div class="section-head">
+          <h2 id="comparison-title">Sıralama ve öğrenim ücreti</h2>
+          <p>Ücret özeti için bir noktanın, regresyon denklemi için bir çizginin üzerine gelin veya dokunun.</p>
+        </div>
+
+        <div class="controls" aria-label="Grafik filtreleri">
+          <div class="control-line">
+            <span id="country-label">Ülke grubu</span>
+            <div class="buttons" data-country-filter role="group" aria-labelledby="country-label">
+              <button type="button" data-country-scope="all" aria-pressed="true">Tümü</button>
+              <button type="button" data-country-scope="exclude-us" aria-pressed="false">ABD hariç</button>
+              <button type="button" data-country-scope="us-turkey" aria-pressed="false">ABD ve Türkiye</button>
+            </div>
+          </div>
+          <div class="control-line">
+            <span id="axis-label">QS konumu</span>
+            <div class="buttons" role="group" aria-labelledby="axis-label">
+              <button type="button" data-axis-mode="qs-rubric" data-tooltip="Aynı QS bandındaki kurumları kampüs ve araştırma rubriğine göre banda dağıtır." aria-pressed="true">Rubrik konumu</button>
+              <button type="button" data-axis-mode="qs-midpoint" data-tooltip="QS bir sıra aralığı yayımladığında kurum o aralığın orta noktasına yerleştirilir." aria-pressed="false">Bant ortası</button>
+            </div>
+          </div>
+          <div class="control-line">
+            <span id="series-label">Seriler</span>
+            <div class="buttons" data-legend role="group" aria-labelledby="series-label"></div>
+          </div>
+        </div>
+
+        <p class="chart-status" data-status role="status">Grafik yükleniyor…</p>
+        <div class="chart-meta">
+          <p class="chart-status" data-country-count aria-live="polite"></p>
+          <button class="export-button" type="button" data-excel-export disabled>Excel indir</button>
+        </div>
+        <p class="export-status" data-export-status role="status"></p>
+        <div class="chart-plot">
+          <svg id="fee-chart" class="fee-chart" role="group" aria-label="QS 2027 sırası ve yıllık öğrenim ücreti" aria-describedby="atlas-chart-desc">
+            <desc id="atlas-chart-desc">Mühendislik, hekimlik ve diğer alanların ücret noktaları ile Türkiye ve yurt dışı eğilim çizgileri. Klavyeyle noktalara ve çizgilere ulaşıldığında ok tuşlarıyla gezinilebilir.</desc>
+            <g data-axes aria-hidden="true"></g>
+            <g data-points></g>
+            <g data-fits></g>
+          </svg>
+          <button class="rank-scale-button" type="button" data-rank-scale aria-controls="fee-chart" aria-pressed="false" data-tooltip="Yatay eksende üst sıralara daha fazla yer ayırır. Noktalar ve regresyon denklemleri aynı QS değerlerini kullanır." hidden>Logaritmik ölçek</button>
+        </div>
+        <div class="chart-key" aria-label="Grafik işaretleri">
+          <span><span class="chart-dot" aria-hidden="true"></span>Türkiye</span>
+          <span>İçi boş işaret · Tam ücretli kontenjan açılmadı</span>
+          <span>Kesik çerçeve · Tahmini QS konumu</span>
+        </div>
+        <details class="shape-key">
+          <summary>Nokta şekilleri</summary>
+          <p>▲ Mühendislik var, hekimlik ücreti yok. ■ Mühendislik ve hekimlik var. ● Üç alanda da ücret var. ◆ Mühendislik dışındaki alanlar.</p>
+        </details>
+
+        <section class="insights" aria-labelledby="insights-title">
+          <h3 id="insights-title">Seçili görünüm ne söylüyor?</h3>
+          <div data-insights aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="yontem" class="method" aria-labelledby="method-title">
+      <div class="frame method-layout">
+        <div>
+          <h2 id="method-title">Yöntem ve kaynaklar</h2>
+          <p>Karşılaştırmanın kapsamı ve grafiği okurken dikkat edilmesi gereken farklar.</p>
+        </div>
+        <div class="method-details">
+          <details open>
+            <summary>Yıllık ücretler</summary>
+            <p>Yurt dışı örneklemi, QS 2027 ilk 1.400 bandında yer alan ve yayımlanmış ücret verisi bulunan 194 özel üniversiteyi kapsar. Ücretler ağırlıkla 2026–27 tarifeleridir. Her nokta kendi ücret dönemini gösterir. Türkiye verileri, YKS kontenjanları ve yayımlanmış liste ücretlerine dayanır. Yaşam giderleri ve toplam eğitim süresi kapsam dışındadır. ABD’deki standart MD ve DDS/DMD programları önceki üniversite eğitimi gerektirir. Otomatik burslar ödenen ücreti değiştirebilir.</p>
+            <p class="sources"><a href="https://www.osym.gov.tr/2026-yuksekogretim-kurumlari-sinavi-yks-yuksekogretim-programlari-ve-kontenjanlari-kilavuzu">ÖSYM 2026 YKS kılavuzu</a><a href="https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf">ECB 11 Aralık 2026 kurları</a><a href="https://med.nyu.edu/education/md-degree/affordability-financial-aid/cost-attendance/">NYU MD ücret ve burs örneği</a></p>
+          </details>
+          <details>
+            <summary>QS sırası ve tahminler</summary>
+            <p>Yatay eksen QS 2027 genel üniversite sırasıdır. Bant içi rubrik konumu, aynı QS bandındaki kurumları kampüs ve araştırma göstergeleriyle dağıtır. QS sırası yayımlanmayan sekiz Türk vakıf üniversitesi THE bandı ve rubrikle tahmin edilen konumlarda gösterilir. Bu konumları kesik çerçeve işaretler. Tahminler 883 QS–THE eşleşmesine dayanır. QS 1.401+ kayıtları kalibrasyonda alt sınırlarıyla kullanıldı.</p>
+            <p class="sources"><a href="./rubrik.html">Rubrik ve Türkiye sıralaması</a><a href="./rubrik.html#hesaplayici">QS tahmini hesapla</a><a href="https://www.topuniversities.com/world-university-rankings">QS Dünya Üniversite Sıralaması 2027</a><a href="https://www.timeshighereducation.com/world-university-rankings/methodology">THE 2027 yöntemi</a></p>
+          </details>
+          <details>
+            <summary>Medyanı ve çizgileri okuma</summary>
+            <p>Yurt dışı çizgileri her ücret kaydına, Türkiye çizgileri her üniversitenin alan medyanına aynı ağırlığı verir. Tam ücretli YKS kontenjanı açılmamış liste ücretleri, grafikte içi boş görünür. Çizgiler ve yorumlardaki medyanlar açık kontenjanları esas alır. Hekimlik, tıp ve diş hekimliğini birlikte kapsar.</p>
+            <p>Benzer bir ücretin karşılığını değerlendirirken programın akreditasyonu, diploma denkliği ve mezunların istihdam sonuçları da önemlidir. Grafik, fiyatı ve QS konumunu birlikte incelemeyi sağlar.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="frame"><span>universiteatlas</span><a href="#karsilastirma">Grafiğe dön</a></div></footer>
+</body>
+</html>

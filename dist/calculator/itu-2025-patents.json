@@ -1,0 +1,294 @@
+{
+  "institution": {
+    "name": "İstanbul Teknik Üniversitesi",
+    "theNid": "750"
+  },
+  "year": 2025,
+  "verifiedFamilyFloor": 31,
+  "identifiedGrantDocuments": {
+    "TR": 25,
+    "EP": 2,
+    "US": 5
+  },
+  "crossOfficeOverlaps": [
+    {
+      "family": "DOCDB:92075744",
+      "members": [
+        "EP4420146B1",
+        "TR2021016436B"
+      ]
+    }
+  ],
+  "institutionReported": {
+    "grantedPatents": 33,
+    "applicationsPatentsUtilityModelsDesigns": 60,
+    "url": "https://www.itu.edu.tr/docs/librariesprovider2/duyurular/istanbul-teknik-%C3%BCniversitesi-2025-y%C4%B1l%C4%B1-idare-faaliyet-raporu.pdf#page=184",
+    "applicationsUrl": "https://haberler.itu.edu.tr/docs/librariesprovider2/duyurular/istanbul-teknik-%C3%BCniversitesi-2025-y%C4%B1l%C4%B1-idare-faaliyet-raporu--.pdf#page=173"
+  },
+  "records": [
+    {
+      "id": "TR2022012994B",
+      "office": "TR",
+      "date": "2025-01-21",
+      "url": "https://webim.turkpatent.gov.tr/file/8dd2c7f1-75e6-42b9-bd7a-fbbdab4a7c7b#page=218",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2022012994"
+    },
+    {
+      "id": "TR201914321B",
+      "office": "TR",
+      "date": "2025-02-21",
+      "url": "https://webim.turkpatent.gov.tr/file/256db1f2-03ae-447c-ba2c-44126a9f40d9#page=165",
+      "authorityCrossCheck": false,
+      "familyKey": "TR201914321"
+    },
+    {
+      "id": "TR2021016436B",
+      "office": "TR",
+      "date": "2025-02-21",
+      "url": "https://webim.turkpatent.gov.tr/file/256db1f2-03ae-447c-ba2c-44126a9f40d9#page=210",
+      "authorityCrossCheck": true,
+      "familyKey": "DOCDB:92075744"
+    },
+    {
+      "id": "TR2022021001B",
+      "office": "TR",
+      "date": "2025-02-21",
+      "url": "https://webim.turkpatent.gov.tr/file/256db1f2-03ae-447c-ba2c-44126a9f40d9#page=274",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2022021001"
+    },
+    {
+      "id": "TR2023001947B",
+      "office": "TR",
+      "date": "2025-02-21",
+      "url": "https://webim.turkpatent.gov.tr/file/256db1f2-03ae-447c-ba2c-44126a9f40d9#page=283",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023001947"
+    },
+    {
+      "id": "TR2022009917B",
+      "office": "TR",
+      "date": "2025-03-21",
+      "url": "https://webim.turkpatent.gov.tr/file/a9441431-2466-48b0-8744-f542e905771b#page=194",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2022009917"
+    },
+    {
+      "id": "TR2023009147B",
+      "office": "TR",
+      "date": "2025-03-21",
+      "url": "https://webim.turkpatent.gov.tr/file/a9441431-2466-48b0-8744-f542e905771b#page=261",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023009147"
+    },
+    {
+      "id": "TR201900222B",
+      "office": "TR",
+      "date": "2025-04-21",
+      "url": "https://webim.turkpatent.gov.tr/file/df6b6d98-850b-4a5e-8438-0a43a19ce111#page=140",
+      "authorityCrossCheck": true,
+      "familyKey": "TR201900222"
+    },
+    {
+      "id": "TR201815902B",
+      "office": "TR",
+      "date": "2025-05-21",
+      "url": "https://webim.turkpatent.gov.tr/file/634d59c7-7951-4adf-ba61-98a8b308b0fb#page=155",
+      "authorityCrossCheck": true,
+      "familyKey": "TR201815902"
+    },
+    {
+      "id": "TR201905600B",
+      "office": "TR",
+      "date": "2025-06-23",
+      "url": "https://webim.turkpatent.gov.tr/file/86a6a461-db95-4f0b-a8a3-1464d68f06f1#page=158",
+      "authorityCrossCheck": true,
+      "familyKey": "TR201905600"
+    },
+    {
+      "id": "TR2023018508B",
+      "office": "TR",
+      "date": "2025-07-21",
+      "url": "https://webim.turkpatent.gov.tr/file/efc183a9-adb6-4e6a-b80a-79c28e34418f#page=320",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023018508"
+    },
+    {
+      "id": "TR2024000377B",
+      "office": "TR",
+      "date": "2025-07-21",
+      "url": "https://webim.turkpatent.gov.tr/file/efc183a9-adb6-4e6a-b80a-79c28e34418f#page=344",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2024000377"
+    },
+    {
+      "id": "TR2023006427B",
+      "office": "TR",
+      "date": "2025-09-22",
+      "url": "https://webim.turkpatent.gov.tr/file/067d06e6-dc11-4c25-884f-4521989c6219#page=287",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023006427"
+    },
+    {
+      "id": "TR202003100B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=195",
+      "authorityCrossCheck": true,
+      "familyKey": "TR202003100"
+    },
+    {
+      "id": "TR2023002998B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=431",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023002998"
+    },
+    {
+      "id": "TR2023003251B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=433",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023003251"
+    },
+    {
+      "id": "TR2023012895B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=540",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023012895"
+    },
+    {
+      "id": "TR2023015033B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=571",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023015033"
+    },
+    {
+      "id": "TR2024002432B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=721",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2024002432"
+    },
+    {
+      "id": "TR2024002753B",
+      "office": "TR",
+      "date": "2025-10-21",
+      "url": "https://webim.turkpatent.gov.tr/file/0e981abf-4907-4e7d-8f37-d066c1ff5ffd#page=725",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2024002753"
+    },
+    {
+      "id": "TR2022004863B",
+      "office": "TR",
+      "date": "2025-11-21",
+      "url": "https://webim.turkpatent.gov.tr/file/b8ed6897-94ea-4a4e-8087-d105fd8f059b#page=224",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2022004863"
+    },
+    {
+      "id": "TR2023006090B",
+      "office": "TR",
+      "date": "2025-11-21",
+      "url": "https://webim.turkpatent.gov.tr/file/b8ed6897-94ea-4a4e-8087-d105fd8f059b#page=267",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023006090"
+    },
+    {
+      "id": "TR2023008956B",
+      "office": "TR",
+      "date": "2025-11-21",
+      "url": "https://webim.turkpatent.gov.tr/file/b8ed6897-94ea-4a4e-8087-d105fd8f059b#page=276",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2023008956"
+    },
+    {
+      "id": "TR2024003967B",
+      "office": "TR",
+      "date": "2025-11-21",
+      "url": "https://webim.turkpatent.gov.tr/file/b8ed6897-94ea-4a4e-8087-d105fd8f059b#page=356",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2024003967"
+    },
+    {
+      "id": "TR2024001024B",
+      "office": "TR",
+      "date": "2025-12-22",
+      "url": "https://webim.turkpatent.gov.tr/file/5d21892d-e86e-4e76-81de-c9acdaace53f#page=407",
+      "authorityCrossCheck": true,
+      "familyKey": "TR2024001024"
+    },
+    {
+      "id": "EP4420146B1",
+      "office": "EP",
+      "date": "2025-02-12",
+      "familyKey": "DOCDB:92075744",
+      "url": "https://register.epo.org/application?number=EP22817828",
+      "publicFamilyRecord": "https://patents.google.com/patent/EP4420146B1/en",
+      "priority": "TR2021016436"
+    },
+    {
+      "id": "EP4091130B1",
+      "office": "EP",
+      "date": "2025-10-29",
+      "familyKey": "DOCDB:80353763",
+      "url": "https://register.epo.org/application?number=EP21862237",
+      "publicFamilyRecord": "https://patents.google.com/patent/EP4091130B1/en",
+      "priority": "TR202013601"
+    },
+    {
+      "id": "US12214672B2",
+      "office": "US",
+      "date": "2025-02-04",
+      "familyKey": "GOOGLE:84526329",
+      "url": "https://patentcenter.uspto.gov/applications/18019246",
+      "publicFamilyRecord": "https://patents.google.com/patent/US12214672B2/en",
+      "priority": "TR2021009693"
+    },
+    {
+      "id": "US12392363B2",
+      "office": "US",
+      "date": "2025-08-19",
+      "familyKey": "GOOGLE:85162016",
+      "url": "https://patentcenter.uspto.gov/applications/18557602",
+      "publicFamilyRecord": "https://patents.google.com/patent/US12392363B2/en",
+      "priority": "TR2021007340"
+    },
+    {
+      "id": "US12478613B2",
+      "office": "US",
+      "date": "2025-11-25",
+      "familyKey": "GOOGLE:77491828",
+      "url": "https://patentcenter.uspto.gov/applications/17904997",
+      "publicFamilyRecord": "https://patents.google.com/patent/US12478613B2/en",
+      "priority": "TR202002935"
+    },
+    {
+      "id": "US12478908B2",
+      "office": "US",
+      "date": "2025-11-25",
+      "familyKey": "PCT:TR2020050487",
+      "url": "https://patentcenter.uspto.gov/applications/18008194",
+      "publicFamilyRecord": "https://patents.google.com/patent/US20230173423A1/en",
+      "priority": "PCT/TR2020/050487"
+    },
+    {
+      "id": "US12502392B2",
+      "office": "US",
+      "date": "2025-12-23",
+      "familyKey": "GOOGLE:77391506",
+      "url": "https://patentsgazette.uspto.gov/week51/OG/html/1541-4/US12502392-20251223.html",
+      "publicFamilyRecord": "https://patents.google.com/patent/US20230098888A1/en",
+      "priority": "TR202002327"
+    }
+  ],
+  "scope": "İTÜ ve üniversitenin bilimsel araştırma proje birimi, tek ve ortak hak sahipliğinde, ABD/Avrupa/Türkiye ofislerinde 2025 ilk tescil olarak bulunan kayıtlar. 31 doğrulanmış alt sayım; bütün ofisleri veya üniversite raporunun farklı kapsamını temsil etmez."
+}
