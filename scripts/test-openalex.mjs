@@ -13,7 +13,7 @@ test("verifies the ROR match and uses the fixed article window with server-only 
     assert.equal(url.origin, "https://api.openalex.org");
     assert.equal(url.href.includes(key), false);
     assert.equal(options.headers.Authorization, `Bearer ${key}`);
-    assert.equal(options.redirect, "error");
+    assert.equal(options.redirect, "manual");
     if (calls.length === 1) return Response.json({ id: "https://openalex.org/I123", ror });
     assert.equal(url.searchParams.get("filter"), "institutions.id:I123,type:article,from_publication_date:2021-01-01,to_publication_date:2025-12-31");
     return Response.json({ meta: { count: 128 } });

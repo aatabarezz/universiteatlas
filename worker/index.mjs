@@ -98,8 +98,9 @@ async function publicationsFor(url, env, ctx) {
 
   const institution = profile ?? await organization(id, ror);
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
-  const publications = await queryOpenAlexArticles(institution, apiKey);
-  if (!publications) return response({ error: "OpenAlex sayımı doğrulanamadı." }, 503);
+  let source;
+  const publications = await queryOpenAlexArticles(institution, apiKey, undefined, failure => { source = failure; });
+  if (!publications) return response({ error: "OpenAlex sayımı doğrulanamadı.", source }, 503);
   const result = response(publications, 200, "public, max-age=86400");
   if (cache) ctx?.waitUntil(cache.put(cacheUrl.href, result.clone()).catch(() => {}));
   return result;
