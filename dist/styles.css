@@ -122,7 +122,25 @@ h2 { font-size: clamp(2rem, 4.7vw, 3.5rem); line-height: 1.05; }
 .insight h4 { margin: 0 0 .55rem; font-size: 1rem; }
 .insight p { margin: .45rem 0 0; }
 .insight .measurement { color: var(--muted); font-size: .88rem; }
+.insight-cohort + .insight-cohort { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--line); }
+.insight-cohort h5 { margin: 0; font-size: .9rem; }
 .insight-note { color: var(--muted); font-size: .9rem; margin: 1.1rem 0 0; }
+
+.fee-records { margin-block-start: 1.4rem; border-top: 1px solid var(--line); padding-block: .8rem; }
+.fee-records summary { font-weight: 680; cursor: pointer; }
+.fee-records label { display: block; font-size: .9rem; margin-block: .85rem .2rem; }
+.fee-records input {
+  width: min(100%, 26rem);
+  min-height: 44px;
+  border: 1px solid #71948f;
+  border-radius: 3px;
+  padding: .45rem .65rem;
+  font: inherit;
+}
+.fee-record-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .6rem; }
+.fee-record { background: var(--surface); padding: .65rem .85rem; overflow-wrap: anywhere; }
+.fee-record h4, .fee-record p { margin-block: .2rem; }
+.fee-record p { font-size: .875rem; }
 
 .method { background: #eef4f4; padding-block: clamp(2.65rem, 6vw, 4.5rem); }
 .method-layout { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.25fr); gap: 1.6rem clamp(2rem, 7vw, 6rem); }

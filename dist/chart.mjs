@@ -1,14 +1,26 @@
 import { renderInsights } from "./insights.mjs";
 import { downloadRanking } from "./excel.mjs";
+import { loadRankingSnapshot } from "./ranking-data.mjs";
+import { attachTuitionEvidence } from "./fee-data.mjs";
+import { connectFeeRecords } from "./fee-records.mjs";
+import { medicalBenchmark } from "./medical-peers.mjs";
 
 const root = document.getElementById("atlas-chart");
 const status = root.querySelector("[data-status]");
 
 async function start() {
   try {
-    const response = await fetch(new URL("./fees.json", import.meta.url));
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    initializeChart(root, await response.json());
+    const read = async path => {
+      const response = await fetch(new URL(path, import.meta.url));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    };
+    const [fees, evidence, ranking] = await Promise.all([
+      read("./fees.json"),
+      read("./tuition-provenance.json"),
+      loadRankingSnapshot()
+    ]);
+    initializeChart(root, attachTuitionEvidence(fees.rows, evidence.records), ranking);
     window.attachQsChartTooltips(root);
     status.hidden = true;
   } catch (error) {
@@ -17,8 +29,8 @@ async function start() {
   }
 }
 
-function initializeChart(root, data) {
-  const { rows, rankReferences, bandPositions, estimatedRanks } = data;
+function initializeChart(root, rows, ranking) {
+  const { rankReferences, bandPositions, estimates } = ranking;
   const svg = root.querySelector(".fee-chart");
   const axes = svg.querySelector("[data-axes]");
   const points = svg.querySelector("[data-points]");
@@ -27,9 +39,13 @@ function initializeChart(root, data) {
   const countryButtons = [...root.querySelectorAll("[data-country-scope]")];
   const countryCount = root.querySelector("[data-country-count]");
   const insightBox = root.querySelector("[data-insights]");
+  const showFeeRecords = connectFeeRecords(root.querySelector("[data-fee-records]"));
   const excelButton = root.querySelector("[data-excel-export]");
   const exportStatus = root.querySelector("[data-export-status]");
   const originalRanks = new Map(rows.map(row => [row[5].school, row[0]]));
+  const estimatedRank = school => originalRanks.get(school) === null ? estimates[school] : null;
+  const version = root.querySelector("[data-ranking-version]");
+  if (version) version.textContent = ranking.version;
   let exportView;
   let exporting = false;
   let lastInsightState = "";
@@ -87,7 +103,7 @@ function initializeChart(root, data) {
   });
   const color = group => `var(--qs-${group.id})`;
   const observedRankLimit = 1400;
-  const highestEstimate = Math.max(...Object.values(estimatedRanks).map(estimate => estimate.rank));
+  const highestEstimate = Math.max(...Object.values(estimates).map(estimate => estimate.rank));
   const maxRank = Math.ceil(Math.max(observedRankLimit, highestEstimate) / 100) * 100;
   const feeStep = 20000;
   const maxFee = Math.max(140000, Math.ceil(Math.max(...rows.map(row => row[1])) / feeStep) * feeStep);
@@ -217,7 +233,7 @@ function initializeChart(root, data) {
     const schoolSummaries = [...bySchool].map(([school, entries]) => {
       const areas = new Set(entries.flatMap(({ subjectIds, group }) => subjectIds ?? [group.id]));
       const areaNames = areaGroups.filter(({ id }) => areas.has(id) && enabled.has(id)).map(({ name }) => name);
-      const estimate = estimatedRanks[school];
+      const estimate = estimatedRank(school);
       const rank = estimate
         ? `Tahmini QS ≈ ${integer.format(estimate.rank)}`
         : entries[0].name.split(" · ")[1];
@@ -247,7 +263,7 @@ function initializeChart(root, data) {
       const listOnly = observations.every(point => point.benchmark?.listOnly);
       const cx = x(anchor.rank);
       const tooltip = pointSummary(observations);
-      const rubricOnly = observations.some(point => estimatedRanks[schoolOf(point.name, point.benchmark)]);
+      const rubricOnly = observations.some(point => estimatedRank(schoolOf(point.name, point.benchmark)));
       const marker = markerNode(markerShape(anchor.coverage), cx, y(anchor.fee), isTurkey ? 4.2 : 2.35, {
         fill: listOnly ? "var(--background)" : color(anchor.group), opacity: isTurkey ? 1 : 0.42,
         stroke: listOnly ? color(anchor.group) : rubricOnly ? "var(--foreground)" : "none",
@@ -317,8 +333,12 @@ function initializeChart(root, data) {
     const foreign = new Set(visible.filter(row => row[2] !== localCategory).map(row => row[5].school)).size;
     const local = new Set(visible.filter(row => row[2] === localCategory).map(row => row[5].school)).size;
     countryCount.textContent = `${foreign} yurt dışı üniversitesi${showTurkey ? ` · ${local} Türkiye vakıf üniversitesi` : ""}`;
-    exportView = { rows: visible, originalRanks, areas: activeGroups, rankReferences, axisMode, scope: countryScope, localCategory, showTurkey };
+    exportView = {
+      rows: visible, originalRanks, areas: activeGroups, rankReferences, ranking,
+      axisMode, scope: countryScope, localCategory, medicalCategory, showTurkey
+    };
     excelButton.disabled = exporting || !visible.length;
+    showFeeRecords(visible, medicalBenchmark(visible, localCategory, medicalCategory).byRecord);
     renderInsights(insightBox, {scope: countryScope, axisMode, activeGroups, showTurkey, rows: shownRows, localCategory, models});
   }
 
@@ -337,7 +357,7 @@ function initializeChart(root, data) {
     const visibleRows = countryRows[countryScope];
     const shownRows = visibleRows.map(row => {
       const school = schoolOf(row[3], row[5]);
-      const estimate = estimatedRanks[school];
+      const estimate = estimatedRank(school);
       if (row[0] === null && estimate) return [estimate.rank, ...row.slice(1)];
       const placement = bandPositions[school];
       return axisMode === "qs-rubric" && placement ? [placement[0], ...row.slice(1)] : row;

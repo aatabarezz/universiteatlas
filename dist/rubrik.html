@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./rubrik.css">
   <link rel="stylesheet" href="./calculator.css">
   <script type="module" src="./calculator.mjs"></script>
+  <script type="module" src="./ranking-table.mjs"></script>
 </head>
 <body class="rubric-page">
   <a class="skip-link" href="#siralamalar">Türkiye sıralamasına geç</a>
@@ -44,38 +45,25 @@
     <section id="siralamalar" class="frame comparison" aria-labelledby="ranking-title">
       <div class="section-head">
         <h2 id="ranking-title">Vakıf üniversitelerinin tahmini sıralaması</h2>
-        <p>13 üniversite, Türkiye dışındaki kurumlarla eğitilen ilk modelin tahminlerine göre sıralandı. Tablo 2021–2024 yayın ve 2025 patent verisiyle hazırlanan karşılaştırmayı gösterir.</p>
+        <p>13 üniversitenin tahmini ve yayımlanan sıraları yan yana gösterilir. Grafik, Excel ve bu tablo aynı <span data-ranking-version>QS 2027</span> çıktısını kullanır. Tahmin girdileri 2021–2024 yayın ve 2025 patent verileridir.</p>
       </div>
       <div class="rubric-table-wrap" role="region" aria-labelledby="ranking-title" tabindex="0">
         <table class="rubric-table" role="table" aria-describedby="ranking-note">
           <thead role="rowgroup">
             <tr role="row"><th role="columnheader" scope="col">Üniversite</th><th role="columnheader" scope="col">Tahmini QS sırası</th><th role="columnheader" scope="col">Resmî QS 2027</th><th role="columnheader" scope="col">THE 2027</th><th role="columnheader" scope="col">Rubrik alt puanı / 100</th></tr>
           </thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th role="rowheader" scope="row">Koç Üniversitesi</th><td role="cell" class="estimate-rank"><data value="375">≈375</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027"><a href="https://www.topuniversities.com/universities/koc-university">=329</a></td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/koc-university">326–350</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">58,8</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Sabancı Üniversitesi</th><td role="cell" class="estimate-rank"><data value="425">≈425</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027"><a href="https://www.topuniversities.com/universities/sabanci-university">=357</a></td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/sabanci-university">376–400</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">62,7</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bilkent Üniversitesi</th><td role="cell" class="estimate-rank"><data value="600">≈600</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027"><a href="https://www.topuniversities.com/universities/bilkent-university">=454</a></td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/bilkent-university">651–700</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">61,7</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Özyeğin Üniversitesi</th><td role="cell" class="estimate-rank"><data value="800">≈800</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027"><a href="https://www.topuniversities.com/universities/ozyegin-university">1.201–1.400</a></td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/ozyegin-university">801–1.000</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">46,9</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">İstanbul Nişantaşı Üniversitesi</th><td role="cell" class="estimate-rank"><data value="875">≈875</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/istanbul-nisantasi-university">801–1.000</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">33,9</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Bahçeşehir Üniversitesi</th><td role="cell" class="estimate-rank"><data value="975">≈975</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/bahcesehir-university">1.001–1.200</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">53,5</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">İstanbul Gelişim Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1075">≈1.075</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/istanbul-gelisim-university">1.201–1.400</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">44,4</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Yeditepe Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1250">≈1.250</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/yeditepe-university">1.401–1.600</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">52,9</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Acıbadem Mehmet Ali Aydınlar Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1350">≈1.350</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/acibadem-university">1.601–1.800</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">35,6</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">İstanbul Aydın Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1375">≈1.375</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027"><a href="https://www.topuniversities.com/universities/istanbul-aydin-university">1.201–1.400</a></td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/istanbul-aydin-university">1.601–1.800</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">33,3</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">İstanbul Okan Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1475">≈1.475</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/istanbul-okan-university">1.801–2.000</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">35,6</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">Üsküdar Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1550">≈1.550</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/uskudar-university">2.001+</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">35,5</td></tr>
-            <tr role="row"><th role="rowheader" scope="row">İstanbul Beykent Üniversitesi</th><td role="cell" class="estimate-rank"><data value="1600">≈1.600</data><small>Tahmini QS</small></td><td role="cell" data-metric="Resmî QS 2027">—</td><td role="cell" data-metric="THE 2027"><a href="https://www.timeshighereducation.com/world-university-rankings/beykent-university">2.001+</a></td><td role="cell" class="rubric-score" data-metric="Rubrik / 100">29,2</td></tr>
-          </tbody>
+          <tbody role="rowgroup" data-ranking-rows></tbody>
         </table>
       </div>
+      <p class="insight-note" role="status" data-ranking-status>Sıralama tablosu yükleniyor…</p>
       <p id="ranking-note" class="insight-note">Tahminler en yakın 25 sıraya yuvarlandı. Resmî QS sütununda <strong>=</strong> eşit sırayı, <strong>—</strong> 2027 genel sıralamasında kayıt bulunmadığını gösterir. THE’de <strong>+</strong> üst sınırı açık bandı belirtir.</p>
-      <p class="insight-note"><strong>Özyeğin’de sapma yüksek.</strong> Model yaklaşık 800. sıra tahmin ediyor. Resmî QS bandı 1.201–1.400.</p>
+      <p class="insight-note" data-ranking-largest-gap></p>
     </section>
 
     <section id="hesaplayici" class="frame comparison rank-calculator" aria-labelledby="calculator-title">
       <div class="section-head">
         <h2 id="calculator-title">Üniversite sırası hesaplayıcı</h2>
-        <p>Üniversitenin açık kaynaklarını arayın ve THE 2027 verileriyle yaklaşık QS sırasını inceleyin. Yayın ve patent hacmi için hesap dönemi 2021–2025.</p>
+        <p>Üniversitenin açık kaynaklarını arayın ve THE 2027 verileriyle yaklaşık QS sırasını inceleyin. Canlı yayın ve patent kanıtı 2021–2025 dönemini hedefler.</p>
       </div>
       <div class="calculator-shell" data-calculator>
         <form class="calculator-form" action="#hesaplayici">
@@ -128,7 +116,7 @@
       <div class="method-details">
         <details open>
           <summary>THE bandı ve rubrik düzeltmesi</summary>
-          <p>İlk aşama, Türkiye dışındaki 864 QS–THE eşleşmesinden THE bandını bir QS konumuna çevirir. Model, açık uçlu 43 QS kaydında yayımlanmış alt sınırı kullanır. THE bandını orta noktasıyla, üst sınırı açıksa alt sınırıyla temsil eder.</p>
+          <p>THE bandı, Türkiye dışındaki 864 QS–THE eşleşmesinden öğrenilen ilişkiyle bir QS konumuna çevrilir. THE bandı orta noktasıyla, üst sınırı açıksa alt sınırıyla temsil edilir. Açık uçlu 43 QS kaydı eğitimde alt sınırı bilinen aralık olarak işlenir.</p>
           <p>İkinci aşama, Türkiye dışındaki 154 kurumdan öğrenilen ilişkiyle başlangıç konumunu rubrik puanına göre düzeltir. Hesapta puan, THE konumu en yakın dokuz emsalin gözlenen puan aralığına çekilir. Dokuzuncuyla aynı uzaklıktaki emsaller de dahil edilir. Tablodaki resmî Türk QS sonuçları, tahmin tamamlandıktan sonra karşılaştırma için eklenir.</p>
         </details>
         <details open>
@@ -139,11 +127,20 @@
         <details>
           <summary>Kanıt kapsamı ve test hatası</summary>
           <p>Alt puana yalnızca doğrulanmış katkılar girer. Yayımlanmamış tesis bilgileri, eksik atıf verisi veya aile eşleşmesi henüz doğrulanmamış patentler alt puanı aşağı çekebilir. Bu değer, kurumun belgelenmiş asgari performansını yansıtır.</p>
-          <p>İlk modelin 2021–2024 yayın ve 2025 patent verisiyle yapılan testinde ortalama mutlak sapma, ülke dışı 154 kurumda 209, resmî QS sonucu bulunan beş Türk okulunda 166 sıraydı. Beş yıllık uyarlamanın testinde dönem verilerinin tamamlanması gerekiyor.</p>
+          <p>2021–2024 yayın ve 2025 patent girdileriyle iki beş katlı test yaptık. Her katın test ülkelerini veya kurumlarını, başlangıç modeli, rubrik ağırlıkları ve düzeltme modelinin eğitiminden çıkardık. Türkiye’deki beş gözlemi bütün Türkiye eğitim dışında tutularak ölçtük.</p>
+          <p id="validation-caption">QS bandı orta noktasına ortalama mutlak hata. Düşük değer daha iyi.</p>
+          <div class="rubric-table-wrap" role="region" aria-labelledby="validation-caption" tabindex="0">
+            <table class="ranking-validation">
+              <thead><tr><th scope="col">Test</th><th scope="col">Kurum</th><th scope="col">Yalnız THE</th><th scope="col">Rubrik</th></tr></thead>
+              <tbody data-ranking-validation></tbody>
+            </table>
+          </div>
+          <p data-ranking-exact></p>
+          <p>Canlı 2021–2025 kanıtlarının hesaplayıcıya etkisi için aynı doğrulama henüz tamamlanmadı.</p>
         </details>
         <details>
           <summary>Ücret grafiğindeki yatay konum</summary>
-          <p>Ücret grafiği kesin QS sırasını ve yayımlanan QS bantlarını kullanır. Bant içi yerleşim, grafikteki tahminler, ücret regresyonları ve Excel çıktısı ilk kalibrasyona dayanır.</p>
+          <p>Ücret grafiği ve Excel, yayımlanan QS sırası varsa onu kullanır. Bant içi konum, ortak modelin rubrik puanlarıyla hesaplanır. QS sırası bulunmayan okullarda grafik ve Excel konumu tablodaki ortak tahmindir. Canlı hesaplayıcıda ayrıca güncel kanıtın oluşturduğu tahmin aralığı gösterilir.</p>
         </details>
       </div>
       <p class="sources">

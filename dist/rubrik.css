@@ -37,3 +37,22 @@
   .rubric-table .rubric-score { text-align: left; }
   .rubric-table [data-metric]::before { content: attr(data-metric); display: block; color: var(--muted); font-size: .76rem; font-weight: 600; }
 }
+.ranking-validation {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.ranking-validation th, .ranking-validation td {
+  border-bottom: 1px solid var(--line);
+  padding: .5rem .6rem;
+  text-align: left;
+}
+.ranking-validation thead th {
+  background: var(--surface);
+}
+.ranking-validation td {
+  white-space: nowrap;
+}
+@media (max-width: 24rem) {
+  .ranking-validation th, .ranking-validation td { padding-inline: .25rem; }
+}

@@ -1,3 +1,5 @@
+import { loadRankingSnapshot, rankAt, supportedInterval } from "./ranking-data.mjs";
+
 const rorDirectory = "https://api.ror.org/v2/organizations";
 const openAlex = "https://api.openalex.org";
 const windowStart = 2021;
@@ -66,8 +68,8 @@ async function loadTable(name, optional = false) {
 }
 
 export function loadCatalog() {
-  const tables = ["calibration", "institutions", "articles"];
-  catalogRequest ??= Promise.all([...tables.map(name => loadTable(name)), loadTable("article-window", true)])
+  const tables = ["institutions", "articles"];
+  catalogRequest ??= Promise.all([loadRankingSnapshot(), ...tables.map(name => loadTable(name)), loadTable("article-window", true)])
     .then(files => prepareCatalog(...files)).catch(error => {
       catalogRequest = null;
       throw error;
@@ -384,21 +386,6 @@ function scoreRange(institution, catalog, articles, patents, campus) {
   });
 }
 
-function supportedInterval(model, position) {
-  const nearest = model.peers.map(peer => ({ score: peer.score, distance: Math.abs(peer.thePosition - position) }))
-    .sort((a, b) => a.distance - b.distance);
-  const limit = nearest[model.neighborCount - 1].distance;
-  const scores = nearest.filter(peer => peer.distance <= limit).map(peer => peer.score);
-  return [Math.min(...scores), Math.max(...scores)];
-}
-
-function rankAt(model, thePosition, rubricScore, privateCampus) {
-  const [baseline, theFactor, privateFactor] = model.globalCoefficients;
-  const [adjustment, rubricFactor] = model.rubricAdjustmentCoefficients;
-  return (baseline + theFactor * thePosition / model.rankScale + privateFactor * Number(privateCampus) +
-    adjustment + rubricFactor * (rubricScore - model.scoreCenter) / model.scoreScale) * model.rankScale;
-}
-
 export async function estimateInstitution(institution, catalog, {signal} = {}) {
   const [articles, research] = await Promise.all([
     articlesFor(institution, catalog, signal),
@@ -412,7 +399,9 @@ export async function estimateInstitution(institution, catalog, {signal} = {}) {
   const complete = completeVolumes && potential - score < 1e-9;
   const coverage = complete ? 100 : Math.round(clamp(100 - (potential - score), 0, 99));
   const evidence = rubric.map(({possible, scored, ...details}) => ({ ...details, points: scored ? details.points : null }));
-  const base = { institution, score, coverage, evidence, estimate: null, range: null, reason: null };
+  const published = Object.values(catalog.estimates).find(entry => entry.schoolId === institution.id);
+  const base = { institution, score, coverage, evidence, published, forecastVersion: catalog.version,
+    validationMAE: catalog.validation.countryHoldout.rubric.midpointMAE, estimate: null, range: null, reason: null };
   const position = institution.the?.position;
   if (!Number.isFinite(position)) return { ...base, reason: "THE 2027 genel sıralama bandı bulunamadı. Modelin sıra hesaplaması için bu veri gerekli." };
   const { model } = catalog;

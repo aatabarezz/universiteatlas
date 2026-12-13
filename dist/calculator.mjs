@@ -121,7 +121,7 @@ function displayName(institution) {
   return institution.atlas?.name || institution.name;
 }
 
-function renderResult({ institution, estimate, range, score, coverage, evidence, reason }) {
+function renderResult({ institution, estimate, range, score, coverage, evidence, reason, published, forecastVersion, validationMAE }) {
   const title = element("h3", displayName(institution));
   title.id = "calculator-result-title";
   title.tabIndex = -1;
@@ -135,11 +135,12 @@ function renderResult({ institution, estimate, range, score, coverage, evidence,
 
   const summary = element("dl");
   summary.className = "calculator-summary";
-  const hasEstimate = Number.isFinite(estimate) && estimate > 0;
+  const displayEstimate = published?.rank ?? estimate;
+  const hasEstimate = Number.isFinite(displayEstimate) && displayEstimate > 0;
   const validRange = Array.isArray(range) && range.length === 2
     && range.every(value => Number.isFinite(value) && value > 0) && range[0] <= range[1];
-  if (hasEstimate) addDatum(summary, "Tahmini QS sırası", "≈" + integer.format(estimate), true);
-  if (validRange) addDatum(summary, "Tahmini QS aralığı", range.map(value => integer.format(value)).join("–"), !hasEstimate);
+  if (hasEstimate) addDatum(summary, published ? "Grafik ve tablodaki tahmini QS" : "Tahmini QS sırası", "≈" + integer.format(displayEstimate), true);
+  if (validRange) addDatum(summary, "Canlı kanıta göre QS aralığı", range.map(value => integer.format(value)).join("–"), !hasEstimate);
   if (!hasEstimate && !validRange) addDatum(summary, "Tahmini QS sırası", "Hesaplanamadı", true);
   const qs = institution.qs;
   if (qs?.label != null) {
@@ -166,9 +167,12 @@ function renderResult({ institution, estimate, range, score, coverage, evidence,
     result.append(note);
   }
   if (hasEstimate || validRange) {
-    const validation = "İlk modelin ülke dışı testinde ortalama mutlak sapma 209 sıraydı.";
-    const description = validRange ? "Aralık, eksik rubrik kanıtlarının modelde oluşturabileceği farkı gösterir. " + validation : validation;
-    const note = element("p", description);
+    const details = [
+      published && `Grafik, Excel ve tablo ${forecastVersion} sürümünün 2021–2024 yayın ve 2025 patent girdilerini kullanıyor.`,
+      validRange && "Canlı aralık, 2021–2025 döneminde eldeki kanıtın etkisini gösterir. Bu dönem için doğrulama tamamlanmadı.",
+      `Ortak modelin tarihsel girdilerle yapılan ülke testinde ortalama mutlak hata ${number.format(validationMAE)} sıraydı.`
+    ].filter(Boolean);
+    const note = element("p", details.join(" "));
     note.className = "calculator-note";
     result.append(note);
   }

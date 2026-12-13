@@ -6,6 +6,8 @@ Türkiye’deki vakıf üniversiteleri ile dünyadaki özel üniversitelerin yı
 
 ## Ekran görüntüleri
 
+Görüntüler sitenin ilk yayımından alınmıştır.
+
 ### Ücret karşılaştırması
 
 ![Yıllık öğrenim ücreti ile QS sırasını gösteren saçılım grafiği, alan ve ülke filtreleri](docs/screenshots/ucret-karsilastirmasi.png)
@@ -25,16 +27,34 @@ Türkiye’deki vakıf üniversiteleri ile dünyadaki özel üniversitelerin yı
 - Ülke grubunu ve alanları seçerek **ücretleri karşılaştırın**. Hekimlik, tıp ve diş hekimliği kayıtlarını birleştirir. Kırmızı noktalar Türkiye’deki vakıf üniversiteleridir.
 - **Grafikteki noktalar** üniversiteyi, alanı, yıllık ücreti ve QS sırasını özetler. Çizgiler hesaplanan regresyon denklemini gösterir. İçi boş bir nokta, tam ücretli YKS kontenjanı açılmamış bir liste ücretidir. Kesik çerçeve tahmini QS konumunu belirtir.
 - QS bantları için **rubrik konumu** ile **bant ortası** arasında geçiş yapabilir ve yatay ekseni logaritmik ölçeğe alabilirsiniz.
-- Seçili ülke ve alan filtreleriyle **karşılaştırma tablosunu Excel olarak** indirin.
+- Seçili ülke ve alan filtreleriyle **karşılaştırma tablosunu Excel olarak** indirin. Ücret kayıtlarında özgün tutarı, para birimini, kuru, kaynakları ve varsa belgelenen burs sonrası ücreti inceleyin.
 - **Hesaplayıcıda** üniversite adı veya resmî web adresiyle arama yapın. Sonuç, tahmini QS konumunu veya aralığını ve rubrik kanıtlarını kaynak bağlantılarıyla gösterir.
 
 ## Veriler ve yöntem
 
 Bu sürüm, QS 2027 ilk 1.400 bandındaki **194 yurt dışı özel üniversitesi** ile **13 Türkiye vakıf üniversitesine** ait **449 ücret kaydı** içerir. Ücret verisi ağırlıklı olarak 2026–27 dönemine aittir. Türkiye verileri yayımlanan liste ücretleri ile YKS kontenjanlarından derlenmiştir. Yaşam giderleri ve toplam eğitim maliyeti ayrı kalemlerdir.
 
+### Ücret kaynakları ve hekimlik emsalleri
+
+Arşivdeki **449 ücret kaydının tamamı** bir ücret kaynağına bağlıdır. **430 kayıtta ücret dönemi** belgeli, **19 kayıtta** dönem açık kalıyor. **309 kayıtta kabul bağlantısı**, **16 kayıtta açıkça belgelenen net USD tutarı** var. Ücret bağlantıları tarihsel arşivden taşındı. Tabloda kaynağı, kabul notunu, uygulanan kuru ve eksik alanları kayıt düzeyinde inceleyebilirsiniz. Burs sonrası tutarlar ayrıca gösterilir. Grafik ve emsal hesabı grafikteki yıllık fiyatı kullanır.
+
+Hekimlik grafiği tıp ve diş hekimliğini **tek seride** gösterir. Emsal hesabı lise veya dengi yeterlikle giriş ve önceki üniversite eğitimiyle giriş yollarını ayrı eşler. Giriş yolu teyit edilmeyen kayıtlar emsal hesabının dışında kalır. Ülke filtresi etkindir ve bir üniversite, her giriş yolunda yıllık ücretlerinin medyanıyla bir kez hesaba girer. Ücret farkının yanında eşleşen üniversite sayısı gösterilir.
+
 Yurt dışı regresyonu her ücret kaydına eşit ağırlık verir. Türkiye regresyonu açık kontenjanlardaki ücretleri önce üniversite ve alan bazında medyana indirger. Her üniversitenin alan medyanı regresyona bir kez girer. Ülke filtresi karşılaştırma örneklemini ve ilgili eğilim çizgilerini günceller.
 
-Sıralama, yayımlanan QS sıra ve bantlarını esas alır. QS sırası bulunmayan sekiz Türkiye vakıf üniversitesinin grafikteki konumu THE ve rubrikten tahmin edilir. Rubrik patent ailelerini, kampüsü, atıf etkisini, araştırma ortamını, yayın hacmini, ileri tesisleri ve Nobel/Fields göstergelerini kullanır. Grafiğin ilk sıralama kalibrasyonu 883 QS–THE eşleşmesine dayanır. [Yöntem ve kaynaklar](https://universiteatlas.atabarezz.chatgpt.site/#yontem) · [Rubrik ve model doğrulaması](https://universiteatlas.atabarezz.chatgpt.site/rubrik)
+### Ortak sıralama modeli ve doğrulama
+
+Grafik, Excel ve rubrik tablosu **qs2027-atlas-v1** çıktısını kullanır. Grafik 2027 için yayımlanan QS sıra veya bandını, QS sonucu bulunmayan sekiz Türk vakıf üniversitesinde ise ortak tahmini konumu gösterir. Rubrik tablosunda ve Excel’de 13 kurumun tamamının tahmini QS sırası yayımlanan sırayla birlikte yer alır.
+
+Model, Türkiye dışındaki 864 QS–THE eşleşmesini ve 154 kurumun rubrik verisini kullanır. Rubrik patent ailelerini, kampüsü, atıf etkisini, araştırma ortamını, yayın hacmini, ileri tesisleri ve Nobel/Fields göstergelerini değerlendirir. Testlerin girdileri 2021–2024 yayın ve 2025 patent verisidir. Aynı test grupları hem yalnız THE hem rubrik modeli için eğitim dışında tutuldu.
+
+| Eğitim dışında tutulan örneklem | Kurum sayısı | Yalnız THE | Rubrik |
+| --- | ---: | ---: | ---: |
+| Ülkeler | 154 | 216,37 | 209,02 |
+| Kurumlar | 154 | 217,22 | 199,19 |
+| Türkiye | 5 | 184,23 | 166,28 |
+
+Değerler QS sırasına veya bant orta noktasına ortalama mutlak hatayı gösterir. Ülke testindeki 86 kesin QS sırasında hata yalnız THE ile **178,15**, rubrik ile **181,06** sıraydı. Türkiye örneklemi üç kesin sıra ve iki banttan oluşuyor. Canlı 2021–2025 kanıt kapsamı için aynı doğrulama henüz tamamlanmadı. Canlı hesaplayıcı, mevcut kanıta göre hesapladığı aralığı yayımlanan model tahmininden ayrı gösterir. [Yöntem ve kaynaklar](https://universiteatlas.atabarezz.chatgpt.site/#yontem) · [Rubrik ve model doğrulaması](https://universiteatlas.atabarezz.chatgpt.site/rubrik)
 
 Canlı hesaplayıcı üniversite kimliğini ROR ile eşler. Kampüs puanında yurt, spor, laboratuvar, yüksek teknoloji, teknopark ve girişimci fonu için resmî kaynakları tarar. Robotik, çip, elektronik, nükleer ve radyasyon laboratuvarları ile GPU kümeleri yüksek teknoloji kanıtı olarak gösterilir. Kimya laboratuvarları laboratuvar ölçütüne girer. Her ölçüt kampüs puanına bir kez katkı yapar.
 
@@ -53,11 +73,28 @@ python3 -m http.server 8840 --bind 127.0.0.1 --directory dist
 
 Grafiği [yerel önizlemede](http://127.0.0.1:8840/#karsilastirma), rubriği [rubrik sayfasında](http://127.0.0.1:8840/rubrik.html) açın. `/api/research` üzerinden çalışan canlı kaynak taraması için `dist/server/index.js` dosyasını Cloudflare Workers uyumlu bir çalışma ortamına yükleyin. Patent servisi sır adları `.env.example` dosyasındadır. GitHub’daki bu kopya ile canlı ChatGPT Site ayrı dağıtımlardır.
 
+### Veri ve modeli yeniden çalıştırma
+
+Aşağıdaki komutlar ücret kayıtlarının arşiv üstverisiyle eşleşmesini kontrol eder ve sıralama çıktısını yayımlanmış girdilerden yeniden hesaplayarak karşılaştırır.
+
+```sh
+python3 scripts/enrich-tuition.py
+python3 -m pip install -r scripts/ranking-requirements.txt
+python3 scripts/fit-ranking.py --check
+```
+
+Modeli yeniden yazmak için `fit-ranking.py` komutunu `--check` seçeneği olmadan çalıştırın. Arşiv üstverisini sıfırdan üretmek için uyumlu özgün çalışma kitabına yerelden erişim ve `openpyxl` gerekir. Çalışma kitabı depoda yer almıyor.
+
+```sh
+python3 -m pip install openpyxl
+python3 scripts/enrich-tuition.py --workbook /yerel/yol/atlas-arsivi.xlsx
+```
+
 | Dizin | İçerik |
 | --- | --- |
 | `dist/` | Arayüz, grafik, Excel şablonu ve karşılaştırma verileri |
 | `worker/` | Kampüs taraması, patent sağlayıcıları ve araştırma uç noktası |
-| `scripts/` | Worker derlemesi ve otomatik testler |
+| `scripts/` | Worker derlemesi, ücret kaynağı eşleştirme, model eğitimi ve otomatik testler |
 
 ## Kaynaklar
 

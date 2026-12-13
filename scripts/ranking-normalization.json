@@ -1,0 +1,66 @@
+{
+  "weightLabels": [
+    {
+      "id": "campus",
+      "label": "Kampüs"
+    },
+    {
+      "id": "patents",
+      "label": "Patent aileleri"
+    },
+    {
+      "id": "articles",
+      "label": "Yayın hacmi"
+    },
+    {
+      "id": "citations",
+      "label": "Atıf etkisi"
+    },
+    {
+      "id": "research",
+      "label": "Araştırma ortamı"
+    },
+    {
+      "id": "facilities",
+      "label": "İleri tesisler"
+    },
+    {
+      "id": "awards",
+      "label": "Nobel ve Fields"
+    }
+  ],
+  "normalization": {
+    "patentCap": 250,
+    "articleCap": 100000,
+    "citationCap": 0.2,
+    "citationMinPublications": 200,
+    "facilityLevels": [
+      0,
+      3,
+      7,
+      12
+    ],
+    "awardLevels": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "campusWeights": {
+      "housing": 15,
+      "sports": 10,
+      "labs": 20,
+      "tech": 20,
+      "park": 15,
+      "fund": 20
+    },
+    "campusLabels": {
+      "housing": "Yurt",
+      "sports": "Spor alanı",
+      "labs": "Laboratuvar",
+      "tech": "Yüksek teknoloji",
+      "park": "Teknopark",
+      "fund": "Girişimci fonu"
+    }
+  }
+}

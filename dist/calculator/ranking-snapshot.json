@@ -1,0 +1,2735 @@
+{
+  "version": "qs2027-atlas-v1",
+  "dataPeriod": {
+    "articles": [
+      2021,
+      2024
+    ],
+    "patents": [
+      2025,
+      2025
+    ]
+  },
+  "model": {
+    "globalCoefficients": [
+      0.211226434977,
+      0.629169842215,
+      0.016723488945
+    ],
+    "theOnlyCoefficients": [
+      0.214317167043,
+      0.628743520903
+    ],
+    "rubricAdjustmentCoefficients": [
+      0.037130663865,
+      -0.119774645208
+    ],
+    "weights": [
+      {
+        "id": "campus",
+        "label": "Kampüs",
+        "weight": 0.205964868988
+      },
+      {
+        "id": "patents",
+        "label": "Patent aileleri",
+        "weight": 0.301185310629
+      },
+      {
+        "id": "articles",
+        "label": "Yayın hacmi",
+        "weight": 0.109121250296
+      },
+      {
+        "id": "citations",
+        "label": "Atıf etkisi",
+        "weight": 0.154701021182
+      },
+      {
+        "id": "research",
+        "label": "Araştırma ortamı",
+        "weight": 0.127777548905
+      },
+      {
+        "id": "facilities",
+        "label": "İleri tesisler",
+        "weight": 0.0675
+      },
+      {
+        "id": "awards",
+        "label": "Nobel ve Fields",
+        "weight": 0.03375
+      }
+    ],
+    "displayIncrement": 25,
+    "neighborCount": 9,
+    "scoreCenter": 40,
+    "scoreScale": 20,
+    "rankScale": 1000,
+    "peers": [
+      {
+        "schoolId": "471",
+        "thePosition": 2.0,
+        "score": 95.02346791
+      },
+      {
+        "schoolId": "467",
+        "thePosition": 3.0,
+        "score": 97.30573155
+      },
+      {
+        "schoolId": "469",
+        "thePosition": 3.0,
+        "score": 79.0730845
+      },
+      {
+        "schoolId": "466",
+        "thePosition": 6.0,
+        "score": 92.76389014
+      },
+      {
+        "schoolId": "128779",
+        "thePosition": 7.0,
+        "score": 87.06929321
+      },
+      {
+        "schoolId": "475",
+        "thePosition": 9.0,
+        "score": 82.63087692
+      },
+      {
+        "schoolId": "480",
+        "thePosition": 14.0,
+        "score": 77.96662885
+      },
+      {
+        "schoolId": "473",
+        "thePosition": 16.0,
+        "score": 77.41399038
+      },
+      {
+        "schoolId": "478",
+        "thePosition": 17.0,
+        "score": 81.95652365
+      },
+      {
+        "schoolId": "476",
+        "thePosition": 19.0,
+        "score": 78.95593911
+      },
+      {
+        "schoolId": "484",
+        "thePosition": 21.0,
+        "score": 84.77652774
+      },
+      {
+        "schoolId": "485",
+        "thePosition": 24.0,
+        "score": 62.26194677
+      },
+      {
+        "schoolId": "490",
+        "thePosition": 29.0,
+        "score": 79.97502815
+      },
+      {
+        "schoolId": "740823",
+        "thePosition": 29.0,
+        "score": 62.73825832
+      },
+      {
+        "schoolId": "487",
+        "thePosition": 32.0,
+        "score": 82.84030451
+      },
+      {
+        "schoolId": "505",
+        "thePosition": 66.0,
+        "score": 65.90871868
+      },
+      {
+        "schoolId": "805",
+        "thePosition": 68.0,
+        "score": 73.04641731
+      },
+      {
+        "schoolId": "519",
+        "thePosition": 71.0,
+        "score": 65.61505769
+      },
+      {
+        "schoolId": "513",
+        "thePosition": 73.0,
+        "score": 54.72152376
+      },
+      {
+        "schoolId": "622314",
+        "thePosition": 80.0,
+        "score": 73.98451999
+      },
+      {
+        "schoolId": "518",
+        "thePosition": 86.0,
+        "score": 51.51502901
+      },
+      {
+        "schoolId": "534",
+        "thePosition": 92.0,
+        "score": 60.92379365
+      },
+      {
+        "schoolId": "536",
+        "thePosition": 101.0,
+        "score": 65.79304478
+      },
+      {
+        "schoolId": "539",
+        "thePosition": 108.0,
+        "score": 64.61149835
+      },
+      {
+        "schoolId": "623988",
+        "thePosition": 126.0,
+        "score": 58.13665069
+      },
+      {
+        "schoolId": "702",
+        "thePosition": 128.0,
+        "score": 72.95617786
+      },
+      {
+        "schoolId": "545",
+        "thePosition": 136.0,
+        "score": 51.12345018
+      },
+      {
+        "schoolId": "517",
+        "thePosition": 143.0,
+        "score": 74.02156956
+      },
+      {
+        "schoolId": "557",
+        "thePosition": 147.0,
+        "score": 62.61305646
+      },
+      {
+        "schoolId": "554",
+        "thePosition": 167.0,
+        "score": 56.51288435
+      },
+      {
+        "schoolId": "553",
+        "thePosition": 191.0,
+        "score": 54.94326022
+      },
+      {
+        "schoolId": "602",
+        "thePosition": 196.0,
+        "score": 51.16587584
+      },
+      {
+        "schoolId": "633",
+        "thePosition": 205.0,
+        "score": 54.37917872
+      },
+      {
+        "schoolId": "542",
+        "thePosition": 209.0,
+        "score": 58.88410389
+      },
+      {
+        "schoolId": "636",
+        "thePosition": 224.0,
+        "score": 54.31212747
+      },
+      {
+        "schoolId": "834",
+        "thePosition": 237.0,
+        "score": 56.91392643
+      },
+      {
+        "schoolId": "589229",
+        "thePosition": 242.0,
+        "score": 28.1269081
+      },
+      {
+        "schoolId": "622947",
+        "thePosition": 247.0,
+        "score": 39.79272172
+      },
+      {
+        "schoolId": "600",
+        "thePosition": 254.0,
+        "score": 52.27951652
+      },
+      {
+        "schoolId": "681",
+        "thePosition": 254.0,
+        "score": 55.36871181
+      },
+      {
+        "schoolId": "1035",
+        "thePosition": 269.0,
+        "score": 15.34617251
+      },
+      {
+        "schoolId": "624573",
+        "thePosition": 269.0,
+        "score": 20.69650696
+      },
+      {
+        "schoolId": "967",
+        "thePosition": 275.0,
+        "score": 47.92600577
+      },
+      {
+        "schoolId": "131620",
+        "thePosition": 281.0,
+        "score": 60.69000434
+      },
+      {
+        "schoolId": "625947",
+        "thePosition": 283.0,
+        "score": 46.38722957
+      },
+      {
+        "schoolId": "659",
+        "thePosition": 284.0,
+        "score": 48.97751169
+      },
+      {
+        "schoolId": "936",
+        "thePosition": 296.0,
+        "score": 66.82433453
+      },
+      {
+        "schoolId": "662410",
+        "thePosition": 299.0,
+        "score": 20.27192388
+      },
+      {
+        "schoolId": "1028",
+        "thePosition": 313.0,
+        "score": 32.99792686
+      },
+      {
+        "schoolId": "131360",
+        "thePosition": 313.0,
+        "score": 30.04200176
+      },
+      {
+        "schoolId": "589115",
+        "thePosition": 313.0,
+        "score": 45.96222335
+      },
+      {
+        "schoolId": "933",
+        "thePosition": 363.0,
+        "score": 52.54121637
+      },
+      {
+        "schoolId": "131819",
+        "thePosition": 363.0,
+        "score": 44.42212227
+      },
+      {
+        "schoolId": "699",
+        "thePosition": 388.0,
+        "score": 53.56204369
+      },
+      {
+        "schoolId": "587847",
+        "thePosition": 388.0,
+        "score": 41.48720306
+      },
+      {
+        "schoolId": "626079",
+        "thePosition": 388.0,
+        "score": 30.16872231
+      },
+      {
+        "schoolId": "686",
+        "thePosition": 425.5,
+        "score": 50.41320522
+      },
+      {
+        "schoolId": "131609",
+        "thePosition": 425.5,
+        "score": 41.04933082
+      },
+      {
+        "schoolId": "648692",
+        "thePosition": 425.5,
+        "score": 21.85346813
+      },
+      {
+        "schoolId": "673350",
+        "thePosition": 425.5,
+        "score": 36.90775384
+      },
+      {
+        "schoolId": "700574",
+        "thePosition": 425.5,
+        "score": 25.35173081
+      },
+      {
+        "schoolId": "627",
+        "thePosition": 475.5,
+        "score": 37.37601297
+      },
+      {
+        "schoolId": "852",
+        "thePosition": 475.5,
+        "score": 44.73850886
+      },
+      {
+        "schoolId": "1020",
+        "thePosition": 475.5,
+        "score": 48.67438107
+      },
+      {
+        "schoolId": "131532",
+        "thePosition": 475.5,
+        "score": 50.46426154
+      },
+      {
+        "schoolId": "589259",
+        "thePosition": 475.5,
+        "score": 12.36704138
+      },
+      {
+        "schoolId": "724703",
+        "thePosition": 475.5,
+        "score": 30.12632288
+      },
+      {
+        "schoolId": "614",
+        "thePosition": 525.5,
+        "score": 52.54576197
+      },
+      {
+        "schoolId": "995",
+        "thePosition": 525.5,
+        "score": 44.68552327
+      },
+      {
+        "schoolId": "1009",
+        "thePosition": 525.5,
+        "score": 44.45814375
+      },
+      {
+        "schoolId": "1018",
+        "thePosition": 525.5,
+        "score": 55.95997152
+      },
+      {
+        "schoolId": "131490",
+        "thePosition": 525.5,
+        "score": 24.28021637
+      },
+      {
+        "schoolId": "589226",
+        "thePosition": 525.5,
+        "score": 41.13740928
+      },
+      {
+        "schoolId": "622215",
+        "thePosition": 525.5,
+        "score": 30.5647804
+      },
+      {
+        "schoolId": "622896",
+        "thePosition": 525.5,
+        "score": 25.52707714
+      },
+      {
+        "schoolId": "624027",
+        "thePosition": 525.5,
+        "score": 33.29920647
+      },
+      {
+        "schoolId": "626007",
+        "thePosition": 525.5,
+        "score": 24.86346985
+      },
+      {
+        "schoolId": "982",
+        "thePosition": 575.5,
+        "score": 27.36110457
+      },
+      {
+        "schoolId": "131629",
+        "thePosition": 575.5,
+        "score": 31.15472619
+      },
+      {
+        "schoolId": "131750",
+        "thePosition": 575.5,
+        "score": 39.65910676
+      },
+      {
+        "schoolId": "603210",
+        "thePosition": 575.5,
+        "score": 39.30131922
+      },
+      {
+        "schoolId": "608",
+        "thePosition": 625.5,
+        "score": 56.21056472
+      },
+      {
+        "schoolId": "787",
+        "thePosition": 625.5,
+        "score": 47.73804851
+      },
+      {
+        "schoolId": "865",
+        "thePosition": 625.5,
+        "score": 46.06241346
+      },
+      {
+        "schoolId": "131616",
+        "thePosition": 625.5,
+        "score": 23.58247286
+      },
+      {
+        "schoolId": "622179",
+        "thePosition": 625.5,
+        "score": 32.01356551
+      },
+      {
+        "schoolId": "622560",
+        "thePosition": 625.5,
+        "score": 14.65682399
+      },
+      {
+        "schoolId": "709457",
+        "thePosition": 625.5,
+        "score": 28.81179718
+      },
+      {
+        "schoolId": "131729",
+        "thePosition": 675.5,
+        "score": 36.72076547
+      },
+      {
+        "schoolId": "589304",
+        "thePosition": 675.5,
+        "score": 37.81099714
+      },
+      {
+        "schoolId": "672267",
+        "thePosition": 675.5,
+        "score": 18.4943192
+      },
+      {
+        "schoolId": "702941",
+        "thePosition": 675.5,
+        "score": 13.37157459
+      },
+      {
+        "schoolId": "709472",
+        "thePosition": 675.5,
+        "score": 33.33043923
+      },
+      {
+        "schoolId": "131347",
+        "thePosition": 750.5,
+        "score": 37.18707153
+      },
+      {
+        "schoolId": "131636",
+        "thePosition": 750.5,
+        "score": 27.53623968
+      },
+      {
+        "schoolId": "131644",
+        "thePosition": 750.5,
+        "score": 34.17135717
+      },
+      {
+        "schoolId": "131769",
+        "thePosition": 750.5,
+        "score": 38.77344969
+      },
+      {
+        "schoolId": "593006",
+        "thePosition": 750.5,
+        "score": 40.50050713
+      },
+      {
+        "schoolId": "785",
+        "thePosition": 900.5,
+        "score": 58.29077434
+      },
+      {
+        "schoolId": "862",
+        "thePosition": 900.5,
+        "score": 52.77021985
+      },
+      {
+        "schoolId": "896",
+        "thePosition": 900.5,
+        "score": 39.33495333
+      },
+      {
+        "schoolId": "992",
+        "thePosition": 900.5,
+        "score": 44.56304812
+      },
+      {
+        "schoolId": "131384",
+        "thePosition": 900.5,
+        "score": 35.41582201
+      },
+      {
+        "schoolId": "594605",
+        "thePosition": 900.5,
+        "score": 35.29133269
+      },
+      {
+        "schoolId": "606450",
+        "thePosition": 900.5,
+        "score": 39.05719466
+      },
+      {
+        "schoolId": "623949",
+        "thePosition": 900.5,
+        "score": 35.5349274
+      },
+      {
+        "schoolId": "624957",
+        "thePosition": 900.5,
+        "score": 31.68852296
+      },
+      {
+        "schoolId": "625128",
+        "thePosition": 900.5,
+        "score": 36.92804824
+      },
+      {
+        "schoolId": "625932",
+        "thePosition": 900.5,
+        "score": 24.92471629
+      },
+      {
+        "schoolId": "681874",
+        "thePosition": 900.5,
+        "score": 34.18670236
+      },
+      {
+        "schoolId": "694156",
+        "thePosition": 900.5,
+        "score": 21.13466709
+      },
+      {
+        "schoolId": "699268",
+        "thePosition": 900.5,
+        "score": 39.28760414
+      },
+      {
+        "schoolId": "705371",
+        "thePosition": 900.5,
+        "score": 24.94233648
+      },
+      {
+        "schoolId": "715231",
+        "thePosition": 900.5,
+        "score": 28.01159381
+      },
+      {
+        "schoolId": "1005",
+        "thePosition": 1100.5,
+        "score": 29.91297782
+      },
+      {
+        "schoolId": "131481",
+        "thePosition": 1100.5,
+        "score": 16.37610788
+      },
+      {
+        "schoolId": "131575",
+        "thePosition": 1100.5,
+        "score": 31.55035582
+      },
+      {
+        "schoolId": "131587",
+        "thePosition": 1100.5,
+        "score": 36.34157804
+      },
+      {
+        "schoolId": "131604",
+        "thePosition": 1100.5,
+        "score": 37.54007358
+      },
+      {
+        "schoolId": "587673",
+        "thePosition": 1100.5,
+        "score": 37.62570587
+      },
+      {
+        "schoolId": "603228",
+        "thePosition": 1100.5,
+        "score": 23.10355621
+      },
+      {
+        "schoolId": "623811",
+        "thePosition": 1100.5,
+        "score": 28.33843821
+      },
+      {
+        "schoolId": "653999",
+        "thePosition": 1100.5,
+        "score": 31.13146866
+      },
+      {
+        "schoolId": "718398",
+        "thePosition": 1100.5,
+        "score": 34.61566411
+      },
+      {
+        "schoolId": "131659",
+        "thePosition": 1300.5,
+        "score": 23.73927724
+      },
+      {
+        "schoolId": "131690",
+        "thePosition": 1300.5,
+        "score": 36.41923118
+      },
+      {
+        "schoolId": "589301",
+        "thePosition": 1300.5,
+        "score": 40.22253662
+      },
+      {
+        "schoolId": "624975",
+        "thePosition": 1300.5,
+        "score": 33.72199588
+      },
+      {
+        "schoolId": "715198",
+        "thePosition": 1300.5,
+        "score": 19.91573589
+      },
+      {
+        "schoolId": "131325",
+        "thePosition": 1500.5,
+        "score": 31.27796041
+      },
+      {
+        "schoolId": "131561",
+        "thePosition": 1500.5,
+        "score": 32.35400766
+      },
+      {
+        "schoolId": "313017",
+        "thePosition": 1500.5,
+        "score": 13.07106904
+      },
+      {
+        "schoolId": "584712",
+        "thePosition": 1500.5,
+        "score": 34.27348288
+      },
+      {
+        "schoolId": "584745",
+        "thePosition": 1500.5,
+        "score": 32.1254373
+      },
+      {
+        "schoolId": "589343",
+        "thePosition": 1500.5,
+        "score": 25.50508477
+      },
+      {
+        "schoolId": "625305",
+        "thePosition": 1500.5,
+        "score": 20.41991261
+      },
+      {
+        "schoolId": "625413",
+        "thePosition": 1500.5,
+        "score": 30.73698536
+      },
+      {
+        "schoolId": "633102",
+        "thePosition": 1500.5,
+        "score": 33.31481838
+      },
+      {
+        "schoolId": "131278",
+        "thePosition": 1700.5,
+        "score": 25.69302492
+      },
+      {
+        "schoolId": "131385",
+        "thePosition": 1700.5,
+        "score": 34.09940664
+      },
+      {
+        "schoolId": "131541",
+        "thePosition": 1700.5,
+        "score": 24.82676117
+      },
+      {
+        "schoolId": "131693",
+        "thePosition": 1700.5,
+        "score": 31.64153424
+      },
+      {
+        "schoolId": "621468",
+        "thePosition": 1700.5,
+        "score": 39.22580014
+      },
+      {
+        "schoolId": "621585",
+        "thePosition": 1700.5,
+        "score": 32.72085864
+      },
+      {
+        "schoolId": "625572",
+        "thePosition": 1700.5,
+        "score": 20.42181344
+      },
+      {
+        "schoolId": "662104",
+        "thePosition": 1700.5,
+        "score": 24.80768039
+      },
+      {
+        "schoolId": "690040",
+        "thePosition": 1700.5,
+        "score": 19.81068852
+      },
+      {
+        "schoolId": "691309",
+        "thePosition": 1700.5,
+        "score": 16.71076911
+      },
+      {
+        "schoolId": "701419",
+        "thePosition": 1700.5,
+        "score": 11.46123851
+      },
+      {
+        "schoolId": "589217",
+        "thePosition": 1900.5,
+        "score": 26.52715113
+      },
+      {
+        "schoolId": "701563",
+        "thePosition": 1900.5,
+        "score": 29.52821454
+      },
+      {
+        "schoolId": "131287",
+        "thePosition": 2001,
+        "score": 23.44339944
+      },
+      {
+        "schoolId": "131507",
+        "thePosition": 2001,
+        "score": 26.03822113
+      },
+      {
+        "schoolId": "131566",
+        "thePosition": 2001,
+        "score": 20.11493636
+      }
+    ]
+  },
+  "normalization": {
+    "patentCap": 250,
+    "articleCap": 100000,
+    "citationCap": 0.2,
+    "citationMinPublications": 200,
+    "facilityLevels": [
+      0,
+      3,
+      7,
+      12
+    ],
+    "awardLevels": [
+      0,
+      3,
+      5,
+      6
+    ],
+    "campusWeights": {
+      "housing": 15,
+      "sports": 10,
+      "labs": 20,
+      "tech": 20,
+      "park": 15,
+      "fund": 20
+    },
+    "campusLabels": {
+      "housing": "Yurt",
+      "sports": "Spor alanı",
+      "labs": "Laboratuvar",
+      "tech": "Yüksek teknoloji",
+      "park": "Teknopark",
+      "fund": "Girişimci fonu"
+    }
+  },
+  "estimates": {
+    "Koç Üniversitesi": {
+      "schoolId": "875",
+      "rank": 375,
+      "rawRank": 365.14367,
+      "score": 58.801363,
+      "modelScore": 58.801363,
+      "theOnlyRank": 425,
+      "official": {
+        "label": "=329",
+        "url": "https://www.topuniversities.com/universities/koc-university"
+      },
+      "the": {
+        "rank": "326–350",
+        "lower": 326,
+        "upper": 350,
+        "position": 338.0,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/koc-university",
+        "research": 43.3,
+        "environment": 43.3
+      }
+    },
+    "Sabancı Üniversitesi": {
+      "schoolId": "1021",
+      "rank": 425,
+      "rawRank": 427.97904,
+      "score": 62.7176,
+      "modelScore": 53.562044,
+      "theOnlyRank": 450,
+      "official": {
+        "label": "=357",
+        "url": "https://www.topuniversities.com/universities/sabanci-university"
+      },
+      "the": {
+        "rank": "376–400",
+        "lower": 376,
+        "upper": 400,
+        "position": 388.0,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/sabanci-university",
+        "research": 40.8,
+        "environment": 40.8
+      }
+    },
+    "Bilkent Üniversitesi": {
+      "schoolId": "668",
+      "rank": 600,
+      "rawRank": 593.00408,
+      "score": 61.705665,
+      "modelScore": 56.210565,
+      "theOnlyRank": 650,
+      "official": {
+        "label": "=454",
+        "url": "https://www.topuniversities.com/universities/bilkent-university"
+      },
+      "the": {
+        "rank": "651–700",
+        "lower": 651,
+        "upper": 700,
+        "position": 675.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/bilkent-university",
+        "research": 38.3,
+        "environment": 38.3
+      }
+    },
+    "Özyeğin Üniversitesi": {
+      "schoolId": "589139",
+      "rank": 800,
+      "rawRank": 790.10809,
+      "score": 46.93635,
+      "modelScore": 46.93635,
+      "theOnlyRank": 775,
+      "official": {
+        "label": "1.201–1.400",
+        "url": "https://www.topuniversities.com/universities/ozyegin-university"
+      },
+      "the": {
+        "rank": "801–1000",
+        "lower": 801,
+        "upper": 1000,
+        "position": 900.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/ozyegin-university",
+        "research": 31.6,
+        "environment": 31.6
+      }
+    },
+    "İstanbul Nişantaşı Üniversitesi": {
+      "schoolId": "719260",
+      "rank": 875,
+      "rawRank": 868.07066,
+      "score": 33.91814,
+      "modelScore": 33.91814,
+      "theOnlyRank": 775,
+      "official": null,
+      "the": {
+        "rank": "801–1000",
+        "lower": 801,
+        "upper": 1000,
+        "position": 900.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/istanbul-nisantasi-university",
+        "research": 16.9,
+        "environment": 16.9
+      }
+    },
+    "Bahçeşehir Üniversitesi": {
+      "schoolId": "131573",
+      "rank": 975,
+      "rawRank": 971.70101,
+      "score": 53.502681,
+      "modelScore": 37.625706,
+      "theOnlyRank": 900,
+      "official": null,
+      "the": {
+        "rank": "1001–1200",
+        "lower": 1001,
+        "upper": 1200,
+        "position": 1100.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/bahcesehir-university",
+        "research": 24.1,
+        "environment": 24.1
+      }
+    },
+    "İstanbul Gelişim Üniversitesi": {
+      "schoolId": "622281",
+      "rank": 1075,
+      "rawRank": 1081.98326,
+      "score": 44.421485,
+      "modelScore": 40.222537,
+      "theOnlyRank": 1025,
+      "official": null,
+      "the": {
+        "rank": "1201–1400",
+        "lower": 1201,
+        "upper": 1400,
+        "position": 1300.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/istanbul-gelisim-university",
+        "research": 11.3,
+        "environment": 11.3
+      }
+    },
+    "Yeditepe Üniversitesi": {
+      "schoolId": "624663",
+      "rank": 1250,
+      "rawRank": 1243.44451,
+      "score": 52.878718,
+      "modelScore": 34.273483,
+      "theOnlyRank": 1150,
+      "official": null,
+      "the": {
+        "rank": "1401–1600",
+        "lower": 1401,
+        "upper": 1600,
+        "position": 1500.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/yeditepe-university",
+        "research": 15.7,
+        "environment": 15.7
+      }
+    },
+    "Acıbadem Mehmet Ali Aydınlar Üniversitesi": {
+      "schoolId": "670416",
+      "rank": 1350,
+      "rawRank": 1361.28277,
+      "score": 35.608609,
+      "modelScore": 35.608609,
+      "theOnlyRank": 1275,
+      "official": null,
+      "the": {
+        "rank": "1601–1800",
+        "lower": 1601,
+        "upper": 1800,
+        "position": 1700.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/acibadem-university",
+        "research": 14.4,
+        "environment": 14.4
+      }
+    },
+    "İstanbul Aydın Üniversitesi": {
+      "schoolId": "670641",
+      "rank": 1375,
+      "rawRank": 1375.36899,
+      "score": 33.256489,
+      "modelScore": 33.256489,
+      "theOnlyRank": 1275,
+      "official": {
+        "label": "1.201–1.400",
+        "url": "https://www.topuniversities.com/universities/istanbul-aydin-university"
+      },
+      "the": {
+        "rank": "1601–1800",
+        "lower": 1601,
+        "upper": 1800,
+        "position": 1700.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/istanbul-aydin-university",
+        "research": 13.0,
+        "environment": 13.0
+      }
+    },
+    "İstanbul Okan Üniversitesi": {
+      "schoolId": "688819",
+      "rank": 1475,
+      "rawRank": 1487.03834,
+      "score": 35.621701,
+      "modelScore": 35.621701,
+      "theOnlyRank": 1400,
+      "official": null,
+      "the": {
+        "rank": "1801–2000",
+        "lower": 1801,
+        "upper": 2000,
+        "position": 1900.5,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/istanbul-okan-university",
+        "research": 10.6,
+        "environment": 10.6
+      }
+    },
+    "Üsküdar Üniversitesi": {
+      "schoolId": "704041",
+      "rank": 1550,
+      "rawRank": 1550.8101,
+      "score": 35.531498,
+      "modelScore": 35.531498,
+      "theOnlyRank": 1475,
+      "official": null,
+      "the": {
+        "rank": "2001+",
+        "lower": 2001,
+        "upper": null,
+        "position": 2001,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/uskudar-university",
+        "research": 10.2,
+        "environment": 10.2
+      }
+    },
+    "İstanbul Beykent Üniversitesi": {
+      "schoolId": "618894",
+      "rank": 1600,
+      "rawRank": 1588.56102,
+      "score": 29.227841,
+      "modelScore": 29.227841,
+      "theOnlyRank": 1475,
+      "official": null,
+      "the": {
+        "rank": "2001+",
+        "lower": 2001,
+        "upper": null,
+        "position": 2001,
+        "url": "https://www.timeshighereducation.com/world-university-rankings/beykent-university",
+        "research": 9.5,
+        "environment": 9.5
+      }
+    }
+  },
+  "bandPositions": {
+    "University of Nicosia": [
+      713.25,
+      711,
+      720,
+      24.86
+    ],
+    "Ahlia University": [
+      717.75,
+      711,
+      720,
+      20.27
+    ],
+    "Syracuse University": [
+      735.5,
+      731,
+      740,
+      48.67
+    ],
+    "Brandeis University": [
+      753.25,
+      751,
+      760,
+      52.55
+    ],
+    "O.P. Jindal Global University (JGU)": [
+      757.75,
+      751,
+      760,
+      31.69
+    ],
+    "Applied Science Private University - Jordan": [
+      765.5,
+      761,
+      770,
+      36.91
+    ],
+    "Drexel University": [
+      773.25,
+      771,
+      780,
+      53.56
+    ],
+    "Multimedia University (MMU)": [
+      777.75,
+      771,
+      780,
+      36.93
+    ],
+    "Near East University": [
+      792.5,
+      791,
+      800,
+      33.3
+    ],
+    "Universidade Católica Portuguesa": [
+      795.5,
+      791,
+      800,
+      26.41
+    ],
+    "Lovely Professional University (LPU)": [
+      798.5,
+      791,
+      800,
+      25.53
+    ],
+    "Universiti Tunku Abdul Rahman (UTAR)": [
+      805.9,
+      801,
+      850,
+      39.06
+    ],
+    "Wake Forest University": [
+      815.7,
+      801,
+      850,
+      37.38
+    ],
+    "University of Namur": [
+      825.5,
+      801,
+      850,
+      35.53
+    ],
+    "Alfaisal University": [
+      835.3,
+      801,
+      850,
+      24.28
+    ],
+    "Khazar University": [
+      845.1,
+      801,
+      850,
+      19.64
+    ],
+    "Manipal Academy of Higher Education, Manipal, Karnataka, India": [
+      859.17,
+      851,
+      900,
+      39.66
+    ],
+    "The New School, New York City and Paris": [
+      875.5,
+      851,
+      900,
+      23.74
+    ],
+    "Williams College": [
+      891.83,
+      851,
+      900,
+      11.49
+    ],
+    "Worcester Polytechnic Institute": [
+      903.45,
+      901,
+      950,
+      40.5
+    ],
+    "Universitat Internacional de Catalunya": [
+      908.35,
+      901,
+      950,
+      34.19
+    ],
+    "University of Nizwa": [
+      913.25,
+      901,
+      950,
+      33.33
+    ],
+    "Amity University": [
+      918.15,
+      901,
+      950,
+      31.15
+    ],
+    "Bina Nusantara University (BINUS)": [
+      923.05,
+      901,
+      950,
+      30.74
+    ],
+    "Dhofar University": [
+      927.95,
+      901,
+      950,
+      28.81
+    ],
+    "Yeshiva University": [
+      932.85,
+      901,
+      950,
+      26.97
+    ],
+    "North South University": [
+      937.75,
+      901,
+      950,
+      21.13
+    ],
+    "Universidad de los Andes - Chile": [
+      942.65,
+      901,
+      950,
+      20.42
+    ],
+    "Effat University": [
+      947.55,
+      901,
+      950,
+      14.66
+    ],
+    "Future University in Egypt": [
+      953.45,
+      951,
+      1000,
+      39.29
+    ],
+    "Rochester Institute of Technology (RIT)": [
+      958.35,
+      951,
+      1000,
+      34.17
+    ],
+    "Aga Khan University": [
+      963.25,
+      951,
+      1000,
+      32.72
+    ],
+    "University of Santo Tomas": [
+      968.15,
+      951,
+      1000,
+      24.83
+    ],
+    "Sophia University": [
+      973.05,
+      951,
+      1000,
+      23.44
+    ],
+    "IMU University": [
+      977.95,
+      951,
+      1000,
+      21.97
+    ],
+    "Universidad Anáhuac México": [
+      982.85,
+      951,
+      1000,
+      20.11
+    ],
+    "University of Cyberjaya": [
+      987.75,
+      951,
+      1000,
+      17.82
+    ],
+    "Clark University": [
+      992.65,
+      951,
+      1000,
+      16.38
+    ],
+    "Princess Sumaya University for Technology": [
+      997.55,
+      951,
+      1000,
+      16.32
+    ],
+    "Yuan Ze University": [
+      1004.55,
+      1001,
+      1200,
+      46.06
+    ],
+    "Southern Methodist University": [
+      1011.66,
+      1001,
+      1200,
+      42.96
+    ],
+    "Hallym University": [
+      1018.77,
+      1001,
+      1200,
+      40.22
+    ],
+    "Dankook University": [
+      1025.88,
+      1001,
+      1200,
+      39.23
+    ],
+    "The University of Lahore": [
+      1032.98,
+      1001,
+      1200,
+      38.77
+    ],
+    "Clarkson University": [
+      1040.09,
+      1001,
+      1200,
+      38.24
+    ],
+    "University of Denver": [
+      1047.2,
+      1001,
+      1200,
+      37.81
+    ],
+    "BRAC University": [
+      1054.3,
+      1001,
+      1200,
+      37.63
+    ],
+    "Howard University": [
+      1061.41,
+      1001,
+      1200,
+      36.34
+    ],
+    "Shiv Nadar University, Delhi NCR": [
+      1068.52,
+      1001,
+      1200,
+      33.72
+    ],
+    "University of Deusto": [
+      1075.62,
+      1001,
+      1200,
+      33.31
+    ],
+    "SRM Institute of Science and Technology": [
+      1082.73,
+      1001,
+      1200,
+      31.55
+    ],
+    "Kalinga Institute of Industrial Technology (KIIT) University": [
+      1089.84,
+      1001,
+      1200,
+      30.56
+    ],
+    "City University of Macau": [
+      1096.95,
+      1001,
+      1200,
+      30.13
+    ],
+    "Fordham University": [
+      1104.05,
+      1001,
+      1200,
+      28.58
+    ],
+    "Universidad Pontificia Bolivariana": [
+      1111.16,
+      1001,
+      1200,
+      26.04
+    ],
+    "Universidad de La Sabana": [
+      1118.27,
+      1001,
+      1200,
+      25.51
+    ],
+    "Széchenyi István University (University of Győr)": [
+      1125.38,
+      1001,
+      1200,
+      24.81
+    ],
+    "Saint Louis University": [
+      1132.48,
+      1001,
+      1200,
+      23.58
+    ],
+    "Universidad de las Américas Puebla (UDLAP)": [
+      1139.59,
+      1001,
+      1200,
+      21.35
+    ],
+    "Hong Kong Shue Yan University": [
+      1146.7,
+      1001,
+      1200,
+      20.89
+    ],
+    "Universidad Argentina de la Empresa (UADE)": [
+      1153.8,
+      1001,
+      1200,
+      20.13
+    ],
+    "MATE Hungarian University of Agriculture and Life Sciences": [
+      1160.91,
+      1001,
+      1200,
+      19.92
+    ],
+    "Xi'an Jiaotong Liverpool University": [
+      1168.02,
+      1001,
+      1200,
+      18.49
+    ],
+    "CEU Universities": [
+      1175.12,
+      1001,
+      1200,
+      16.71
+    ],
+    "Ritsumeikan Asia Pacific University ": [
+      1182.23,
+      1001,
+      1200,
+      14.81
+    ],
+    "University of Balamand": [
+      1189.34,
+      1001,
+      1200,
+      13.71
+    ],
+    "Middle East University Jordan": [
+      1196.45,
+      1001,
+      1200,
+      13.42
+    ],
+    "Özyeğin Üniversitesi": [
+      1204.11,
+      1201,
+      1400,
+      46.94
+    ],
+    "Brigham Young University": [
+      1210.33,
+      1201,
+      1400,
+      45.7
+    ],
+    "Amrita Vishwa Vidyapeetham": [
+      1216.55,
+      1201,
+      1400,
+      36.72
+    ],
+    "Fu Jen Catholic University": [
+      1222.77,
+      1201,
+      1400,
+      36.42
+    ],
+    "Baylor University": [
+      1228.98,
+      1201,
+      1400,
+      35.29
+    ],
+    "Riphah International University": [
+      1235.2,
+      1201,
+      1400,
+      34.62
+    ],
+    "İstanbul Aydın Üniversitesi": [
+      1241.42,
+      1201,
+      1400,
+      33.26
+    ],
+    "Tunghai University": [
+      1247.64,
+      1201,
+      1400,
+      32.72
+    ],
+    "Seattle University": [
+      1253.86,
+      1201,
+      1400,
+      32.3
+    ],
+    "Universidad del Desarrollo (UDD)": [
+      1260.08,
+      1201,
+      1400,
+      32.13
+    ],
+    "Tamkang University": [
+      1266.3,
+      1201,
+      1400,
+      31.64
+    ],
+    "British University in Egypt": [
+      1272.52,
+      1201,
+      1400,
+      31.28
+    ],
+    "University of San Francisco": [
+      1278.73,
+      1201,
+      1400,
+      31.21
+    ],
+    "Siksha ‘O’ Anusandhan (Deemed to be University), SOA": [
+      1284.95,
+      1201,
+      1400,
+      31.13
+    ],
+    "Universitas Muhammadiyah Yogyakarta (UMY)": [
+      1291.17,
+      1201,
+      1400,
+      29.53
+    ],
+    "Loyola University Chicago": [
+      1297.39,
+      1201,
+      1400,
+      29.46
+    ],
+    "Galgotias University": [
+      1303.61,
+      1201,
+      1400,
+      28.34
+    ],
+    "Sungshin Women's University": [
+      1309.83,
+      1201,
+      1400,
+      26.15
+    ],
+    "The University of Notre Dame, Australia": [
+      1316.05,
+      1201,
+      1400,
+      24.94
+    ],
+    "University of Management and Technology (UMT) Pakistan": [
+      1322.27,
+      1201,
+      1400,
+      24.92
+    ],
+    "Universidad de Lima": [
+      1328.48,
+      1201,
+      1400,
+      22.84
+    ],
+    "Jadara University": [
+      1334.7,
+      1201,
+      1400,
+      21.81
+    ],
+    "Universidad de Monterrey (UDEM)": [
+      1340.92,
+      1201,
+      1400,
+      21.39
+    ],
+    "Universidad ICESI": [
+      1347.14,
+      1201,
+      1400,
+      20.42
+    ],
+    "Telkom University": [
+      1353.36,
+      1201,
+      1400,
+      19.81
+    ],
+    "Amman Arab University": [
+      1359.58,
+      1201,
+      1400,
+      13.37
+    ],
+    "UCAM Universidad Católica San Antonio de Murcia": [
+      1365.8,
+      1201,
+      1400,
+      13.07
+    ],
+    "Notre Dame University-Louaize NDU": [
+      1372.02,
+      1201,
+      1400,
+      12.55
+    ],
+    "National University of Science and Technology, Oman": [
+      1378.23,
+      1201,
+      1400,
+      11.46
+    ],
+    "A'Sharqiyah University": [
+      1384.45,
+      1201,
+      1400,
+      10.0
+    ],
+    "German University of Technology in Oman (GUtech)": [
+      1390.67,
+      1201,
+      1400,
+      9.39
+    ],
+    "Islamic University of Lebanon": [
+      1396.89,
+      1201,
+      1400,
+      9.02
+    ]
+  },
+  "rankReferences": {
+    "Abu Dhabi University": [
+      "301–325",
+      301,
+      325
+    ],
+    "Acıbadem Mehmet Ali Aydınlar Üniversitesi": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Universidad Adolfo Ibáñez": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Ahlia University": [
+      "=299",
+      299,
+      299
+    ],
+    "Ajman University": [
+      "376–400",
+      376,
+      400
+    ],
+    "Ajou University": [
+      "451–500",
+      451,
+      500
+    ],
+    "Al Ain University": [
+      "401–450",
+      401,
+      450
+    ],
+    "Al-Ahliyya Amman University": [
+      "376–400",
+      376,
+      400
+    ],
+    "Alfaisal University": [
+      "501–550",
+      501,
+      550
+    ],
+    "American University": [
+      "701–800",
+      701,
+      800
+    ],
+    "The American University in Cairo": [
+      "701–800",
+      701,
+      800
+    ],
+    "American University of Sharjah": [
+      "501–550",
+      501,
+      550
+    ],
+    "Amity University": [
+      "551–600",
+      551,
+      600
+    ],
+    "Amman Arab University": [
+      "651–700",
+      651,
+      700
+    ],
+    "Amrita Vishwa Vidyapeetham": [
+      "651–700",
+      651,
+      700
+    ],
+    "Universidad Anáhuac México": [
+      "2001+",
+      2001,
+      null
+    ],
+    "Applied Science Private University - Jordan": [
+      "401–450",
+      401,
+      450
+    ],
+    "Asia Pacific University of Technology and Innovation (APU) Malaysia": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Asia University Taiwan": [
+      "551–600",
+      551,
+      600
+    ],
+    "Bahçeşehir Üniversitesi": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Baylor University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Beirut Arab University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "İstanbul Beykent Üniversitesi": [
+      "2001+",
+      2001,
+      null
+    ],
+    "Bilkent Üniversitesi": [
+      "651–700",
+      651,
+      700
+    ],
+    "Bina Nusantara University (BINUS)": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Bond University": [
+      "401–450",
+      401,
+      450
+    ],
+    "Boston College": [
+      "=284",
+      284,
+      284
+    ],
+    "Boston University": [
+      "86",
+      86,
+      86
+    ],
+    "BRAC University": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Brandeis University": [
+      "501–550",
+      501,
+      550
+    ],
+    "Brown University": [
+      "=73",
+      73,
+      73
+    ],
+    "California Institute of Technology (Caltech)": [
+      "7",
+      7,
+      7
+    ],
+    "Carnegie Mellon University": [
+      "24",
+      24,
+      24
+    ],
+    "Case Western Reserve University": [
+      "=147",
+      147,
+      147
+    ],
+    "Central European University": [
+      "=269",
+      269,
+      269
+    ],
+    "CEU Universities": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Chang Gung University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "China Medical University": [
+      "351–375",
+      351,
+      375
+    ],
+    "City University of Macau": [
+      "451–500",
+      451,
+      500
+    ],
+    "Clark University": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Columbia University": [
+      "19",
+      19,
+      19
+    ],
+    "Cornell University": [
+      "21",
+      21,
+      21
+    ],
+    "Dankook University": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Dartmouth College": [
+      "167",
+      167,
+      167
+    ],
+    "Dhofar University": [
+      "601–650",
+      601,
+      650
+    ],
+    "Drexel University": [
+      "376–400",
+      376,
+      400
+    ],
+    "Duke University": [
+      "32",
+      32,
+      32
+    ],
+    "Effat University": [
+      "601–650",
+      601,
+      650
+    ],
+    "Emory University": [
+      "108",
+      108,
+      108
+    ],
+    "Ewha Womans University": [
+      "501–550",
+      501,
+      550
+    ],
+    "Fu Jen Catholic University": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "Future University in Egypt": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Galgotias University": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "George Washington University": [
+      "=254",
+      254,
+      254
+    ],
+    "Georgetown University": [
+      "=196",
+      196,
+      196
+    ],
+    "Hallym University": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "Hamad Bin Khalifa University (HBKU)": [
+      "=126",
+      126,
+      126
+    ],
+    "Hanyang University": [
+      "=296",
+      296,
+      296
+    ],
+    "Harvard University": [
+      "6",
+      6,
+      6
+    ],
+    "Howard University": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "MATE Hungarian University of Agriculture and Life Sciences": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "Universidad ICESI": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Illinois Institute of Technology": [
+      "301–325",
+      301,
+      325
+    ],
+    "İstanbul Aydın Üniversitesi": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "İstanbul Gelişim Üniversitesi": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "İstanbul Okan Üniversitesi": [
+      "1801–2000",
+      1801,
+      2000
+    ],
+    "İstanbul Nişantaşı Üniversitesi": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Johns Hopkins University": [
+      "=17",
+      17,
+      17
+    ],
+    "Keio University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Kalinga Institute of Industrial Technology (KIIT) University": [
+      "501–550",
+      501,
+      550
+    ],
+    "Korea University": [
+      "128",
+      128,
+      128
+    ],
+    "Koç Üniversitesi": [
+      "326–350",
+      326,
+      350
+    ],
+    "Kyung Hee University": [
+      "=237",
+      237,
+      237
+    ],
+    "Lahore University of Management Sciences (LUMS)": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Lebanese American University": [
+      "351–375",
+      351,
+      375
+    ],
+    "Lehigh University": [
+      "601–650",
+      601,
+      650
+    ],
+    "Lovely Professional University (LPU)": [
+      "501–550",
+      501,
+      550
+    ],
+    "Macau University of Science and Technology": [
+      "=269",
+      269,
+      269
+    ],
+    "Manipal Academy of Higher Education, Manipal, Karnataka, India": [
+      "551–600",
+      551,
+      600
+    ],
+    "Massachusetts Institute of Technology (MIT)": [
+      "2",
+      2,
+      2
+    ],
+    "Multimedia University (MMU)": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "National University of Science and Technology, Oman": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Near East University": [
+      "501–550",
+      501,
+      550
+    ],
+    "New York University (NYU)": [
+      "=29",
+      29,
+      29
+    ],
+    "North South University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Northeastern University": [
+      "=254",
+      254,
+      254
+    ],
+    "Northwestern University": [
+      "=29",
+      29,
+      29
+    ],
+    "O.P. Jindal Global University (JGU)": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Özyeğin Üniversitesi": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Pohang University of Science And Technology (POSTECH)": [
+      "=143",
+      143,
+      143
+    ],
+    "Pontificia Universidad Catolica del Peru (PUCP)": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Pontificia Universidad Católica de Chile (UC)": [
+      "451–500",
+      451,
+      500
+    ],
+    "Pontificia Universidad Javeriana": [
+      "1801–2000",
+      1801,
+      2000
+    ],
+    "Prince Mohammad Bin Fahd university": [
+      "401–450",
+      401,
+      450
+    ],
+    "Princeton University": [
+      "=3",
+      3,
+      3
+    ],
+    "Rensselaer Polytechnic Institute": [
+      "601–650",
+      601,
+      650
+    ],
+    "Rice University": [
+      "=101",
+      101,
+      101
+    ],
+    "Riphah International University": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Ritsumeikan University": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Rochester Institute of Technology (RIT)": [
+      "701–800",
+      701,
+      800
+    ],
+    "Sabancı Üniversitesi": [
+      "376–400",
+      376,
+      400
+    ],
+    "Saint Louis University": [
+      "601–650",
+      601,
+      650
+    ],
+    "Sejong University": [
+      "=281",
+      281,
+      281
+    ],
+    "Shiv Nadar University, Delhi NCR": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "Shoolini University of Biotechnology and Management Sciences": [
+      "451–500",
+      451,
+      500
+    ],
+    "Siksha ‘O’ Anusandhan (Deemed to be University), SOA": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Sophia University": [
+      "2001+",
+      2001,
+      null
+    ],
+    "SRM Institute of Science and Technology": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Stanford University": [
+      "=3",
+      3,
+      3
+    ],
+    "Stevens Institute of Technology": [
+      "501–550",
+      501,
+      550
+    ],
+    "Sungkyunkwan University (SKKU)": [
+      "68",
+      68,
+      68
+    ],
+    "Sunway University": [
+      "283",
+      283,
+      283
+    ],
+    "Symbiosis International (Deemed University)": [
+      "601–650",
+      601,
+      650
+    ],
+    "Syracuse University": [
+      "451–500",
+      451,
+      500
+    ],
+    "Széchenyi István University (University of Győr)": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Tamkang University": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Tecnológico de Monterrey": [
+      "501–550",
+      501,
+      550
+    ],
+    "Telkom University": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "British University in Egypt": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "The New School, New York City and Paris": [
+      "1201–1400",
+      1201,
+      1400
+    ],
+    "University of Chicago": [
+      "16",
+      16,
+      16
+    ],
+    "The University of Notre Dame, Australia": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Tufts University": [
+      "=209",
+      209,
+      209
+    ],
+    "Tulane University": [
+      "401–450",
+      401,
+      450
+    ],
+    "Tunghai University": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "UCAM Universidad Católica San Antonio de Murcia": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Universidad del Desarrollo (UDD)": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Universidad Pontificia Bolivariana": [
+      "2001+",
+      2001,
+      null
+    ],
+    "Universitas Muhammadiyah Yogyakarta (UMY)": [
+      "1801–2000",
+      1801,
+      2000
+    ],
+    "Universitat Internacional de Catalunya": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Universitat Ramon Llull": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Universiti Teknologi PETRONAS (UTP)": [
+      "=242",
+      242,
+      242
+    ],
+    "Universiti Tenaga Nasional (UNITEN)": [
+      "551–600",
+      551,
+      600
+    ],
+    "Universiti Tunku Abdul Rahman (UTAR)": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Universidad de Concepción": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "University of Denver": [
+      "651–700",
+      651,
+      700
+    ],
+    "University of Deusto": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Universidad de La Sabana": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "The University of Lahore": [
+      "701–800",
+      701,
+      800
+    ],
+    "University of Management and Technology (UMT) Pakistan": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "University of Miami": [
+      "=224",
+      224,
+      224
+    ],
+    "University of Namur": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "University of Navarra": [
+      "=275",
+      275,
+      275
+    ],
+    "University of Nicosia": [
+      "501–550",
+      501,
+      550
+    ],
+    "University of Nizwa": [
+      "651–700",
+      651,
+      700
+    ],
+    "University of Notre Dame": [
+      "=191",
+      191,
+      191
+    ],
+    "University of Pennsylvania": [
+      "14",
+      14,
+      14
+    ],
+    "University of Rochester": [
+      "=136",
+      136,
+      136
+    ],
+    "University of Santo Tomas": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "University of Southern California": [
+      "=71",
+      71,
+      71
+    ],
+    "University of Szeged": [
+      "1001–1200",
+      1001,
+      1200
+    ],
+    "Universidad de los Andes - Chile": [
+      "1601–1800",
+      1601,
+      1800
+    ],
+    "Universidad de los Andes": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Università Cattolica del Sacro Cuore": [
+      "301–325",
+      301,
+      325
+    ],
+    "Université catholique de Louvain (UCLouvain)": [
+      "=205",
+      205,
+      205
+    ],
+    "Vanderbilt University": [
+      "92",
+      92,
+      92
+    ],
+    "Università Vita-Salute San Raffaele": [
+      "=247",
+      247,
+      247
+    ],
+    "Wake Forest University": [
+      "451–500",
+      451,
+      500
+    ],
+    "Waseda University": [
+      "801–1000",
+      801,
+      1000
+    ],
+    "Washington University in St. Louis": [
+      "=66",
+      66,
+      66
+    ],
+    "Worcester Polytechnic Institute": [
+      "701–800",
+      701,
+      800
+    ],
+    "Xi'an Jiaotong Liverpool University": [
+      "651–700",
+      651,
+      700
+    ],
+    "Yale University": [
+      "=9",
+      9,
+      9
+    ],
+    "Yeditepe Üniversitesi": [
+      "1401–1600",
+      1401,
+      1600
+    ],
+    "Yonsei University": [
+      "80",
+      80,
+      80
+    ],
+    "Yuan Ze University": [
+      "601–650",
+      601,
+      650
+    ],
+    "Üsküdar Üniversitesi": [
+      "2001+",
+      2001,
+      null
+    ]
+  },
+  "training": {
+    "referenceCount": 864,
+    "evidenceCount": 154,
+    "openEndedQS": 43,
+    "countries": 91,
+    "excludedCountry": "Turkey"
+  },
+  "validation": {
+    "countryHoldout": {
+      "rubric": {
+        "count": 154,
+        "exactCount": 86,
+        "bandCount": 68,
+        "midpointMAE": 209.02,
+        "bandDistanceMAE": 183.8,
+        "exactMAE": 181.06
+      },
+      "theOnly": {
+        "count": 154,
+        "exactCount": 86,
+        "bandCount": 68,
+        "midpointMAE": 216.37,
+        "bandDistanceMAE": 192.34,
+        "exactMAE": 178.15
+      },
+      "folds": [
+        {
+          "test": 50,
+          "trainTHE": 755,
+          "trainRubric": 104,
+          "heldCountries": [
+            "United States"
+          ]
+        },
+        {
+          "test": 26,
+          "trainTHE": 785,
+          "trainRubric": 128,
+          "heldCountries": [
+            "Bahrain",
+            "Egypt",
+            "India",
+            "Japan",
+            "Lebanon",
+            "Northern Cyprus",
+            "Oman"
+          ]
+        },
+        {
+          "test": 26,
+          "trainTHE": 742,
+          "trainRubric": 128,
+          "heldCountries": [
+            "China",
+            "Colombia",
+            "Hungary",
+            "Macao",
+            "Peru",
+            "Saudi Arabia",
+            "South Korea"
+          ]
+        },
+        {
+          "test": 26,
+          "trainTHE": 779,
+          "trainRubric": 128,
+          "heldCountries": [
+            "Australia",
+            "Belgium",
+            "Chile",
+            "Indonesia",
+            "Mexico",
+            "Pakistan",
+            "Philippines",
+            "Taiwan"
+          ]
+        },
+        {
+          "test": 26,
+          "trainTHE": 784,
+          "trainRubric": 128,
+          "heldCountries": [
+            "Austria",
+            "Bangladesh",
+            "Cyprus",
+            "Italy",
+            "Jordan",
+            "Malaysia",
+            "Qatar",
+            "Spain",
+            "United Arab Emirates"
+          ]
+        }
+      ]
+    },
+    "schoolHoldout": {
+      "rubric": {
+        "count": 154,
+        "exactCount": 86,
+        "bandCount": 68,
+        "midpointMAE": 199.19,
+        "bandDistanceMAE": 174.13,
+        "exactMAE": 166.37
+      },
+      "theOnly": {
+        "count": 154,
+        "exactCount": 86,
+        "bandCount": 68,
+        "midpointMAE": 217.22,
+        "bandDistanceMAE": 193.09,
+        "exactMAE": 181.92
+      },
+      "folds": [
+        {
+          "test": 31,
+          "trainTHE": 847,
+          "trainRubric": 123,
+          "heldCountries": []
+        },
+        {
+          "test": 31,
+          "trainTHE": 843,
+          "trainRubric": 123,
+          "heldCountries": []
+        },
+        {
+          "test": 31,
+          "trainTHE": 841,
+          "trainRubric": 123,
+          "heldCountries": []
+        },
+        {
+          "test": 31,
+          "trainTHE": 841,
+          "trainRubric": 123,
+          "heldCountries": []
+        },
+        {
+          "test": 30,
+          "trainTHE": 838,
+          "trainRubric": 124,
+          "heldCountries": []
+        }
+      ]
+    },
+    "turkeyHoldout": {
+      "rubric": {
+        "count": 5,
+        "exactCount": 3,
+        "bandCount": 2,
+        "midpointMAE": 166.28,
+        "bandDistanceMAE": 131.4,
+        "exactMAE": 82.04
+      },
+      "theOnly": {
+        "count": 5,
+        "exactCount": 3,
+        "bandCount": 2,
+        "midpointMAE": 184.23,
+        "bandDistanceMAE": 160.93,
+        "exactMAE": 128.05
+      },
+      "folds": [
+        {
+          "test": 5,
+          "trainTHE": 864,
+          "trainRubric": 154,
+          "heldCountries": [
+            "Turkey"
+          ]
+        }
+      ]
+    },
+    "currentEvidencePeriodValidated": false
+  }
+}

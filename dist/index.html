@@ -98,6 +98,14 @@
           <h3 id="insights-title">Seçili görünüm ne söylüyor?</h3>
           <div data-insights aria-live="polite"></div>
         </section>
+
+        <details class="fee-records" data-fee-records>
+          <summary>Ücret ve kabul kaynakları</summary>
+          <label for="fee-record-search">Üniversite veya program adı</label>
+          <input id="fee-record-search" type="search" autocomplete="off" maxlength="140">
+          <p class="chart-status" data-fee-match-count role="status"></p>
+          <div class="fee-record-results" data-fee-matches></div>
+        </details>
       </div>
     </section>
 
@@ -115,12 +123,13 @@
           </details>
           <details>
             <summary>QS sırası ve tahminler</summary>
-            <p>Yatay eksen QS 2027 genel üniversite sırasıdır. Bant içi rubrik konumu, aynı QS bandındaki kurumları kampüs ve araştırma göstergeleriyle dağıtır. QS sırası yayımlanmayan sekiz Türk vakıf üniversitesi THE bandı ve rubrikle tahmin edilen konumlarda gösterilir. Bu konumları kesik çerçeve işaretler. Tahminler 883 QS–THE eşleşmesine dayanır. QS 1.401+ kayıtları kalibrasyonda alt sınırlarıyla kullanıldı.</p>
+            <p>Yatay eksen QS 2027 genel üniversite sırasıdır. Bant içi rubrik konumu, aynı QS bandındaki kurumları kampüs ve araştırma göstergeleriyle dağıtır. QS sırası yayımlanmayan sekiz Türk vakıf üniversitesi THE bandı ve rubrikle tahmin edilen konumlarda gösterilir. Bu konumları kesik çerçeve işaretler. Grafik, Excel ve rubrik tablosu aynı sürümün tahminlerini kullanır. Model <span data-ranking-version></span>.</p>
             <p class="sources"><a href="./rubrik.html">Rubrik ve Türkiye sıralaması</a><a href="./rubrik.html#hesaplayici">QS tahmini hesapla</a><a href="https://www.topuniversities.com/world-university-rankings">QS Dünya Üniversite Sıralaması 2027</a><a href="https://www.timeshighereducation.com/world-university-rankings/methodology">THE 2027 yöntemi</a></p>
           </details>
           <details>
             <summary>Medyanı ve çizgileri okuma</summary>
-            <p>Yurt dışı çizgileri her ücret kaydına, Türkiye çizgileri her üniversitenin alan medyanına aynı ağırlığı verir. Tam ücretli YKS kontenjanı açılmamış liste ücretleri, grafikte içi boş görünür. Çizgiler ve yorumlardaki medyanlar açık kontenjanları esas alır. Hekimlik, tıp ve diş hekimliğini birlikte kapsar.</p>
+            <p>Yurt dışı çizgileri her ücret kaydına, Türkiye çizgileri her üniversitenin alan medyanına aynı ağırlığı verir. Tam ücretli YKS kontenjanı açılmamış liste ücretleri, grafikte içi boş görünür. Çizgiler ve yorumlardaki medyanlar açık kontenjanları esas alır.</p>
+            <p>Hekimlik grafiği tıp ve diş hekimliğini tek seride gösterir. Emsal hesabı, seçili ülkelerdeki kayıtları lise veya dengi yeterlikle giriş ve önceki üniversite eğitimiyle giriş olarak eşler. Bir üniversite, her giriş yolunda grafikteki yıllık ücretlerinin medyanıyla bir kez hesaba girer. Doğrulanmış burs sonrası fiyatlar kayıt ayrıntısında ayrıca görünür.</p>
             <p>Benzer bir ücretin karşılığını değerlendirirken programın akreditasyonu, diploma denkliği ve mezunların istihdam sonuçları da önemlidir. Grafik, fiyatı ve QS konumunu birlikte incelemeyi sağlar.</p>
           </details>
         </div>

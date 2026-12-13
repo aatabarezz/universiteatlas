@@ -1,3 +1,7 @@
+import { entryRouteLabels, medicalBenchmark, median } from "./medical-peers.mjs";
+
+export { median };
+
 const scopes = {
   all: { sentence: "Yurt dışı örnekleminin tamamı seçili.", foreign: "Yurt dışı" },
   "exclude-us": { sentence: "Yurt dışı örneklemi ABD dışındaki ülkelerden oluşuyor.", foreign: "ABD dışı" },
@@ -7,12 +11,6 @@ const scopes = {
 const integer = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 const money = amount => `${integer.format(amount)} USD`;
-
-export function median(values) {
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = (sorted.length - 1) / 2;
-  return sorted.length ? (sorted[Math.floor(middle)] + sorted[Math.ceil(middle)]) / 2 : null;
-}
 
 export function getSummary(rows, group, localCategory) {
   const foreign = rows.filter(row => row[2] === (group.category ?? group.name));
@@ -59,6 +57,37 @@ function describeDifference(foreign, local) {
   return `Türkiye medyanı ${money(Math.abs(gap))}${percent} daha ${gap > 0 ? "yüksek" : "düşük"}.`;
 }
 
+function appendMedicalInsights(card, { rows, group, localCategory, showTurkey, foreignLabel, models }) {
+  const { groups, unmatched } = medicalBenchmark(rows, localCategory, group.category ?? group.name);
+  for (const cohort of groups) {
+    if (!cohort.foreignCount && !(showTurkey && cohort.localCount)) continue;
+    const section = element("section", "", "insight-cohort");
+    section.append(element("h5", entryRouteLabels[cohort.route]));
+    const peerSample = `${cohort.foreignCount} üniversite, ${cohort.foreignFeeCount} ücret`;
+    const foreign = cohort.foreignMedian === null
+      ? `${foreignLabel} için aynı giriş yolundan teyitli emsal yok.`
+      : `${foreignLabel} emsal medyanı ${money(cohort.foreignMedian)} (${peerSample}).`;
+    section.append(element("p", foreign));
+    if (showTurkey) {
+      const local = cohort.localMedian === null
+        ? "Türkiye’de bu giriş yolu için açık kontenjan ücreti yok."
+        : `Türkiye medyanı ${money(cohort.localMedian)} (${cohort.localCount} üniversite).`;
+      section.append(element("p", local));
+      if (cohort.localMedian !== null && cohort.foreignMedian !== null) {
+        section.append(element("p", describeDifference(cohort.foreignMedian, cohort.localMedian)));
+        section.append(element("p", `Türkiye’den ${cohort.localCount} üniversitenin ${cohort.localAbove} tanesi emsal medyanının üzerinde.`, "measurement"));
+      }
+    }
+    card.append(section);
+  }
+  const pending = [unmatched.foreign && `${foreignLabel} ${unmatched.foreign}`, showTurkey && unmatched.local && `Türkiye ${unmatched.local}`].filter(Boolean);
+  if (pending.length) {
+    card.append(element("p", `Grafikte giriş yolu teyit bekleyen kayıtlar · ${pending.join(" · ")}.`, "measurement"));
+  }
+  const pooled = describeTrend(models.find(model => model.id === group.id), foreignLabel);
+  card.append(element("p", `Grafik eğilimi tüm giriş yollarını birlikte gösterir. ${pooled}`, "measurement"));
+}
+
 export function renderInsights(container, { scope, axisMode, activeGroups, showTurkey, rows, localCategory, models }) {
   const scopeInfo = scopes[scope];
   const axis = axisMode === "qs-rubric" ? "Bant içi rubrik konumu kullanılıyor." : "QS bantlarının orta noktası kullanılıyor.";
@@ -70,10 +99,16 @@ export function renderInsights(container, { scope, axisMode, activeGroups, showT
 
   const grid = element("div", "", "insight-grid");
   for (const group of activeGroups) {
-    const summary = getSummary(rows, group, localCategory);
     const card = element("article", "", `insight insight-${group.id}`);
     card.style.setProperty("--topic", `var(--qs-${group.id})`);
     card.append(element("h4", group.name));
+    if (group.id === "medicine") {
+      appendMedicalInsights(card, { rows, group, localCategory, showTurkey, foreignLabel: scopeInfo.foreign, models });
+      grid.append(card);
+      continue;
+    }
+
+    const summary = getSummary(rows, group, localCategory);
     const foreign = summary.foreignMedian === null
       ? `${scopeInfo.foreign} için ücret kaydı yok.`
       : `${scopeInfo.foreign} medyanı ${money(summary.foreignMedian)} (${summary.foreignCount} ücret).`;
@@ -93,9 +128,5 @@ export function renderInsights(container, { scope, axisMode, activeGroups, showT
     grid.append(card);
   }
 
-  const medicine = activeGroups.some(group => group.id === "medicine");
-  const contextNote = medicine && scope !== "exclude-us"
-    ? element("p", "Hekimlik tıp ve diş hekimliğini kapsar. ABD’deki MD ve DDS/DMD programları önceki üniversite eğitimi gerektirir. Buradaki fark, eğitim yollarının toplam maliyetini göstermez.", "insight-note")
-    : null;
-  container.replaceChildren(context, grid, ...(contextNote ? [contextNote] : []));
+  container.replaceChildren(context, grid);
 }
