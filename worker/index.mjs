@@ -37,6 +37,8 @@ async function organization(id, ror) {
       country: profile?.country ?? location?.country_name,
       countryCode: profile?.countryCode ?? location?.country_code,
       state: profile?.state ?? location?.country_subdivision_name,
+      ror: data.id,
+      openalex: profile?.openalex,
       rankingProfiles: profile?.rankingProfiles
     };
   } catch {
@@ -78,6 +80,31 @@ async function rankingHistoryFor(url) {
   return response(lookupRankingHistory(institution), 200, "public, max-age=1200");
 }
 
+async function publicationsFor(url, env, ctx) {
+  const id = url.searchParams.get("id") ?? "";
+  const ror = url.searchParams.get("ror") ?? "";
+  const profile = Object.hasOwn(identities, id) ? identities[id] : null;
+  if (!profile && !validRor.test(ror)) return response({ error: "Kurum kimliği bulunamadı." }, 404);
+  const apiKey = env?.OPENALEX_API_KEY;
+  if (!apiKey) return response({ error: "Canlı yayın kaynağı yapılandırılmamış." }, 503);
+
+  const cacheUrl = new URL(url.pathname, url.origin);
+  const cacheRor = profile ? profile.ror?.match(/^https:\/\/ror\.org\/([0-9a-z]{9})$/)?.[1] : ror;
+  cacheUrl.searchParams.set(cacheRor ? "ror" : "id", cacheRor ?? id);
+  cacheUrl.searchParams.set("_", revision);
+  const cache = typeof caches === "undefined" ? null : caches.default;
+  const prior = await cache?.match(cacheUrl.href).catch(() => null);
+  if (prior) return prior;
+
+  const institution = profile ?? await organization(id, ror);
+  if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
+  const publications = await queryOpenAlexArticles(institution, apiKey);
+  if (!publications) return response({ error: "OpenAlex sayımı doğrulanamadı." }, 503);
+  const result = response(publications, 200, "public, max-age=86400");
+  if (cache) ctx?.waitUntil(cache.put(cacheUrl.href, result.clone()).catch(() => {}));
+  return result;
+}
+
 function serveAsset(request, url) {
   let path = url.pathname;
   if (path === "/") path = "/index.html";
@@ -98,6 +125,7 @@ export default {
     }
     if (url.pathname === "/api/research" && request.method === "GET") return research(url, env, ctx);
     if (url.pathname === "/api/ranking-history" && request.method === "GET") return rankingHistoryFor(url);
+    if (url.pathname === "/api/publications" && request.method === "GET") return publicationsFor(url, env, ctx);
     return serveAsset(request, url);
   }
 };

@@ -192,22 +192,6 @@ function articleQuery(identity, endYear = windowEnd) {
   return url;
 }
 
-async function liveArticles(institution, archivedId, signal) {
-  const id = institution.externalIds?.ror?.split("/").at(-1);
-  const knownId = institution.externalIds?.openalex?.match(/(?:^|\/)I\d+$/)?.[0].split("/").at(-1) ?? archivedId;
-  if (!knownId && (!id || !/^[0-9a-z]{9}$/.test(id))) return null;
-  try {
-    const identity = knownId ? `institutions.id:${knownId}` : `institutions.ror:https://ror.org/${id}`;
-    const url = articleQuery(identity);
-    const response = await readSource(url, signal);
-    const count = response.meta?.count;
-    return validCount(count) ? makeArticleEvidence(count, url.href, knownId, windowEnd) : null;
-  } catch (error) {
-    if (signal?.aborted) throw error;
-    return null;
-  }
-}
-
 function validCount(value) {
   return Number.isSafeInteger(value) && value >= 0;
 }
@@ -239,7 +223,8 @@ async function articlesFor(institution, catalog, signal) {
   const current = publishedArticles(catalog.articleWindow[institution.id]);
   if (current) return current;
   const archive = publishedArticles(catalog.publicationSnapshot[institution.id], previousArticleEnd);
-  const live = await liveArticles(institution, archive?.institutionId, signal);
+  const data = await verifiedInstitutionFeed("publications", institution, signal, 12500);
+  const live = data && publishedArticles([data.count, data.institutionId]);
   if (live) return live;
   const atlasCount = institution.atlas?.raw?.articleCount;
   return validCount(atlasCount)
