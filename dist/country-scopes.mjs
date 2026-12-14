@@ -9,9 +9,17 @@ const regionNames = new Intl.DisplayNames("en", { type: "region" });
 const europeanCountries = new Set([
   ...europeanCodes.map(code => regionNames.of(code)),
   "Czech Republic", "Holy See", "Republic of Moldova", "Russian Federation",
-  "Netherlands (Kingdom of the)", "United Kingdom of Great Britain and Northern Ireland"
+  "Netherlands (Kingdom of the)"
+]);
+const unitedKingdomCountries = new Set([
+  "United Kingdom", "United Kingdom of Great Britain and Northern Ireland", "Great Britain",
+  "GB", "GBR", "UK", "England", "Scotland", "Wales", "Northern Ireland", "Birleşik Krallık", "İngiltere"
 ]);
 const isUnitedStates = country => country === "United States of America";
+
+export function isUnitedKingdom(country) {
+  return unitedKingdomCountries.has(country?.trim());
+}
 
 export const countryScopes = {
   all: {
@@ -30,8 +38,8 @@ export const countryScopes = {
   },
   "europe-turkey": {
     label: "Avrupa ve Türkiye", foreign: "Avrupa",
-    sentence: "Türkiye’nin yurt dışı emsalleri BM M49 Avrupa grubundan seçiliyor.",
-    includes: country => europeanCountries.has(country)
+    sentence: "İngiltere, Birleşik Krallık kapsamında Avrupa filtresine dahil.",
+    includes: country => isUnitedKingdom(country) || europeanCountries.has(country)
   }
 };
 

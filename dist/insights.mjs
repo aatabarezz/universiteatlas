@@ -1,5 +1,5 @@
 import { entryRouteLabels, medicalBenchmark, median } from "./medical-peers.mjs";
-import { countryScopes } from "./country-scopes.mjs";
+import { countryScopes, isUnitedKingdom } from "./country-scopes.mjs";
 
 export { median };
 
@@ -86,7 +86,9 @@ function appendMedicalInsights(card, { rows, group, localCategory, showTurkey, f
 export function renderInsights(container, { scope, axisMode, activeGroups, showTurkey, rows, localCategory, models }) {
   const scopeInfo = countryScopes[scope];
   const axis = axisMode === "qs-rubric" ? "Bant içi rubrik konumu kullanılıyor." : "QS bantlarının orta noktası kullanılıyor.";
-  const context = element("p", `${scopeInfo.sentence} ${axis}`, "insight-context");
+  const ukCoverage = scope === "europe-turkey" && !rows.some(row => isUnitedKingdom(row[5]?.country))
+    ? "Mevcut özel üniversite örnekleminde Birleşik Krallık’tan ücret kaydı yok." : "";
+  const context = element("p", [scopeInfo.sentence, ukCoverage, axis].filter(Boolean).join(" "), "insight-context");
   if (!activeGroups.length) {
     container.replaceChildren(context, element("p", "Yorumları görmek için bir alan seçin."));
     return;

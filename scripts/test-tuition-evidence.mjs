@@ -64,3 +64,10 @@ test("keeps Turkish fees in each scope and restricts the Europe workbook to the 
   assert.deepEqual([...new Set(book.rankRows.map(row => row[1]))].sort(),
     ["Austria", "Belgium", "Hungary", "Italy", "Portugal", "Spain", "Türkiye"]);
 });
+
+test("includes English records under both the home nation and UK country labels", () => {
+  const expected = ["England", "United Kingdom", "United Kingdom of Great Britain and Northern Ireland", "GB", "UK", "İngiltere"];
+  const sample = [...expected, "United States of America", "Azerbaijan"].map(country =>
+    [1, 100, "Mühendislik", "", ["engineering"], { country }]);
+  assert.deepEqual(rowsForScope(sample, "europe-turkey", localCategory).map(row => row[5].country), expected);
+});
