@@ -181,3 +181,20 @@ test("uses primary link seeds only after the official domain and robots rules pe
   assert.ok(result.sources.some(source=>source.id==="sports" && source.verified && source.url===bare+"/visit"));
   assert.ok(visited.every(url=>url.startsWith(bare+"/") && !/private|elsewhere/.test(url)));
 });
+
+test("accepts an institution-operated GPU cluster and deployed hardware in an official facility listing", async () => {
+  const cases = [
+    "<h1>High performance computing</h1><p>The faculty’s own GPU cluster is listed with shared external services.</p>",
+    "<h1>Facilities</h1><p>Our cluster features research computing.</p><ul><li>A heterogeneous cluster, featuring 40 GPUs and 128 TiB RAM.</li></ul>"
+  ];
+  for (const page of cases) {
+    const result = await campusSources("example.edu", async value => {
+      const {pathname} = new URL(value);
+      if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /");
+      if (pathname === "/") return html("<h1>University home</h1>");
+      if (pathname === "/facility") return html(page);
+      return new Response(null, {status:404});
+    }, [bare + "/facility"]);
+    assert.ok(result.sources.some(source => source.specialty === "gpu" && source.verified));
+  }
+});

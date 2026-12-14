@@ -71,6 +71,8 @@ const specialtyFacilities = [
 ];
 const multiGpu = /\b(?:[2-9]|[1-9]\d+)(?: (?:(?:x|adet) (?:nvidia|amd) (?:\w+ ){0,2})?(?:gpus?|gpu kart\w*)| (?:new |additional )?gpu (?:compute )?nodes| ?x (?:nvidia|amd) (?:tesla|a100|h100|h200|instinct)| ?(?:a100|h100|h200|v100|a40|l40s|mi300x))\b/;
 const clusteredComputing = /\b(?:compute nodes?|computing nodes?|islem dugum\w*|hesaplama dugum\w*|compute cluster\w*|hesaplama kume\w*|cluster (?:de calcul|gpu)|serveurs? gpu|noeuds? de calcul)\b/;
+const ownedGpuCluster = /\b(?:own|operates?|maintains?) (?:[a-z\d]+ ){0,3}gpu cluster\b/;
+const installedComputeCluster = /\bcluster (?:featuring|consisting of|equipped with)\b/;
 const parkActivity = /\b(?:tenant companies|companies (?:that are )?operating|(?:companies|startups) (?:are )?(?:located|based) on campus|active (?:technology |research )?companies|r d operations|faaliyetteki sirket\w*|faaliyet gosteren firma\w*|kiraci sirket\w*|bedrijven gevestigd|[1-9]\d+ (?:companies|startups|scale ups|bedrijven))\b/;
 const facilityName = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|research cent\w*|arastirma merkez\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*|reaktor\w*|clean ?room\w*|research facilit\w*|onderzoeksfaciliteit\w*)\b/;
 const laboratoryUnit = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|clean ?room\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*)\b/;
@@ -280,6 +282,8 @@ function assess(page, url) {
   const computingFacility = computingRoute.test(titles+" "+normalize(url.pathname)) ||
     Boolean(computingHardware && /\bcluster\b/.test(titles));
   const current = lines.filter(([,line])=>!futureFacility.test(line) && !academicListItem.test(line));
+  const operatingGpuCluster = current.find(([,line]) => (computingFacility && ownedGpuCluster.test(line)) ||
+    (installedComputeCluster.test(line) && multiGpu.test(line)));
   for (const facility of specialtyFacilities) {
     const listed = inventory && facility.key !== "gpu" && [...page.listItems,...page.headings].find(item=>{
       const label = normalize(item);
@@ -294,6 +298,7 @@ function assess(page, url) {
     const description = named && facility.key !== "gpu" && current.find(([,line])=>
       facility.topic.test(line) && facility.facts.test(line) && facilityOperation.test(line));
     const evidence = listed || statement?.[0] || description?.[0] ||
+      (facility.key === "gpu" && operatingGpuCluster?.[0]) ||
       (equipment && [computingHardware[0], equipment[0]].join(" · "));
     if (!evidence) continue;
     const source = {id:facility.id,specialty:facility.key,label:facility.label,url:url.href,excerpt:evidence.slice(0,350),verified:true};
