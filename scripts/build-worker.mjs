@@ -34,6 +34,8 @@ const identities = Object.fromEntries(directory.schools.map(({id, name, country,
   }]));
 const historyPath = join(root, "worker/ranking-history-index.json");
 const historyArchive = existsSync(historyPath) ? readFileSync(historyPath, "utf8") : "null";
+const epoPath = join(root, "worker/epo-linked-index.json");
+const epoIndex = existsSync(epoPath) ? readFileSync(epoPath, "utf8") : "null";
 
 function moduleSource(filename, method) {
   const source = readFileSync(join(root, "worker", filename), "utf8")
@@ -44,9 +46,11 @@ function moduleSource(filename, method) {
 const output = join(dist, "server/index.js");
 const source = `const assets = ${JSON.stringify(assets)};\nconst identities = ${JSON.stringify(identities)};\n`
   + `const grantIndex = ${readFileSync(join(root, "worker/grant-index.json"), "utf8")};\n`
+  + `const epoLinkedIndex = ${epoIndex};\n`
   + moduleSource("campus.mjs", "campusSources") + moduleSource("patents.mjs", "patentRecords")
   + moduleSource("ops-provider.mjs", "queryOps") + moduleSource("odp-provider.mjs", "queryOdp")
   + moduleSource("openalex.mjs", "queryOpenAlexArticles")
+  + moduleSource("ror-identity.mjs", "resolveRorProfile")
   + moduleSource("ranking-history.mjs", "createRankingHistory")
   + `const rankingHistoryArchive = ${historyArchive};\n`
   + "const lookupRankingHistory = rankingHistoryArchive && createRankingHistory(rankingHistoryArchive);\n"

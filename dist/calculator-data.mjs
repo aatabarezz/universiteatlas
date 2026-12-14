@@ -1,5 +1,6 @@
 import { loadRankingSnapshot, rankAt, supportedInterval } from "./ranking-data.mjs";
 import { historyForecast, overallHistory, parseHistoryRank, rankMidpoint } from "./calculator/history-model.mjs";
+import { findLeidenCitations } from "./calculator/leiden-citations.mjs";
 
 const rorDirectory = "https://api.ror.org/v2/organizations";
 const openAlex = "https://api.openalex.org";
@@ -12,6 +13,7 @@ const rankingYear = 2027;
 const resultLimit = 8;
 const number = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
 const generic = new Set(["universite", "of", "the", "de", "la", "ve", "and", "faculty", "fakultesi"]);
+const advancedSpecialties = new Set(["chip", "gpu", "nuclear"]);
 const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 const sources = {
   campus: "Üniversite",
@@ -51,7 +53,7 @@ function institutionDomains(school) {
   return [...new Set([school.domain, ...(school.domains ?? [])].map(domainOf).filter(Boolean))];
 }
 
-function prepareCatalog(calibration, directory, publicationSnapshot, articleWindow, historyModel) {
+function prepareCatalog(calibration, directory, publicationSnapshot, articleWindow, historyModel, leidenCitations) {
   const schools = directory.schools.map(school => ({
     school,
     keys: searchKeys(school),
@@ -59,7 +61,7 @@ function prepareCatalog(calibration, directory, publicationSnapshot, articleWind
     places: normalize([school.geography?.city, school.geography?.region, school.country].join(" ")),
     address: normalize(school.geography?.address)
   }));
-  return { ...calibration, schools, publicationSnapshot, articleWindow, historyModel };
+  return { ...calibration, schools, publicationSnapshot, articleWindow, historyModel, leidenCitations };
 }
 
 async function loadTable(name, optional = false) {
@@ -72,7 +74,7 @@ async function loadTable(name, optional = false) {
 export function loadCatalog() {
   const tables = ["institutions", "articles"];
   catalogRequest ??= Promise.all([loadRankingSnapshot(), ...tables.map(name => loadTable(name)),
-    loadTable("article-window", true), loadTable("history-model", true)])
+    loadTable("article-window", true), loadTable("history-model", true), loadTable("leiden-citations", true)])
     .then(files => prepareCatalog(...files)).catch(error => {
       catalogRequest = null;
       throw error;
@@ -138,9 +140,11 @@ function recognizedRor(record, catalog) {
   const sameId = catalog.schools.find(({school}) => school.externalIds?.ror?.split("/").at(-1) === record.id.split("/").at(-1));
   if (sameId) return sameId.school;
   const names = new Set(searchKeys(record).filter(name => name.length >= 5));
-  const country = normalize(record.country);
+  const countryKey = value => normalize(value).replace(/^the /, "").replace(/^turkey$/, "turkiye")
+    .replace(/^united states of america$/, "united states");
+  const country = countryKey(record.country);
   const matches = catalog.schools.filter(({school, keys}) =>
-    country && normalize(school.country) === country && keys.some(key => names.has(key)));
+    country && countryKey(school.country) === country && keys.some(key => names.has(key)));
   return matches.length === 1 ? matches[0].school : null;
 }
 
@@ -364,6 +368,18 @@ function scoreRange(institution, catalog, articles, patents, campus) {
         links = [...new Map([...links, ...live.links].map(item => [JSON.stringify([item.url, item.label]), item])).values()];
       }
     }
+    if (id === "facilities") {
+      const confirmed = (campus?.sources ?? []).filter(item => item.verified === true && advancedSpecialties.has(item.specialty));
+      if (confirmed.length) {
+        const levels = catalog.normalization.facilityLevels;
+        const facilityFloor = levels[1] / levels.at(-1);
+        if (facilityFloor > limits.lower) {
+          limits = { lower: facilityFloor, upper: Math.max(facilityFloor, limits.upper), status: "partial" };
+          value = `En az düzey 1/${levels.length - 1}`;
+        }
+        links = [...new Map([...links, ...confirmed].map(item => [JSON.stringify([item.url, item.label]), item])).values()];
+      }
+    }
     const maxPoints = 100 * weight;
     const points = limits.lower * maxPoints;
     const possible = limits.upper * maxPoints;
@@ -387,6 +403,14 @@ export async function estimateInstitution(foundInstitution, catalog, {signal} = 
   const currentQS = currentRank(history, "QS");
   const currentTHE = currentRank(history, "THE");
   const institution = { ...foundInstitution };
+  const identity = research?.identity;
+  if (identity?.ror) {
+    institution.externalIds = { ...institution.externalIds, ror: identity.ror };
+    institution.domain ||= domainOf(identity.domain);
+    institution.aliases = [...new Set([...(institution.aliases ?? []), ...(identity.aliases ?? [])])];
+    institution.identitySource ||= { label: "Research Organization Registry", url: identity.ror };
+  }
+  institution.citations ??= findLeidenCitations(institution, catalog.leidenCitations);
   if (currentQS) institution.qs = { label: currentQS.label, url: currentQS.url };
   if (currentTHE) {
     institution.the = { ...institution.the, rank: currentTHE.label, url: currentTHE.url,

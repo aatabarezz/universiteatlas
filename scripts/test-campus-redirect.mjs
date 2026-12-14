@@ -95,3 +95,45 @@ test("does not count planned purchases, courses, NMR, or an unconfirmed affiliat
   });
   assert.equal(result.sources.some(source=>source.specialty || source.id==="park" && source.verified), false);
 });
+
+test("reaches campus evidence through Dutch navigation and the English language landing page", async () => {
+  const campus = "https://innovationcampus.org";
+  const pages = new Map([
+    [bare + "/", `<a href="/en">English</a><a href="/onderwijs">Onderwijs</a>
+      <a href="/onderzoek">Onderzoek</a><a href="/2026/robotics-laboratory">New Robotics Laboratory</a>
+      <a href="/stories/articles/chemistry-lab">Chemistry laboratory profile</a>`],
+    [bare + "/en", '<a href="/en/research-support">Research support</a>'],
+    [bare + "/en/research-support", '<a href="/en/research-support/computing">High-performance computing</a>'],
+    [bare + "/en/research-support/computing", `<h1>High-performance computing</h1>
+      <p>Our supercomputer gives researchers access to a cluster with 46 compute nodes.</p>
+      <p>18 new GPU nodes were added and commissioned for this cluster.</p>`],
+    [bare + "/onderwijs", '<a href="/onderwijs/praktische-zaken">Praktische zaken</a>'],
+    [bare + "/onderwijs/praktische-zaken", `<h1>Praktische zaken</h1>
+      <a href="/onderwijs/housing-service">Housing Service</a><a href="/sportvoorzieningen">Sportvoorzieningen</a>
+      <a href="/referrals/housing-service">Housing Service referrals</a>`],
+    [bare + "/onderwijs/housing-service", `<h1>Housing Service</h1>
+      <p>We collaborate with local housing providers to provide a fixed number of reserved rooms for first-year students.</p>`],
+    [bare + "/referrals/housing-service", `<h1>Housing Service</h1>
+      <p>We have no collaboration with these organisations. They can set aside reserved rooms for students.</p>`],
+    [bare + "/sportvoorzieningen", `<h1>Sportvoorzieningen</h1>
+      <p>De sportvoorzieningen voor studenten bieden tennisbanen, een sporthal en een fitnessruimte op de campus.</p>`],
+    [bare + "/onderzoek", `<a href="/onderzoek/onderzoeksfaciliteiten">Onderzoeksfaciliteiten</a>
+      <a href="${campus}/">University Campus</a>`],
+    [bare + "/onderzoek/onderzoeksfaciliteiten", `<h1>Onderzoeksfaciliteiten</h1>
+      <p>Onderzoekers kunnen gebruikmaken van testopstellingen en apparatuur in de onderzoeksfaciliteiten.</p>
+      <ul><li>Mobile Robotics Laboratory</li><li>Chip Fabrication Cleanroom</li><li>Reactor Instituut</li></ul>`],
+    [campus + "/", `<h1>University Campus</h1><p>The campus ecosystem has dedicated field labs.</p>
+      <p>There are 60 companies based on campus.</p><a href="${bare}/">University</a>`],
+  ]);
+  const visited = [];
+  const result = await campusSources("example.edu", async value => {
+    visited.push(value);
+    if (value.endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /");
+    return pages.has(value) ? html(pages.get(value)) : new Response(null, {status:404});
+  });
+  assert.ok(!visited.some(url => url.includes("/2026/") || url.includes("/stories/")));
+  assert.deepEqual(result.sources.filter(source=>source.specialty).map(({specialty})=>specialty).sort(),
+    ["chip", "gpu", "nuclear", "robotics"]);
+  for (const id of ["sports", "labs", "park"]) assert.ok(result.sources.some(source=>source.id===id && source.verified));
+  assert.equal(result.sources.find(source=>source.id==="housing" && source.verified)?.url, bare + "/onderwijs/housing-service");
+});

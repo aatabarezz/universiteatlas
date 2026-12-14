@@ -83,8 +83,9 @@ function sourceCoverage(ops, odp) {
   });
 }
 
-export async function patentRecords(institution, index, live) {
+export async function patentRecords(institution, index, live, linked) {
   const archive = archiveMatches(institution, index);
+  const linkedRecords = linked?.records ?? [];
   const unavailable = () => ({ status: "unavailable", records: [] });
   const [ops, odp] = await Promise.all([
     live.ops.catch(unavailable),
@@ -92,7 +93,7 @@ export async function patentRecords(institution, index, live) {
   ]);
   // Live sources take precedence for the document, while a family reference can come
   // from either source. A disputed family reference contributes no points.
-  const merged = mergeDocuments([ops.records, odp.records, archive]);
+  const merged = mergeDocuments([ops.records, odp.records, linkedRecords, archive]);
   const records = merged.map(entry => entry.record);
   const families = new Set(merged.flatMap(({families}) => families.size === 1 ? [...families] : []));
   const offices = new Map();
@@ -107,6 +108,8 @@ export async function patentRecords(institution, index, live) {
   const sources = [...offices.entries()].map(([office, value]) => ({
     label: `${officeLabels[office]} · Tescil örneği`, url: value.url
   }));
+  if (linkedRecords.length) sources.push({ label: "EPO Linked Open EP Data · Arşiv · CC BY 4.0",
+    url: "https://www.epo.org/en/searching-for-patents/data/linked-open-data" });
   const coverage = sourceCoverage(ops, odp);
   return {
     count: families.size || null, documentCount: docs, complete: false, years,

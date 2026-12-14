@@ -17,33 +17,10 @@ function website(value) {
   }
 }
 
-async function organization(id, ror) {
+async function organization(id, ror, lookupMissing = true) {
   const profile = Object.hasOwn(identities, id) ? identities[id] : null;
-  if (profile && (profile.aliases?.length || !profile.ror)) return profile;
-  const identifier = profile ? profile.ror?.split("/").at(-1) : ror;
-  if (!validRor.test(identifier ?? "")) return profile;
-  try {
-    const upstream = await fetch(`https://api.ror.org/v2/organizations/${identifier}`, { signal: AbortSignal.timeout(4500) });
-    if (!upstream.ok) return profile;
-    const data = await upstream.json();
-    if (data.id !== `https://ror.org/${identifier}` || data.status !== "active" || !data.types?.includes("education")) return profile;
-    const names = data.names?.map(value => value.value) ?? [];
-    const location = data.locations?.[0]?.geonames_details;
-    const domain = data.links?.find(link => link.type === "website")?.value ?? data.domains?.[0];
-    return {
-      name: profile?.name ?? data.names?.find(entry => entry.types.includes("ror_display"))?.value ?? names[0],
-      aliases: [...new Set([...(profile?.aliases ?? []), ...names])],
-      domain: profile?.domain ?? domain,
-      country: profile?.country ?? location?.country_name,
-      countryCode: profile?.countryCode ?? location?.country_code,
-      state: profile?.state ?? location?.country_subdivision_name,
-      ror: data.id,
-      openalex: profile?.openalex,
-      rankingProfiles: profile?.rankingProfiles
-    };
-  } catch {
-    return profile;
-  }
+  if (profile && !profile.ror && !lookupMissing) return profile;
+  return resolveRorProfile(profile, ror);
 }
 
 async function research(url, env, ctx) {
@@ -62,19 +39,21 @@ async function research(url, env, ctx) {
   const institution = await organization(id, ror);
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
   const domain = website(institution.domain);
+  const linked = epoLinkedIndex?.institutions?.[institution.ror];
   const results = await Promise.allSettled([
     domain ? campusSources(domain) : null,
-    patentRecords(institution, grantIndex, { ops: queryOps(institution, env), odp: queryOdp(institution, env) })
+    patentRecords(institution, grantIndex, { ops: queryOps(institution, env), odp: queryOdp(institution, env) }, linked)
   ]);
   const [campus, patents] = results.map(result => result.status === "fulfilled" ? result.value : null);
   const cacheControl = campus?.sources?.length || patents?.documentCount > 0 ? "public, max-age=1200" : "no-store";
-  const result = response({ campus, patents }, 200, cacheControl);
+  const identity = institution.ror ? { ror: institution.ror, domain, aliases: institution.aliases } : null;
+  const result = response({ campus, patents, identity }, 200, cacheControl);
   if (cache && cacheControl !== "no-store") ctx?.waitUntil(cache.put(cacheUrl.href, result.clone()).catch(() => {}));
   return result;
 }
 
 async function rankingHistoryFor(url) {
-  const institution = await organization(url.searchParams.get("id") ?? "", url.searchParams.get("ror") ?? "");
+  const institution = await organization(url.searchParams.get("id") ?? "", url.searchParams.get("ror") ?? "", false);
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
   if (!lookupRankingHistory) return response({ error: "Sıralama geçmişi şu anda kullanılamıyor." }, 503);
   return response(lookupRankingHistory(institution), 200, "public, max-age=1200");
@@ -96,7 +75,7 @@ async function publicationsFor(url, env, ctx) {
   const prior = await cache?.match(cacheUrl.href).catch(() => null);
   if (prior) return prior;
 
-  const institution = profile ?? await organization(id, ror);
+  const institution = profile?.openalex || profile?.ror ? profile : await organization(id, ror);
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
   let source;
   const publications = await queryOpenAlexArticles(institution, apiKey, undefined, failure => { source = failure; });
