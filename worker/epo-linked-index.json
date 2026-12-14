@@ -241,6 +241,973 @@
         }
       ],
       "truncated": false
+    },
+    "https://ror.org/041kmwe10": {
+      "name": "Imperial College London",
+      "countryCode": "GB",
+      "records": [
+        {
+          "id": "EP4034931B1",
+          "office": "EP",
+          "date": "2025-01-01",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250101/patents/EP4034931NWB1/document.html",
+          "familyId": "DOCDB:68425639"
+        },
+        {
+          "id": "EP3775117B1",
+          "office": "EP",
+          "date": "2025-01-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250108/patents/EP3775117NWB1/document.html",
+          "familyId": "DOCDB:62202791"
+        },
+        {
+          "id": "EP4013293B1",
+          "office": "EP",
+          "date": "2025-01-22",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250122/patents/EP4013293NWB1/document.html",
+          "familyId": "DOCDB:68099421"
+        },
+        {
+          "id": "EP3737293B1",
+          "office": "EP",
+          "date": "2025-03-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250305/patents/EP3737293NWB1/document.html",
+          "familyId": "DOCDB:61256259"
+        },
+        {
+          "id": "EP4158340B1",
+          "office": "EP",
+          "date": "2025-03-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250319/patents/EP4158340NWB1/document.html",
+          "familyId": "DOCDB:71406427"
+        },
+        {
+          "id": "EP3880887B1",
+          "office": "EP",
+          "date": "2025-04-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250402/patents/EP3880887NWB1/document.html",
+          "familyId": "DOCDB:64739573"
+        },
+        {
+          "id": "EP3801285B1",
+          "office": "EP",
+          "date": "2025-06-25",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250625/patents/EP3801285NWB1/document.html",
+          "familyId": "DOCDB:62975443"
+        },
+        {
+          "id": "EP3308139B1",
+          "office": "EP",
+          "date": "2025-07-30",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250730/patents/EP3308139NWB1/document.html",
+          "familyId": "DOCDB:53784618"
+        },
+        {
+          "id": "EP4289369B1",
+          "office": "EP",
+          "date": "2025-08-27",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250827/patents/EP4289369NWB1/document.html",
+          "familyId": "DOCDB:82404691"
+        },
+        {
+          "id": "EP4117509B1",
+          "office": "EP",
+          "date": "2025-09-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250903/patents/EP4117509NWB1/document.html",
+          "familyId": "DOCDB:70278356"
+        },
+        {
+          "id": "EP3891158B1",
+          "office": "EP",
+          "date": "2025-09-10",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250910/patents/EP3891158NWB1/document.html",
+          "familyId": "DOCDB:65030145"
+        },
+        {
+          "id": "EP3897378B1",
+          "office": "EP",
+          "date": "2025-11-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251112/patents/EP3897378NWB1/document.html",
+          "familyId": "DOCDB:65364523"
+        },
+        {
+          "id": "EP4122061B1",
+          "office": "EP",
+          "date": "2025-11-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251126/patents/EP4122061NWB1/document.html",
+          "familyId": "DOCDB:70546794"
+        },
+        {
+          "id": "EP4384736B1",
+          "office": "EP",
+          "date": "2025-12-24",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251224/patents/EP4384736NWB1/document.html",
+          "familyId": "DOCDB:78049504"
+        },
+        {
+          "id": "EP4127757B1",
+          "office": "EP",
+          "date": "2025-12-31",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251231/patents/EP4127757NWB1/document.html",
+          "familyId": "DOCDB:70553279"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "Imperial College Innovations Limited",
+          "url": "https://www.imperial.ac.uk/media/imperial-college/administration-and-support-services/finance/public/Annual-Report-2024-25-web.pdf#page=138"
+        }
+      ]
+    },
+    "https://ror.org/052gg0110": {
+      "name": "University of Oxford",
+      "countryCode": "GB",
+      "records": [
+        {
+          "id": "EP3546847B1",
+          "office": "EP",
+          "date": "2025-01-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250129/patents/EP3546847NWB1/document.html",
+          "familyId": "DOCDB:49917664"
+        },
+        {
+          "id": "EP4200316B1",
+          "office": "EP",
+          "date": "2025-01-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250129/patents/EP4200316NWB1/document.html",
+          "familyId": "DOCDB:77466011"
+        },
+        {
+          "id": "EP4200428B1",
+          "office": "EP",
+          "date": "2025-02-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250219/patents/EP4200428NWB1/document.html",
+          "familyId": "DOCDB:72660685"
+        },
+        {
+          "id": "EP3664955B1",
+          "office": "EP",
+          "date": "2025-02-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250226/patents/EP3664955NWB1/document.html",
+          "familyId": "DOCDB:59894878"
+        },
+        {
+          "id": "EP3820967B1",
+          "office": "EP",
+          "date": "2025-02-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250226/patents/EP3820967NWB1/document.html",
+          "familyId": "DOCDB:63272997"
+        },
+        {
+          "id": "EP3326030B1",
+          "office": "EP",
+          "date": "2025-03-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250312/patents/EP3326030NWB1/document.html",
+          "familyId": "DOCDB:54064769"
+        },
+        {
+          "id": "EP4048223B1",
+          "office": "EP",
+          "date": "2025-04-16",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250416/patents/EP4048223NWB1/document.html",
+          "familyId": "DOCDB:68728314"
+        },
+        {
+          "id": "EP3937770B1",
+          "office": "EP",
+          "date": "2025-04-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250423/patents/EP3937770NWB1/document.html",
+          "familyId": "DOCDB:66380428"
+        },
+        {
+          "id": "EP4081790B1",
+          "office": "EP",
+          "date": "2025-04-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250423/patents/EP4081790NWB1/document.html",
+          "familyId": "DOCDB:69322917"
+        },
+        {
+          "id": "EP4121823B1",
+          "office": "EP",
+          "date": "2025-04-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250423/patents/EP4121823NWB1/document.html",
+          "familyId": "DOCDB:75108663"
+        },
+        {
+          "id": "EP4264189B1",
+          "office": "EP",
+          "date": "2025-05-07",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250507/patents/EP4264189NWB1/document.html",
+          "familyId": "DOCDB:74221112"
+        },
+        {
+          "id": "EP3539012B1",
+          "office": "EP",
+          "date": "2025-05-14",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250514/patents/EP3539012NWB1/document.html",
+          "familyId": "DOCDB:61002960"
+        },
+        {
+          "id": "EP4111148B1",
+          "office": "EP",
+          "date": "2025-05-21",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250521/patents/EP4111148NWB1/document.html",
+          "familyId": "DOCDB:70108430"
+        },
+        {
+          "id": "EP4225146B1",
+          "office": "EP",
+          "date": "2025-05-28",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250528/patents/EP4225146NWB1/document.html",
+          "familyId": "DOCDB:73460666"
+        },
+        {
+          "id": "EP3577739B1",
+          "office": "EP",
+          "date": "2025-06-11",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250611/patents/EP3577739NWB1/document.html",
+          "familyId": "DOCDB:58462229"
+        },
+        {
+          "id": "EP4314339B1",
+          "office": "EP",
+          "date": "2025-06-18",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250618/patents/EP4314339NWB1/document.html",
+          "familyId": "DOCDB:81581560"
+        },
+        {
+          "id": "EP3609535B1",
+          "office": "EP",
+          "date": "2025-06-25",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250625/patents/EP3609535NWB1/document.html",
+          "familyId": "DOCDB:58744773"
+        },
+        {
+          "id": "EP4206643B1",
+          "office": "EP",
+          "date": "2025-07-16",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250716/patents/EP4206643NWB1/document.html",
+          "familyId": "DOCDB:80220001"
+        },
+        {
+          "id": "EP3893725B1",
+          "office": "EP",
+          "date": "2025-07-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250723/patents/EP3893725NWB1/document.html",
+          "familyId": "DOCDB:68887436"
+        },
+        {
+          "id": "EP3506826B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP3506826NWB1/document.html",
+          "familyId": "DOCDB:59702750"
+        },
+        {
+          "id": "EP3942485B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP3942485NWB1/document.html",
+          "familyId": "DOCDB:66381389"
+        },
+        {
+          "id": "EP4324933B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP4324933NWB1/document.html",
+          "familyId": "DOCDB:65951803"
+        },
+        {
+          "id": "EP3469549B1",
+          "office": "EP",
+          "date": "2025-08-20",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250820/patents/EP3469549NWB1/document.html",
+          "familyId": "DOCDB:56894845"
+        },
+        {
+          "id": "EP4181907B1",
+          "office": "EP",
+          "date": "2025-09-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250903/patents/EP4181907NWB1/document.html",
+          "familyId": "DOCDB:72086895"
+        },
+        {
+          "id": "EP4367471B1",
+          "office": "EP",
+          "date": "2025-09-24",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250924/patents/EP4367471NWB1/document.html",
+          "familyId": "DOCDB:77353860"
+        },
+        {
+          "id": "EP3806898B1",
+          "office": "EP",
+          "date": "2025-10-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251008/patents/EP3806898NWB1/document.html",
+          "familyId": "DOCDB:67107908"
+        },
+        {
+          "id": "EP3682019B1",
+          "office": "EP",
+          "date": "2025-11-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251105/patents/EP3682019NWB1/document.html",
+          "familyId": "DOCDB:60159495"
+        },
+        {
+          "id": "EP4150569B1",
+          "office": "EP",
+          "date": "2025-11-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251105/patents/EP4150569NWB1/document.html",
+          "familyId": "DOCDB:71135079"
+        },
+        {
+          "id": "EP3682033B1",
+          "office": "EP",
+          "date": "2025-12-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251203/patents/EP3682033NWB1/document.html",
+          "familyId": "DOCDB:60117304"
+        },
+        {
+          "id": "EP4291244B1",
+          "office": "EP",
+          "date": "2025-12-10",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251210/patents/EP4291244NWB1/document.html",
+          "familyId": "DOCDB:74669201"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "Oxford University Innovation Limited",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/02199542/filing-history/MzQ2MjcwNjU1MGFkaXF6a2N4/document#page=3"
+        }
+      ]
+    },
+    "https://ror.org/013meh722": {
+      "name": "University of Cambridge",
+      "countryCode": "GB",
+      "records": [
+        {
+          "id": "EP4054401B1",
+          "office": "EP",
+          "date": "2025-02-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250219/patents/EP4054401NWB1/document.html",
+          "familyId": "DOCDB:69059100"
+        },
+        {
+          "id": "EP2616506B1",
+          "office": "EP",
+          "date": "2025-04-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250402/patents/EP2616506NWB1/document.html",
+          "familyId": "DOCDB:45832013"
+        },
+        {
+          "id": "EP3935750B1",
+          "office": "EP",
+          "date": "2025-04-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250423/patents/EP3935750NWB1/document.html",
+          "familyId": "DOCDB:66377342"
+        },
+        {
+          "id": "EP4153996B1",
+          "office": "EP",
+          "date": "2025-04-30",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250430/patents/EP4153996NWB1/document.html",
+          "familyId": "DOCDB:71406293"
+        },
+        {
+          "id": "EP4090949B1",
+          "office": "EP",
+          "date": "2025-06-25",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250625/patents/EP4090949NWB1/document.html",
+          "familyId": "DOCDB:69626288"
+        },
+        {
+          "id": "EP3445439B1",
+          "office": "EP",
+          "date": "2025-08-06",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250806/patents/EP3445439NWB1/document.html",
+          "familyId": "DOCDB:58772591"
+        },
+        {
+          "id": "EP4148469B1",
+          "office": "EP",
+          "date": "2025-08-20",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250820/patents/EP4148469NWB1/document.html",
+          "familyId": "DOCDB:77750128"
+        },
+        {
+          "id": "EP4179377B1",
+          "office": "EP",
+          "date": "2025-10-22",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251022/patents/EP4179377NWB1/document.html",
+          "familyId": "DOCDB:72050497"
+        },
+        {
+          "id": "EP3454910B1",
+          "office": "EP",
+          "date": "2025-11-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251105/patents/EP3454910NWB1/document.html",
+          "familyId": "DOCDB:56297354"
+        },
+        {
+          "id": "EP3811427B1",
+          "office": "EP",
+          "date": "2025-11-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251105/patents/EP3811427NWB1/document.html",
+          "familyId": "DOCDB:63042698"
+        },
+        {
+          "id": "EP3871665B1",
+          "office": "EP",
+          "date": "2025-12-24",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251224/patents/EP3871665NWB1/document.html",
+          "familyId": "DOCDB:69742858"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "Cambridge Enterprise Limited",
+          "url": "https://www.enterprise.cam.ac.uk/privacy-compliance/structure-and-governance/"
+        }
+      ]
+    },
+    "https://ror.org/02jx3x895": {
+      "name": "University College London",
+      "countryCode": "GB",
+      "records": [
+        {
+          "id": "EP3830295B1",
+          "office": "EP",
+          "date": "2025-02-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250212/patents/EP3830295NWB1/document.html",
+          "familyId": "DOCDB:63518524"
+        },
+        {
+          "id": "EP3969451B1",
+          "office": "EP",
+          "date": "2025-02-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250212/patents/EP3969451NWB1/document.html",
+          "familyId": "DOCDB:67385141"
+        },
+        {
+          "id": "EP4167343B1",
+          "office": "EP",
+          "date": "2025-03-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250312/patents/EP4167343NWB1/document.html",
+          "familyId": "DOCDB:69147700"
+        },
+        {
+          "id": "EP3288567B1",
+          "office": "EP",
+          "date": "2025-03-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250319/patents/EP3288567NWB1/document.html",
+          "familyId": "DOCDB:53488907"
+        },
+        {
+          "id": "EP3781672B1",
+          "office": "EP",
+          "date": "2025-06-18",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250618/patents/EP3781672NWB1/document.html",
+          "familyId": "DOCDB:66286535"
+        },
+        {
+          "id": "EP2365879B1",
+          "office": "EP",
+          "date": "2025-09-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250903/patents/EP2365879NWB1/document.html",
+          "familyId": "DOCDB:40230882"
+        },
+        {
+          "id": "EP4259796B1",
+          "office": "EP",
+          "date": "2025-09-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250903/patents/EP4259796NWB1/document.html",
+          "familyId": "DOCDB:74165844"
+        },
+        {
+          "id": "EP3649152B1",
+          "office": "EP",
+          "date": "2025-10-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251008/patents/EP3649152NWB1/document.html",
+          "familyId": "DOCDB:59592560"
+        },
+        {
+          "id": "EP4371612B1",
+          "office": "EP",
+          "date": "2025-11-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251112/patents/EP4371612NWB1/document.html",
+          "familyId": "DOCDB:46641031"
+        },
+        {
+          "id": "EP4334409B1",
+          "office": "EP",
+          "date": "2025-11-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251119/patents/EP4334409NWB1/document.html",
+          "familyId": "DOCDB:76301165"
+        },
+        {
+          "id": "EP4237876B1",
+          "office": "EP",
+          "date": "2025-12-03",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251203/patents/EP4237876NWB1/document.html",
+          "familyId": "DOCDB:81381446"
+        },
+        {
+          "id": "EP3830861B1",
+          "office": "EP",
+          "date": "2025-12-24",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251224/patents/EP3830861NWB1/document.html",
+          "familyId": "DOCDB:63518315"
+        },
+        {
+          "id": "EP4426856B1",
+          "office": "EP",
+          "date": "2025-12-31",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251231/patents/EP4426856NWB1/document.html",
+          "familyId": "DOCDB:78828309"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "UCL Business Limited",
+          "url": "https://www.ucl.ac.uk/about/sites/about/files/2026-03/ucl-2024-annual-report-financial-statements-final.pdf#page=60"
+        },
+        {
+          "name": "UCL Business PLC",
+          "url": "https://www.ucl.ac.uk/about/sites/about/files/2026-03/ucl-2022-annual-report-financial-statements.pdf#page=62"
+        }
+      ]
+    },
+    "https://ror.org/02s376052": {
+      "name": "École Polytechnique Fédérale de Lausanne",
+      "countryCode": "CH",
+      "records": [
+        {
+          "id": "EP4245358B1",
+          "office": "EP",
+          "date": "2025-11-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251105/patents/EP4245358NWB1/document.html",
+          "familyId": "DOCDB:66554218"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "École Polytechnique Fédérale de Lausanne EPFL TTO",
+          "url": "https://www.epfl.ch/about/overview/regulations-and-guidelines/compliance/compliance-guide/valorisation-technology-transfer/"
+        }
+      ]
+    },
+    "https://ror.org/013cjyk83": {
+      "name": "Université Paris Sciences et Lettres",
+      "countryCode": "FR",
+      "records": [
+        {
+          "id": "EP3505641B1",
+          "office": "EP",
+          "date": "2025-01-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250129/patents/EP3505641NWB1/document.html",
+          "familyId": "DOCDB:55077376"
+        },
+        {
+          "id": "EP3906333B1",
+          "office": "EP",
+          "date": "2025-02-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250205/patents/EP3906333NWB1/document.html",
+          "familyId": "DOCDB:67262427"
+        },
+        {
+          "id": "EP4237140B1",
+          "office": "EP",
+          "date": "2025-03-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250319/patents/EP4237140NWB1/document.html",
+          "familyId": "DOCDB:74860010"
+        },
+        {
+          "id": "EP4277747B1",
+          "office": "EP",
+          "date": "2025-03-19",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250319/patents/EP4277747NWB1/document.html",
+          "familyId": "DOCDB:74215851"
+        },
+        {
+          "id": "EP3808862B1",
+          "office": "EP",
+          "date": "2025-03-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250326/patents/EP3808862NWB1/document.html",
+          "familyId": "DOCDB:68581677"
+        },
+        {
+          "id": "EP4308720B1",
+          "office": "EP",
+          "date": "2025-05-07",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250507/patents/EP4308720NWB1/document.html",
+          "familyId": "DOCDB:75639845"
+        },
+        {
+          "id": "EP4376973B1",
+          "office": "EP",
+          "date": "2025-07-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250702/patents/EP4376973NWB1/document.html",
+          "familyId": "DOCDB:77821904"
+        },
+        {
+          "id": "EP4374416B1",
+          "office": "EP",
+          "date": "2025-08-06",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250806/patents/EP4374416NWB1/document.html",
+          "familyId": "DOCDB:78827734"
+        },
+        {
+          "id": "EP4248191B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP4248191NWB1/document.html",
+          "familyId": "DOCDB:74871495"
+        },
+        {
+          "id": "EP4376703B1",
+          "office": "EP",
+          "date": "2025-12-24",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251224/patents/EP4376703NWB1/document.html",
+          "familyId": "DOCDB:77564055"
+        },
+        {
+          "id": "EP4462722B1",
+          "office": "EP",
+          "date": "2025-12-31",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251231/patents/EP4462722NWB1/document.html",
+          "familyId": "DOCDB:86383013"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "Paris Sciences et Lettres",
+          "url": "https://psl.eu/textes-statutaires"
+        }
+      ]
+    },
+    "https://ror.org/05f950310": {
+      "name": "KU Leuven",
+      "countryCode": "BE",
+      "records": [
+        {
+          "id": "EP3630955B1",
+          "office": "EP",
+          "date": "2025-01-01",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250101/patents/EP3630955NWB1/document.html",
+          "familyId": "DOCDB:62976003"
+        },
+        {
+          "id": "EP3699292B1",
+          "office": "EP",
+          "date": "2025-01-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250108/patents/EP3699292NWB1/document.html",
+          "familyId": "DOCDB:47294342"
+        },
+        {
+          "id": "EP4110547B1",
+          "office": "EP",
+          "date": "2025-01-15",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250115/patents/EP4110547NWB1/document.html",
+          "familyId": "DOCDB:69742944"
+        },
+        {
+          "id": "EP3913356B1",
+          "office": "EP",
+          "date": "2025-01-22",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250122/patents/EP3913356NWB1/document.html",
+          "familyId": "DOCDB:70740492"
+        },
+        {
+          "id": "EP3842146B1",
+          "office": "EP",
+          "date": "2025-01-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250129/patents/EP3842146NWB1/document.html",
+          "familyId": "DOCDB:69630248"
+        },
+        {
+          "id": "EP4286041B1",
+          "office": "EP",
+          "date": "2025-01-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250129/patents/EP4286041NWB1/document.html",
+          "familyId": "DOCDB:81854871"
+        },
+        {
+          "id": "EP3702792B1",
+          "office": "EP",
+          "date": "2025-02-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250212/patents/EP3702792NWB1/document.html",
+          "familyId": "DOCDB:65657329"
+        },
+        {
+          "id": "EP3692475B1",
+          "office": "EP",
+          "date": "2025-02-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250226/patents/EP3692475NWB1/document.html",
+          "familyId": "DOCDB:63862100"
+        },
+        {
+          "id": "EP3694820B1",
+          "office": "EP",
+          "date": "2025-03-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250305/patents/EP3694820NWB1/document.html",
+          "familyId": "DOCDB:63840858"
+        },
+        {
+          "id": "EP3882244B1",
+          "office": "EP",
+          "date": "2025-03-05",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250305/patents/EP3882244NWB1/document.html",
+          "familyId": "DOCDB:51732919"
+        },
+        {
+          "id": "EP3799049B1",
+          "office": "EP",
+          "date": "2025-03-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250312/patents/EP3799049NWB1/document.html",
+          "familyId": "DOCDB:68072150"
+        },
+        {
+          "id": "EP3913544B1",
+          "office": "EP",
+          "date": "2025-03-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250312/patents/EP3913544NWB1/document.html",
+          "familyId": "DOCDB:70804550"
+        },
+        {
+          "id": "EP3394289B1",
+          "office": "EP",
+          "date": "2025-03-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250326/patents/EP3394289NWB1/document.html",
+          "familyId": "DOCDB:57777608"
+        },
+        {
+          "id": "EP3839955B1",
+          "office": "EP",
+          "date": "2025-03-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250326/patents/EP3839955NWB1/document.html",
+          "familyId": "DOCDB:68944599"
+        },
+        {
+          "id": "EP4040523B1",
+          "office": "EP",
+          "date": "2025-03-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250326/patents/EP4040523NWB1/document.html",
+          "familyId": "DOCDB:74550533"
+        },
+        {
+          "id": "EP4199120B1",
+          "office": "EP",
+          "date": "2025-03-26",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250326/patents/EP4199120NWB1/document.html",
+          "familyId": "DOCDB:78916862"
+        },
+        {
+          "id": "EP3985792B1",
+          "office": "EP",
+          "date": "2025-04-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250402/patents/EP3985792NWB1/document.html",
+          "familyId": "DOCDB:72852429"
+        },
+        {
+          "id": "EP2869071B1",
+          "office": "EP",
+          "date": "2025-04-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250423/patents/EP2869071NWB1/document.html",
+          "familyId": "DOCDB:50064323"
+        },
+        {
+          "id": "EP3528940B1",
+          "office": "EP",
+          "date": "2025-04-30",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250430/patents/EP3528940NWB1/document.html",
+          "familyId": "DOCDB:57738321"
+        },
+        {
+          "id": "EP4338678B1",
+          "office": "EP",
+          "date": "2025-04-30",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250430/patents/EP4338678NWB1/document.html",
+          "familyId": "DOCDB:83319252"
+        },
+        {
+          "id": "EP3488242B1",
+          "office": "EP",
+          "date": "2025-06-11",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250611/patents/EP3488242NWB1/document.html",
+          "familyId": "DOCDB:56511366"
+        },
+        {
+          "id": "EP4390340B1",
+          "office": "EP",
+          "date": "2025-06-11",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250611/patents/EP4390340NWB1/document.html",
+          "familyId": "DOCDB:84547393"
+        },
+        {
+          "id": "EP4232808B1",
+          "office": "EP",
+          "date": "2025-06-18",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250618/patents/EP4232808NWB1/document.html",
+          "familyId": "DOCDB:73005332"
+        },
+        {
+          "id": "EP3217976B1",
+          "office": "EP",
+          "date": "2025-06-25",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250625/patents/EP3217976NWB1/document.html",
+          "familyId": "DOCDB:51951605"
+        },
+        {
+          "id": "EP2523027B1",
+          "office": "EP",
+          "date": "2025-07-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250702/patents/EP2523027NWB1/document.html",
+          "familyId": "DOCDB:46052658"
+        },
+        {
+          "id": "EP3506132B1",
+          "office": "EP",
+          "date": "2025-07-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250702/patents/EP3506132NWB1/document.html",
+          "familyId": "DOCDB:60888268"
+        },
+        {
+          "id": "EP4040682B1",
+          "office": "EP",
+          "date": "2025-07-02",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250702/patents/EP4040682NWB1/document.html",
+          "familyId": "DOCDB:74556777"
+        },
+        {
+          "id": "EP3752644B1",
+          "office": "EP",
+          "date": "2025-07-16",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250716/patents/EP3752644NWB1/document.html",
+          "familyId": "DOCDB:61731428"
+        },
+        {
+          "id": "EP4012710B1",
+          "office": "EP",
+          "date": "2025-07-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250723/patents/EP4012710NWB1/document.html",
+          "familyId": "DOCDB:73834281"
+        },
+        {
+          "id": "EP4380781B1",
+          "office": "EP",
+          "date": "2025-07-23",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250723/patents/EP4380781NWB1/document.html",
+          "familyId": "DOCDB:77207026"
+        },
+        {
+          "id": "EP3727006B1",
+          "office": "EP",
+          "date": "2025-07-30",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250730/patents/EP3727006NWB1/document.html",
+          "familyId": "DOCDB:64755576"
+        },
+        {
+          "id": "EP4380344B1",
+          "office": "EP",
+          "date": "2025-08-06",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250806/patents/EP4380344NWB1/document.html",
+          "familyId": "DOCDB:84421279"
+        },
+        {
+          "id": "EP3935707B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP3935707NWB1/document.html",
+          "familyId": "DOCDB:69650639"
+        },
+        {
+          "id": "EP4408622B1",
+          "office": "EP",
+          "date": "2025-08-13",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250813/patents/EP4408622NWB1/document.html",
+          "familyId": "DOCDB:83995539"
+        },
+        {
+          "id": "EP4091104B1",
+          "office": "EP",
+          "date": "2025-09-17",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20250917/patents/EP4091104NWB1/document.html",
+          "familyId": "DOCDB:69185564"
+        },
+        {
+          "id": "EP4380334B1",
+          "office": "EP",
+          "date": "2025-10-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251008/patents/EP4380334NWB1/document.html",
+          "familyId": "DOCDB:84387625"
+        },
+        {
+          "id": "EP4446858B1",
+          "office": "EP",
+          "date": "2025-10-08",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251008/patents/EP4446858NWB1/document.html",
+          "familyId": "DOCDB:86007203"
+        },
+        {
+          "id": "EP3995872B1",
+          "office": "EP",
+          "date": "2025-10-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251029/patents/EP3995872NWB1/document.html",
+          "familyId": "DOCDB:73198133"
+        },
+        {
+          "id": "EP4338083B1",
+          "office": "EP",
+          "date": "2025-10-29",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251029/patents/EP4338083NWB1/document.html",
+          "familyId": "DOCDB:75887840"
+        },
+        {
+          "id": "EP4202431B1",
+          "office": "EP",
+          "date": "2025-11-12",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251112/patents/EP4202431NWB1/document.html",
+          "familyId": "DOCDB:79024575"
+        },
+        {
+          "id": "EP3760123B1",
+          "office": "EP",
+          "date": "2025-12-17",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251217/patents/EP3760123NWB1/document.html",
+          "familyId": "DOCDB:67437549"
+        },
+        {
+          "id": "EP3768276B1",
+          "office": "EP",
+          "date": "2025-12-31",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251231/patents/EP3768276NWB1/document.html",
+          "familyId": "DOCDB:65802110"
+        },
+        {
+          "id": "EP3880387B1",
+          "office": "EP",
+          "date": "2025-12-31",
+          "url": "https://data.epo.org/publication-server/rest/v1.2/publication-dates/20251231/patents/EP3880387NWB1/document.html",
+          "familyId": "DOCDB:68503169"
+        }
+      ],
+      "truncated": false,
+      "applicantSources": [
+        {
+          "name": "Katholieke Universiteit Leuven",
+          "url": "https://ror.org/05f950310"
+        },
+        {
+          "name": "Katholieke Universiteit Leuven KU Leuven Research & Development",
+          "url": "https://www.kuleuven.be/english/impact/collaborate/collaborate-with-kuleuven"
+        }
+      ]
     }
   }
 }

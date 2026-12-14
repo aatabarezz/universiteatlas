@@ -1,0 +1,92 @@
+[
+  {
+    "ror": "https://ror.org/041kmwe10",
+    "name": "Imperial College London",
+    "countryCode": "GB",
+    "applicants": [
+      {
+        "name": "Imperial College Innovations Limited",
+        "variants": ["Imperial College Innovations Ltd"],
+        "url": "https://www.imperial.ac.uk/media/imperial-college/administration-and-support-services/finance/public/Annual-Report-2024-25-web.pdf#page=138"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/052gg0110",
+    "name": "University of Oxford",
+    "countryCode": "GB",
+    "applicants": [
+      {
+        "name": "Oxford University Innovation Limited",
+        "variants": ["Oxford University Innovation Ltd"],
+        "url": "https://find-and-update.company-information.service.gov.uk/company/02199542/filing-history/MzQ2MjcwNjU1MGFkaXF6a2N4/document#page=3"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/013meh722",
+    "name": "University of Cambridge",
+    "countryCode": "GB",
+    "applicants": [
+      {
+        "name": "Cambridge Enterprise Limited",
+        "variants": ["Cambridge Enterprise Ltd"],
+        "url": "https://www.enterprise.cam.ac.uk/privacy-compliance/structure-and-governance/"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/02jx3x895",
+    "name": "University College London",
+    "countryCode": "GB",
+    "applicants": [
+      {
+        "name": "UCL Business Limited",
+        "variants": ["UCL Business Ltd"],
+        "url": "https://www.ucl.ac.uk/about/sites/about/files/2026-03/ucl-2024-annual-report-financial-statements-final.pdf#page=60"
+      },
+      {
+        "name": "UCL Business PLC",
+        "url": "https://www.ucl.ac.uk/about/sites/about/files/2026-03/ucl-2022-annual-report-financial-statements.pdf#page=62"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/02s376052",
+    "name": "École Polytechnique Fédérale de Lausanne",
+    "countryCode": "CH",
+    "applicants": [
+      {
+        "name": "École Polytechnique Fédérale de Lausanne EPFL TTO",
+        "url": "https://www.epfl.ch/about/overview/regulations-and-guidelines/compliance/compliance-guide/valorisation-technology-transfer/"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/013cjyk83",
+    "name": "Université Paris Sciences et Lettres",
+    "countryCode": "FR",
+    "applicants": [
+      {
+        "name": "Paris Sciences et Lettres",
+        "url": "https://psl.eu/textes-statutaires"
+      }
+    ]
+  },
+  {
+    "ror": "https://ror.org/05f950310",
+    "name": "KU Leuven",
+    "countryCode": "BE",
+    "applicants": [
+      {
+        "name": "Katholieke Universiteit Leuven",
+        "url": "https://ror.org/05f950310"
+      },
+      {
+        "name": "Katholieke Universiteit Leuven KU Leuven Research & Development",
+        "variants": ["Katholieke Universiteit Leuven K. U. Leuven R&D"],
+        "url": "https://www.kuleuven.be/english/impact/collaborate/collaborate-with-kuleuven"
+      }
+    ]
+  }
+]

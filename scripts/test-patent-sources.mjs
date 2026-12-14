@@ -56,3 +56,33 @@ test("keeps archive coverage visible when credentials are missing, without repor
   assert.equal(output.complete, false);
   assert.ok(output.coverage.every(entry => entry.status === "not_configured"));
 });
+
+test("matches exact applicant variants and keeps country guards", async () => {
+  const a = "the university court of the university of exeter";
+  const b = "exeter university";
+  const c = "university of exeter uoe";
+  const unrelated = "arts university";
+  const u = { name: "University of Exeter", countryCode: "GB", aliases: ["Exeter University", "Arts University, Exeter", "UOE"] };
+  const archive = { applicants: { [a]: [0], [b]: [1], [c]: [2, 3], [unrelated]: [4] }, records: [
+    { ...grant("EP1234567B1", "EP", "DOCDB:7"), country: "GB" },
+    { ...grant("EP1234568B1", "EP", "DOCDB:8"), country: "GB" },
+    { ...grant("EP1234569B1", "EP", "DOCDB:9"), country: "GB" },
+    { ...grant("EP9234560B1", "EP", "DOCDB:10"), country: "FR" },
+    { ...grant("EP9234561B1", "EP", "DOCDB:11"), country: "GB" }
+  ] };
+  const output = await patentRecords(u, archive, live(noOps, noOdp));
+  assert.equal(output.count, 3);
+  assert.equal(output.documentCount, 3);
+});
+
+test("uses verified linked applicant provenance and excludes a conflicted family from the floor", async () => {
+  const row = grant("EP1234567B1", "EP", "DOCDB:7");
+  const source = { name: "Example IP Office", url: "https://example.edu/official-ownership" };
+  const output = await patentRecords(institution, index([row]), live(noOps, noOdp), {
+    records: [{ ...row, familyId: undefined, familyConflict: true }],
+    applicantSources: [source]
+  });
+  assert.equal(output.count, null);
+  assert.equal(output.documentCount, 1);
+  assert.equal(output.sources.find(item => item.label.includes(source.name)).url, source.url);
+});

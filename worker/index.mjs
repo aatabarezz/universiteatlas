@@ -17,9 +17,8 @@ function website(value) {
   }
 }
 
-async function organization(id, ror, lookupMissing = true) {
+async function organization(id, ror) {
   const profile = Object.hasOwn(identities, id) ? identities[id] : null;
-  if (profile && !profile.ror && !lookupMissing) return profile;
   return resolveRorProfile(profile, ror);
 }
 
@@ -41,7 +40,7 @@ async function research(url, env, ctx) {
   const domain = website(institution.domain);
   const linked = epoLinkedIndex?.institutions?.[institution.ror];
   const results = await Promise.allSettled([
-    domain ? campusSources(domain) : null,
+    domain ? campusSources(domain, undefined, campusSeedIndex[institution.ror]) : null,
     patentRecords(institution, grantIndex, { ops: queryOps(institution, env), odp: queryOdp(institution, env) }, linked)
   ]);
   const [campus, patents] = results.map(result => result.status === "fulfilled" ? result.value : null);
@@ -53,7 +52,7 @@ async function research(url, env, ctx) {
 }
 
 async function rankingHistoryFor(url) {
-  const institution = await organization(url.searchParams.get("id") ?? "", url.searchParams.get("ror") ?? "", false);
+  const institution = await organization(url.searchParams.get("id") ?? "", url.searchParams.get("ror") ?? "");
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
   if (!lookupRankingHistory) return response({ error: "Sıralama geçmişi şu anda kullanılamıyor." }, 503);
   return response(lookupRankingHistory(institution), 200, "public, max-age=1200");

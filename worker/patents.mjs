@@ -5,12 +5,26 @@ function applicantKey(name) {
 
 function applicantKeys(institution) {
   const keys = new Set();
-  for (const name of [institution.name, ...(institution.aliases ?? [])]) {
+  const names = [institution.name, ...(institution.aliases ?? [])];
+  const initials = names.filter(name => typeof name === "string" && /^[A-Z][A-Z0-9]{1,7}$/.test(name)).map(applicantKey);
+  const country = institution.countryCode;
+  for (const name of names) {
     const key = applicantKey(name);
     if (key.length < 9 || key.split(" ").length < 2) continue;
     keys.add(key);
     keys.add(key.replace(/\s+rektorlugu$/, ""));
     if (!key.endsWith(" rektorlugu")) keys.add(key + " rektorlugu");
+    if (!country) continue;
+    for (const initial of initials) keys.add(`${key} ${initial}`);
+    if (country === "GB") {
+      const canonical = key.replace(/^the /, "");
+      keys.add(canonical);
+      keys.add(`the ${canonical}`);
+      if (canonical.startsWith("university of ")) {
+        keys.add(`the university court of the ${canonical}`);
+        keys.add(`the chancellor masters and scholars of the ${canonical}`);
+      }
+    }
   }
   return keys;
 }
@@ -59,6 +73,7 @@ function mergeDocuments(groups) {
       const entry = documents.get(key) ?? { record, families: new Set() };
       const family = docdbId(record.familyId);
       if (family) entry.families.add(family);
+      if (record.familyConflict) entry.familyConflict = true;
       documents.set(key, entry);
     }
   }
@@ -95,7 +110,7 @@ export async function patentRecords(institution, index, live, linked) {
   // from either source. A disputed family reference contributes no points.
   const merged = mergeDocuments([ops.records, odp.records, linkedRecords, archive]);
   const records = merged.map(entry => entry.record);
-  const families = new Set(merged.flatMap(({families}) => families.size === 1 ? [...families] : []));
+  const families = new Set(merged.flatMap(({families, familyConflict}) => !familyConflict && families.size === 1 ? [...families] : []));
   const offices = new Map();
   for (const record of records) {
     const office = offices.get(record.office) ?? { count: 0, url: record.url };
@@ -110,6 +125,9 @@ export async function patentRecords(institution, index, live, linked) {
   }));
   if (linkedRecords.length) sources.push({ label: "EPO Linked Open EP Data · Arşiv · CC BY 4.0",
     url: "https://www.epo.org/en/searching-for-patents/data/linked-open-data" });
+  for (const owner of linked?.applicantSources ?? []) {
+    sources.push({ label: `${owner.name} · Hak sahibi doğrulaması`, url: owner.url });
+  }
   const coverage = sourceCoverage(ops, odp);
   return {
     count: families.size || null, documentCount: docs, complete: false, years,

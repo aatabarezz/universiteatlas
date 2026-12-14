@@ -137,3 +137,47 @@ test("reaches campus evidence through Dutch navigation and the English language 
   for (const id of ["sports", "labs", "park"]) assert.ok(result.sources.some(source=>source.id===id && source.verified));
   assert.equal(result.sources.find(source=>source.id==="housing" && source.verified)?.url, bare + "/onderwijs/housing-service");
 });
+
+test("recognizes actual sport facilities, a founder fellowship, and an operating lab from independent institution routes", async () => {
+  const pages = new Map([
+    ["/", `<a href="/sport">Sport</a><a href="/accommodation">Accommodation</a><a href="/innovation/startup/funding-directory">Startup Funding Directory</a>
+      <a href="/innovation/startup/pioneer-fellowship">Pioneer Fellowship</a>
+      <a href="/research-facilities">Research facilities</a>`],
+    ["/sport", `<h1>Elite sports</h1>
+      <p>Studenten krijgen toegang tot alle sportfaciliteiten, inclusief het gebruik van de fitness.</p>`],
+    ["/accommodation", `<h1>Accommodation</h1><p>Accommodation is guaranteed for three years for individual students.</p>
+      <p>This accommodation will be in College property under a university arrangement.</p>`],
+    ["/innovation/startup/funding-directory", `<h1>External Funding Directory for Startups</h1>
+      <p>Founders can receive a grant by consulting this external program.</p>`],
+    ["/innovation/startup/pioneer-fellowship", `<h1>Pioneer Fellowship</h1>
+      <p>This program supports entrepreneurs in developing scalable startups.</p>
+      <p>As a fellow, you receive a fellowship and a project budget.</p>`],
+    ["/research-facilities", `<h1>Research Facilities</h1><ul><li>Mobile Robotics Laboratory</li></ul>`],
+  ]);
+  const result = await campusSources("example.edu", async value => {
+    const {pathname} = new URL(value);
+    if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /");
+    return pages.has(pathname) ? html(pages.get(pathname)) : new Response(null, {status:404});
+  });
+  const verified = result.sources.filter(source=>source.verified);
+  assert.equal(verified.find(source=>source.id==="sports")?.url, bare + "/sport");
+  assert.equal(verified.find(source=>source.id==="housing")?.url, bare + "/accommodation");
+  assert.equal(verified.find(source=>source.id==="fund")?.url, bare + "/innovation/startup/pioneer-fellowship");
+  assert.equal(verified.find(source=>source.id==="labs")?.url, bare + "/research-facilities");
+  assert.ok(verified.some(source=>source.specialty==="robotics"));
+});
+
+test("uses primary link seeds only after the official domain and robots rules permit them", async () => {
+  const visited = [];
+  const result = await campusSources("example.edu", async value => {
+    visited.push(value);
+    const {pathname} = new URL(value);
+    if (pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /private");
+    if (pathname === "/") return html("<h1>University home</h1>");
+    if (pathname === "/visit") return html(`<h1>Sport at Example</h1>
+      <p>The university sport centre offers a swimming pool and an indoor athletics track.</p>`);
+    return new Response(null, {status:404});
+  }, [bare + "/visit", bare + "/private", "https://unrelated.edu/facilities", `${bare.replace("https:", "http:")}/elsewhere`]);
+  assert.ok(result.sources.some(source=>source.id==="sports" && source.verified && source.url===bare+"/visit"));
+  assert.ok(visited.every(url=>url.startsWith(bare+"/") && !/private|elsewhere/.test(url)));
+});

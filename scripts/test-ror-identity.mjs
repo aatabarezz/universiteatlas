@@ -33,3 +33,18 @@ test("does not borrow identity from an ambiguous match or a non-university", asy
   assert.equal(ambiguous, profile);
   assert.equal(invalid, profile);
 });
+
+test("matches a registry acronym exactly and connects an alternate institutional title without merging a component", async () => {
+  const acronym = { ...record(id, "Netherlands"), names: [{ value: "CTU", types: ["acronym"] }] };
+  const byAcronym = await resolveRorProfile({ ...profile, name: "CTU" }, null,
+    async () => Response.json({ items: [acronym] }));
+  assert.equal(byAcronym.ror, id);
+  const umbrella = { ...profile, name: "Paris Applied Science Institute – Research University Paris", country: "France" };
+  const items = [{ ...record(id, "France"), names: [{ value: "Université Paris Applied Science Institute" }] },
+    { ...record("https://ror.org/098765432", "France"), names: [{ value: "Paris Applied Science Institute Music School" }] }];
+  const byName = await resolveRorProfile(umbrella, null, async input => {
+    assert.equal(new URL(input).searchParams.get("query"), "Paris Applied Science Institute");
+    return Response.json({ items });
+  });
+  assert.equal(byName.ror, id);
+});

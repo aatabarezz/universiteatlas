@@ -2,14 +2,14 @@ const criteria = [
   {
     id: "housing", label: "Öğrenci yurdu",
     topic: /\b(?:barinma|ogrenci yurt\w*|yurtlarimiz|\d+ yurt\w*|yurt hizmet\w*|konaklama (?:ve )?yeme icme|(?:kiz|erkek) yurd\w*|student (?:housing|residence\w*)|housing service|accommodation|residence halls?|dormitor\w*|huisvesting\w*|studentenhuisvesting|studentenkamers?)\b/,
-    facts: /\b(?:yatak|bed capacity|capacity of dormitor\w*|dormitory services|rooms? for students|yurt kapasitesi|odalar|konaklama|kalacak yer|yurt hizmet\w*|residents?|kiz ogrenci yurdu|erkek ogrenci yurdu|individual rooms?|reserved rooms?|furnished rooms?|studentenkamers?|gemeubileerde kamers?)\b/,
-    operation: /\b(?:yurtlarimiz|yurtlarinda|ogrencilere barinma|ogrencilerimiz\w*|ogrencilerine|ogrencimize|yerleskelerimiz\w*|yurt hizmeti sun\w*|yurtlari islet\w*|kampus\w* (?:nde )?(?:icinde|yer alan|bulunan)|kalacak yer sagl\w*|our (?:campus )?dormitor\w*|office of dormitories|campus residences?|located on (?:the )?(?:main )?campus|operated by (?:the )?(?:university|directorate|department)|provides? (?:student )?(?:housing|accommodation)|residences? (?:offer|provide|are located)|residence halls? (?:offer|have|are))\b/,
+    facts: /\b(?:yatak|bed capacity|capacity of dormitor\w*|dormitory services|rooms? for students|yurt kapasitesi|odalar|konaklama|kalacak yer|yurt hizmet\w*|residents?|kiz ogrenci yurdu|erkek ogrenci yurdu|individual rooms?|reserved rooms?|furnished rooms?|studentenkamers?|gemeubileerde kamers?|accommodation is guaranteed|college accommodation)\b/,
+    operation: /\b(?:yurtlarimiz|yurtlarinda|ogrencilere barinma|ogrencilerimiz\w*|ogrencilerine|ogrencimize|yerleskelerimiz\w*|yurt hizmeti sun\w*|yurtlari islet\w*|kampus\w* (?:nde )?(?:icinde|yer alan|bulunan)|kalacak yer sagl\w*|our (?:campus )?dormitor\w*|office of dormitories|campus residences?|located on (?:the )?(?:main )?campus|operated by (?:the )?(?:university|directorate|department)|provides? (?:student )?(?:housing|accommodation)|residences? (?:offer|provide|are located)|residence halls? (?:offer|have|are)|colleges? (?:offer|provide) (?:\w+ ){0,4}accommodation|in college property|guaranteed for (?:all |individual )?students)\b/,
   },
   {
     id: "sports", label: "Spor alanı",
-    topic: /\b(?:spor (?:tesis\w*|hizmet\w*|alan\w*|olanak\w*|merkez\w*|salon\w*)|saglik (?:ve )?spor|sportif faaliyet\w*|stadium|sports? (?:facilit\w*|cent\w*|complex|fields?|halls?)|athletic facilities|recreation center|sportvoorziening\w*|sportfaciliteit\w*|sportaccommodatie\w*|sportcentr\w*|sportvelden)\b/,
-    facts: /\b(?:olimpik yuzme havuzu|yuzme havuzu|tenis kort\w*|fitness salon\w*|stadyum|swimming pool|tennis courts?|athletics? track|fitness (?:cent\w*|areas?|rooms?)|basketbol saha\w*|gymnasiums?|sports? (?:fields?|halls?)|sports? pitches|sportvelden|sportzalen|tennisbanen|zwembaden|fitnessruimte\w*)\b/,
-    operation: /\b(?:kampus\w*|yerleske\w*|tesislerimiz|ogrenciler\w*|bunyesinde|tesislerin hizmet verme\w*|campus|students?|facilities include|sports services|studenten|openingstijden|kunnen gebruikmaken)\b/,
+    topic: /\b(?:spor (?:tesis\w*|hizmet\w*|alan\w*|olanak\w*|merkez\w*|salon\w*)|saglik (?:ve )?spor|sportif faaliyet\w*|stadium|sports? (?:facilit\w*|cent\w*|complex|fields?|grounds?|halls?)|athletic facilities|recreation center|sportvoorziening\w*|sportfaciliteit\w*|sportaccommodatie\w*|sportcentr\w*|sportvelden|hochschulsport\w*|sportanlagen|sportzentrum|installations sportives|equipements sportifs|idrottsanlaggning\w*)\b/,
+    facts: /\b(?:olimpik yuzme havuzu|yuzme havuzu|tenis kort\w*|fitness salon\w*|stadyum|swimming pool|tennis courts?|athletics? track|fitness (?:cent\w*|areas?|rooms?)|basketbol saha\w*|gyms?|gymnasiums?|sports? (?:fields?|halls?)|sports? pitches|(?:strength|cardio) areas|sportvelden|sportzalen|tennisbanen|zwembaden|fitnessruimte\w*|gebruik van de fitness|sporthallen|schwimmbad|fitnessraume|salle de sport|courts de tennis|piscine|idrottshall\w*)\b/,
+    operation: /\b(?:kampus\w*|yerleske\w*|tesislerimiz|ogrenciler\w*|bunyesinde|tesislerin hizmet verme\w*|campus|students?|university members|facilities include|sports services|students? can access|toegang tot|studenten|openingstijden|kunnen gebruikmaken|hochschulangehorige\w*|studierende\w*|etudiant\w*|acces aux installations)\b/,
   },
   {
     id: "labs", label: "Laboratuvar",
@@ -73,6 +73,7 @@ const multiGpu = /\b(?:[2-9]|[1-9]\d+)(?: (?:(?:x|adet) (?:nvidia|amd) (?:\w+ ){
 const clusteredComputing = /\b(?:compute nodes?|computing nodes?|islem dugum\w*|hesaplama dugum\w*|compute cluster\w*|hesaplama kume\w*)\b/;
 const parkActivity = /\b(?:tenant companies|companies (?:that are )?operating|(?:companies|startups) (?:are )?(?:located|based) on campus|active (?:technology |research )?companies|r d operations|faaliyetteki sirket\w*|faaliyet gosteren firma\w*|kiraci sirket\w*|bedrijven gevestigd|[1-9]\d+ (?:companies|startups|scale ups|bedrijven))\b/;
 const facilityName = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|research cent\w*|arastirma merkez\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*|reaktor\w*|clean ?room\w*|research facilit\w*|onderzoeksfaciliteit\w*)\b/;
+const laboratoryUnit = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|clean ?room\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*)\b/;
 const facilityDirectory = /\b(?:list of laboratories|laboratory (?:directory|inventory|list)|research (?:and )?(?:laboratories|labs|facilities)|facilities (?:and )?labs|educational labs|laboratuvar (?:listesi|rehberi|envanteri)|arastirma laboratuvar\w*|egitim laboratuvar\w*|onderzoeksfaciliteit\w*|onderzoekslaboratoria|laboratoriumoverzicht)\b/;
 const researchHub = /\b(?:research cent\w*|arastirma merkez\w*|research (?:infrastructure|support)|arastirma altyapi\w*|faculties institutes schools|core facilities|instrument list|equipment inventory|cihaz listesi|onderzoeksinfrastructuur|onderzoeksfaciliteit\w*|onderzoeksondersteuning)\b/;
 const facilityOperation = /\b(?:equipped|available|includes?|provides?|offers?|hosts?|operat\w*|in use|used for|uses?|serves?|researchers can|access|arastirmaci\w*|kullan\w*|sun\w*|sahip|hizmet\w*|faaliyet goster\w*|bulunmakta\w*|beschikt over|beschikbaar|uitgerust|onderzoekers kunnen|wordt gebruikt)\b/;
@@ -80,15 +81,19 @@ const futureFacility = /\b(?:will (?:be built|open|host)|proposed|planned (?:\w+
 const academicListItem = /\b(?:course\w*|curricul\w*|syllabus|lesson\w*|ders\w*|staj\w*|internship\w*|workshop\w*|seminar\w*|call for)\b/;
 
 const maxRequests = 36;
-const maxTotalBytes = 4_000_000;
+const maxTotalBytes = 5_500_000;
 const maxBodyBytes = 625_000;
 const deadlineMs = 14_000;
 const perRequestMs = 3_300;
 const relevantPath = /\b(?:campus|kampus\w*|yerleske\w*|sks|life|student\w*|ogrenci\w*|research|arastirma|infrastructure|altyapi|facilities|tesisler|giris\w*|innovation|inovasyon|teknoloji|technology transfer|tto|onderwijs|onderzoek\w*|innovatie\w*|ondernemerschap|studievoorlichting|praktische zaken|faculteiten|entrepreneurship)\b/;
-const directHub = /\b(?:campus life|student life|prospective students?|aday ogrenci\w*|adayogrenci|kampus\w* yasam\w*|ogrenci yasam\w*|sks|practical matters|praktische zaken|studentenleven|study programme orientation|studievoorlichting|innovation (?:and )?impact|innovatie impact|entrepreneurship|ondernemerschap|sports? (?:and|en) cultur\w*|university fund|universiteitsfonds)\b/;
-const sportsRoute = /\b(?:elite sports?|top class sports?|topsport|student sports?|sports? (?:and|en) cultur\w*)\b/;
-const researchDirectory = /^(?:tr |en )?(?:research cent(?:ers|res)|arastirma merkezleri|merkezler ve forumlar|research centers and forums|faculties institutes schools|list (?:of )?laboratories|laboratuvar(?:lar| listesi)|research facilities|facilities (?:and )?labs|onderzoeksfaciliteit\w*|laboratoriumoverzicht)$/;
-const computingRoute = /\b(?:high performance comput(?:ing|ers?)|scientific computing|advanced computing|computing (?:resources|facilities|clusters?)|supercomput\w*|hpc|yuksek (?:basarimli|performansl[ai]) (?:hesaplama|bilgi islem)|wind energy research|ruzgar enerjisi arastirma)\b/;
+const directHub = /\b(?:campus life|student life|prospective students?|undergraduate study|aday ogrenci\w*|adayogrenci|kampus\w* yasam\w*|ogrenci yasam\w*|sks|practical matters|praktische zaken|studentenleven|study programme orientation|studievoorlichting|innovation (?:and )?impact|innovatie impact|entrepreneurship|ondernemerschap|entrepreneuriat|sports? (?:and|en) cultur\w*|university fund|universiteitsfonds|knowledge transfer|technology transfer|venture building)\b/;
+const sportsRoute = /\b(?:elite sports?|top class sports?|topsport|student sports?|sports? (?:at |and |und |en |et )(?:\w+)|hochschulsport|sportanlagen|sportzentrum|installations sportives|idrottsanlaggning\w*)\b/;
+const namedFundingProgram = /\b(?:\w*grants?|fund\w*|fellowships?|accelerators?|investment|financing|financiering|grundungsforderung|fonds|bourses?)\b/;
+const startupPurpose = /\b(?:start ?ups?|founders?|entrepreneurs?|entrepreneurship|venture (?:building|creation|capital|fund)|startende ondernem\w*|ondernemers|grundung\w*|entrepreneuriat|entreprenariat|amorcage)\b/;
+const fundingAward = /\b(?:recipients? (?:benefit from|receive|are awarded) (?:\w+ ){0,4}funding|(?:you|founders|applicants|recipients|teams) (?:receive|can receive|are awarded) (?:\w+ ){0,4}(?:funding|a grant|grants?|a fellowship|a project budget|investment)|provides? (?:initial |seed |pre seed )?(?:funding|capital|grants?) (?:of up to|of \d+)|provides? (?:early stage |seed )?(?:equity funding|investment capital)|biedt (?:\w+ ){0,10}(?:investering|subsidie|financiering)|subvention (?:de|jusqu a) \d+|erhalten (?:\w+ ){0,4}(?:einen zuschuss|forderung))\b/;
+const fundingReferral = /\b(?:external page|external (?:funding|grants?|program)|funding directory|grants? finder|foerderdatenbank|fondsenoverzicht)\b/;
+const researchDirectory = /^(?:tr |en )?(?:research cent(?:ers|res)|arastirma merkezleri|merkezler ve forumlar|research centers and forums|faculties institutes schools|list (?:of )?laboratories|laboratuvar(?:lar| listesi)|(?:research|scientific) facilities|facilities (?:and )?labs|onderzoeksfaciliteit\w*|laboratoriumoverzicht)$/;
+const computingRoute = /\b(?:high performance comput(?:ing|ers?)|scientific computing|advanced (?:research )?computing|research computing|computing (?:resources|facilities|clusters?)|supercomput\w*|hpc|yuksek (?:basarimli|performansl[ai]) (?:hesaplama|bilgi islem)|wind energy research|ruzgar enerjisi arastirma)\b/;
 const computingEquipment = /\b(?:system|hardware|specifications?|compute nodes?|gpu|systeem|rekenknooppunten)\b/;
 const parkDomain = /(?:teknopark|teknokent|technopark|sciencepark|researchpark|technologypark|cyberpark|campus|innovationdistrict)/i;
 const campusInnovation = /\b(?:innovation campus|campus ecosystem|innovation ecosystem|innovation clusters?|field labs?|innovation district|innovatiecampus|innovatieclusters?|innovatiedistrict|research and development|onderzoek en ontwikkeling)\b/;
@@ -104,6 +109,8 @@ const housingPartnership = /\b(?:collaborates? with (?:\w+ ){0,3}housing (?:agen
 const housingReferralOnly = /\b(?:no collaboration|does not collaborate|only listed to aid|geen samenwerkingsverband)\b/;
 const housingService = /\b(?:housing service|student accommodation service|huisvestingsdienst)\b/;
 const housingResidents = /\b(?:students?|studenten|huurcontract|rental contract)\b/;
+const collegeHousing = /\b(?:in college property|college owned (?:housing|accommodation)|colleges? (?:provide|offer) (?:\w+ ){0,4}accommodation)\b/;
+const universityInvestment = /\b(?:investment arm of the university|investing university capital)\b/;
 
 function entities(value) {
   const named = { amp: "&", nbsp: " ", lt: "<", gt: ">", apos: "'", quot: '"', ndash: "–", mdash: "—", rsquo:"’", lsquo:"‘", rdquo:"”", ldquo:"“",
@@ -156,9 +163,11 @@ function within(raw, base, domain, allowHttpUpgrade = false) {
 }
 
 async function limitedText(response, budget, allowance) {
-  if (Number(response.headers.get("Content-Length")) > allowance) return null;
   const mime = response.headers.get("Content-Type") ?? "";
-  if (mime && !/text|html|xml|octet-stream/i.test(mime)) return null;
+  if (Number(response.headers.get("Content-Length")) > allowance || mime && !/text|html|xml|octet-stream/i.test(mime)) {
+    await response.body?.cancel().catch(()=>{});
+    return null;
+  }
   const reader = response.body?.getReader();
   if (!reader) return "";
   const decoder = new TextDecoder();
@@ -243,15 +252,24 @@ function assess(page, url) {
     const housing = rubric.id === "housing";
     const relevant = housing ? lines.filter(([,line])=>!housingReferral.test(line)) : lines;
     const body = relevant.map(([,line])=>line).join(" ");
-    const named = rubric.topic.test(titles);
+    const sports = rubric.id === "sports";
+    const named = rubric.topic.test(titles) || sports && sportsRoute.test(titles);
     const statements = relevant.filter(([,line]) => rubric.topic.test(line) && rubric.facts.test(line) && rubric.operation.test(line));
     const partnerHousing = housing && housingService.test(titles) && housingResidents.test(body) &&
       !housingReferralOnly.test(body) && relevant.find(([,line])=>housingPartnership.test(line) && rubric.facts.test(line));
-    const evidence = statements[0]?.[0] ?? (partnerHousing && partnerHousing[0] ||
-      relevant.find(([,line])=>rubric.topic.test(line) && rubric.facts.test(line))?.[0]);
+    const collegeHousingProof = housing && named && collegeHousing.test(body) && housingResidents.test(body) &&
+      relevant.find(([,line])=>/\b(?:accommodation is guaranteed|guarantees? (?:\w+ ){0,4}accommodation)\b/u.test(line));
+    const ownVentureAward = rubric.id === "fund" && (namedFundingProgram.test(titles) || universityInvestment.test(body)) && !fundingReferral.test(titles) &&
+      startupPurpose.test(titles+" "+body) &&
+      relevant.find(([,line])=>fundingAward.test(line) && !fundingReferral.test(line) && !futureFacility.test(line));
+    const sportService = sports && named &&
+      relevant.find(([,line])=>rubric.facts.test(line) && /\b(?:offers?|provides?|access to|toegang tot|bietet|acces)\b/.test(line) &&
+        (rubric.operation.test(line) || /\b(?:university sports?|university members|our facilities)\b/.test(line)));
+    const directProof = statements[0] || partnerHousing || collegeHousingProof || ownVentureAward || sportService;
+    const evidence = directProof?.[0] ?? relevant.find(([,line])=>rubric.topic.test(line) && rubric.facts.test(line))?.[0];
     const supported = rubric.facts.test(body) && rubric.operation.test(body);
     const supportingSections = ["sports","labs","tech"].includes(rubric.id) && named && supported && evidence;
-    const verified = Boolean(statements.length || supportingSections || partnerHousing);
+    const verified = Boolean(directProof || supportingSections);
     if (verified || (named && evidence)) {
       const label = partnerHousing && !statements.length ? "Anlaşmalı öğrenci barınması" : rubric.label;
       sources.push({id:rubric.id,label,url:url.href,excerpt:evidence?.slice(0,350),verified});
@@ -276,21 +294,32 @@ function assess(page, url) {
       facility.topic.test(line) && facility.facts.test(line) && facilityOperation.test(line));
     const evidence = listed || statement?.[0] || description?.[0] ||
       (equipment && [computingHardware[0], equipment[0]].join(" · "));
-    if (evidence) sources.push({id:facility.id,specialty:facility.key,label:facility.label,url:url.href,excerpt:evidence.slice(0,350),verified:true});
+    if (!evidence) continue;
+    const source = {id:facility.id,specialty:facility.key,label:facility.label,url:url.href,excerpt:evidence.slice(0,350),verified:true};
+    sources.push(source);
+    if (facility.id !== "labs" && facility.key !== "gpu" && laboratoryUnit.test(normalize(evidence+" "+titles)) &&
+        !sources.some(item=>item.id==="labs" && item.verified)) {
+      sources.push({ id:"labs", label:"Araştırma laboratuvarı", url:source.url, excerpt:source.excerpt, verified:true });
+    }
   }
   return sources;
 }
 
 function routeSignal(url, title) {
-  const path = normalize(decodeURIComponent(url.pathname));
+  const pathname = decodeURIComponent(url.pathname).replace(/\.(?:html?|php)$/iu, "");
+  const path = normalize(pathname);
   const combined = normalize(`${path} ${title} ${url.hostname.replace(/\./g," ")}`);
-  const tail = normalize(decodeURIComponent(url.pathname.split("/").filter(Boolean).at(-1) ?? ""));
+  const tail = normalize(pathname.split("/").filter(Boolean).at(-1) ?? "");
   const specialties = specialtyFacilities.filter(facility=>facility.topic.test(combined)).map(facility=>facility.key);
   const topics = criteria.filter(rubric=>rubric.topic.test(combined)).map(rubric=>rubric.id);
-  const sportService = sportsRoute.test(normalize(`${tail} ${title}`));
+  const sportService = /^sports?$/u.test(tail) || sportsRoute.test(normalize(`${tail} ${title}`));
   if (sportService && !topics.includes("sports")) topics.push("sports");
-  const localeLanding = /^(?:en|nl|tr)$/u.test(path);
-  const centralHub = /^(?:research|education|student|students|onderzoek|onderwijs|studenten|research support|innovation impact|innovatie impact)$/u.test(path.replace(/^(?:en|nl|tr) /u,""));
+  const ventureProgram = namedFundingProgram.test(tail) && startupPurpose.test(combined);
+  if (ventureProgram && !topics.includes("fund")) topics.push("fund");
+  const localeLanding = /^(?:en|nl|tr|de|fr|sv)$/u.test(path);
+  const centralHub = /^(?:campus|research|education|student|students|entrepreneurship|onderzoek|onderwijs|studenten|research support|innovation impact|innovatie impact|forschung|studium|recherche|etudes|student life|campus life|vie de campus)$/u.test(path.replace(/^(?:en|nl|tr|de|fr|sv) /u,""));
+  const anchoredHub = /\b(?:undergraduate study|entrepreneurship|founders|enterprise|student services|discover campus)\b/u.test(normalize(title)) ||
+    /\bcampus\b/u.test(path) && /^(?:discover|getting to know|explore|erleben|entdecken)$/u.test(tail);
   const isServicePage = /\b(?:accommodation|barinma|housing|student housing|huisvesting\w*|sports facilities|sportvoorziening\w*|spor olanaklari|laboratories|laboratuvarlar)\b/.test(tail);
   const setting = /\b(?:altyapimiz|alt yapi|infrastructure|laboratories|laboratuvarlar|clean room|cleanroom|pre seed fund)\b/.test(path);
   const directory = researchDirectory.test(tail);
@@ -298,13 +327,13 @@ function routeSignal(url, title) {
   const hub = researchHub.test(combined) || facilityDirectory.test(combined);
   if (computingRoute.test(combined) && !specialties.includes("gpu")) specialties.push("gpu");
   const relevance = administrative.test(path) || press.test(combined) || /\/(?:19|20)\d{2}(?:\/|$)/u.test(url.pathname) ? 0
-    : directory ? 15 : isServicePage || sportService ? 13 : localeLanding || centralHub || technologyOffice ? 12
+    : directory ? 15 : isServicePage || sportService || ventureProgram ? 13 : localeLanding || centralHub || anchoredHub || technologyOffice ? 12
       : setting || directHub.test(tail) ? 11 : hub || specialties.length ? 10 : directHub.test(combined) ? 8 : topics.length ? 7
         : relevantPath.test(combined) ? 2 : 0;
   return { topics, specialties, relevance };
 }
 
-export async function campusSources(rootDomain, fetcher = fetch) {
+export async function campusSources(rootDomain, fetcher = fetch, officialSeeds = []) {
   const domain = safeDomain(rootDomain);
   if (!domain) return {sources:[],status:"unavailable"};
   const root = new URL("https://" + domain + "/");
@@ -400,7 +429,7 @@ export async function campusSources(rootDomain, fetcher = fetch) {
     if (!parkMap.test(normalize(target.pathname))) enqueue(raw,base,description,depth,true);
   }
 
-  function enqueue(raw, base, description, depth, externalPark = false) {
+  function enqueue(raw, base, description, depth, externalPark = false, relevanceBonus = 0) {
     const scope = externalPark ? parkHost : domain;
     const url=within(raw,base,scope,true);
     if (!url || excludedAsset.test(url.pathname) || fetched.has(routeKey(url)) || !url.pathname.startsWith("/")) return;
@@ -411,7 +440,8 @@ export async function campusSources(rootDomain, fetcher = fetch) {
       if (externalPark && depth > 1 && !parkInformation.test(path+" "+normalize(description))) return;
       signal=externalPark ? {topics:["park"],specialties:[],relevance:path ? 14+Number(parkInformation.test(path)) : 17}
         : routeSignal(url,description);
-      if (!signal.relevance || excludedPath.test(path)) return;
+      if ((!signal.relevance && relevanceBonus <= 0) || excludedPath.test(path)) return;
+      signal.relevance += relevanceBonus;
     } catch { return; }
     const key=routeKey(url);
     const current=queued.get(key);
@@ -484,10 +514,15 @@ export async function campusSources(rootDomain, fetcher = fetch) {
     if (/<sitemapindex\b/i.test(file.text)) {
       await Promise.all(links.slice(0,2).map(child=>sitemap(child,depth+1)));
     } else {
-      for (const href of links) enqueue(href,file.url,"",1);
+      for (const href of links) enqueue(href,file.url,"",1,false,-3);
     }
   }
 
+  // Supplemental primary links nominate pages only. Domain, robots, byte limits
+  // and the usual independent evidence checks still apply to every response.
+  for (const href of [...new Set(officialSeeds)].slice(0,6)) {
+    if (typeof href === "string" && /^https:\/\//iu.test(href)) enqueue(href,root,"",1,false,22);
+  }
   const rootRules=await robotFor(root);
   await Promise.all([visit(root,0),sitemap(rootRules.sitemaps[0]??new URL("/sitemap.xml",root).href)]);
   if (accessible && domain.endsWith(".edu.tr")) {

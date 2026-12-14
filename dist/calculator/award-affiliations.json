@@ -1,0 +1,212 @@
+{
+  "checkedAt": "2026-12-14",
+  "institutions": [
+    {
+      "ror": "041kmwe10",
+      "names": ["Imperial College London"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "Simon Donaldson",
+          "prize": "Fields Madalyası",
+          "year": 1986,
+          "affiliationUrl": "https://profiles.imperial.ac.uk/s.donaldson",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+        },
+        {
+          "person": "Martin Hairer",
+          "prize": "Fields Madalyası",
+          "year": 2014,
+          "affiliationUrl": "https://profiles.imperial.ac.uk/m.hairer",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+        }
+      ]
+    },
+    {
+      "ror": "052gg0110",
+      "names": ["University of Oxford"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "James Maynard",
+          "prize": "Fields Madalyası",
+          "year": 2022,
+          "affiliationUrl": "https://www.maths.ox.ac.uk/people/james.maynard",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2022"
+        },
+        {
+          "person": "Peter Ratcliffe",
+          "prize": "Nobel Fizyoloji veya Tıp",
+          "year": 2019,
+          "affiliationUrl": "https://www.ndm.ox.ac.uk/team/peter-ratcliffe",
+          "prizeUrl": "https://www.nobelprize.org/prizes/medicine/2019/ratcliffe/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "013meh722",
+      "names": ["University of Cambridge"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "Didier Queloz",
+          "prize": "Nobel Fizik",
+          "year": 2019,
+          "affiliationUrl": "https://www.lclu.cam.ac.uk/people/didier-queloz-professor",
+          "prizeUrl": "https://www.nobelprize.org/prizes/physics/2019/queloz/facts/"
+        },
+        {
+          "person": "Wendelin Werner",
+          "prize": "Fields Madalyası",
+          "year": 2006,
+          "affiliationUrl": "https://www.dpmms.cam.ac.uk/~ww295/",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2006"
+        }
+      ]
+    },
+    {
+      "ror": "05a28rw58",
+      "names": ["ETH Zurich", "ETH Zürich"],
+      "countryCode": "CH",
+      "countries": ["Switzerland"],
+      "awards": [
+        {
+          "person": "Alessio Figalli",
+          "prize": "Fields Madalyası",
+          "year": 2018,
+          "affiliationUrl": "https://people.math.ethz.ch/~afigalli/",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2018"
+        },
+        {
+          "person": "Didier Queloz",
+          "prize": "Nobel Fizik",
+          "year": 2019,
+          "affiliationUrl": "https://queloz-group.ethz.ch/people/person-detail.queloz.html",
+          "prizeUrl": "https://www.nobelprize.org/prizes/physics/2019/queloz/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "02jx3x895",
+      "names": ["UCL", "University College London"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "John O’Keefe",
+          "prize": "Nobel Fizyoloji veya Tıp",
+          "year": 2014,
+          "affiliationUrl": "https://www.sainsburywellcome.org/web/people/john-okeefe",
+          "prizeUrl": "https://www.nobelprize.org/prizes/medicine/2014/okeefe/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "02s376052",
+      "names": ["École Polytechnique Fédérale de Lausanne", "EPFL"],
+      "countryCode": "CH",
+      "countries": ["Switzerland"],
+      "awards": [
+        {
+          "person": "Martin Hairer",
+          "prize": "Fields Madalyası",
+          "year": 2014,
+          "affiliationUrl": "https://people.epfl.ch/martin.hairer?lang=en",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+        },
+        {
+          "person": "Maryna Viazovska",
+          "prize": "Fields Madalyası",
+          "year": 2022,
+          "affiliationUrl": "https://people.epfl.ch/maryna.viazovska?lang=en",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2022"
+        }
+      ]
+    },
+    {
+      "ror": "02kkvpp62",
+      "names": ["Technical University of Munich", "Technische Universität München", "TUM"],
+      "countryCode": "DE",
+      "countries": ["Germany"],
+      "awards": [
+        {
+          "person": "Francis Halzen",
+          "prize": "Nobel Fizik",
+          "year": 2026,
+          "affiliationUrl": "https://www.tum.de/en/news-and-events/all-news/press-releases/details/nobel-prize-in-physics-for-tum-distinguished-affiliated-professor-francis-halzen",
+          "prizeUrl": "https://www.nobelprize.org/prizes/physics/2026/halzen/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "013cjyk83",
+      "names": ["Université Paris Sciences et Lettres", "Université PSL", "Paris Sciences et Lettres – PSL Research University Paris"],
+      "countryCode": "FR",
+      "countries": ["France"],
+      "awards": [
+        {
+          "person": "Pierre-Louis Lions",
+          "prize": "Fields Madalyası",
+          "year": 1994,
+          "affiliationUrl": "https://ecole-doctorale.dauphine.psl.eu/programmes-doctoraux/mathematique",
+          "prizeUrl": "https://www.mathunion.org/imu-awards/fields-medal"
+        }
+      ]
+    },
+    {
+      "ror": "027m9bs27",
+      "names": ["University of Manchester", "The University of Manchester"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "Andre Geim",
+          "prize": "Nobel Fizik",
+          "year": 2010,
+          "affiliationUrl": "https://www.staffnet.manchester.ac.uk/news/display/?id=33665",
+          "prizeUrl": "https://www.nobelprize.org/prizes/physics/2010/geim/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "0090zs177",
+      "names": ["London School of Economics and Political Science", "The London School of Economics and Political Science (LSE)", "LSE"],
+      "countryCode": "GB",
+      "countries": ["United Kingdom"],
+      "awards": [
+        {
+          "person": "Christopher Pissarides",
+          "prize": "Nobel Ekonomi",
+          "year": 2010,
+          "affiliationUrl": "https://www.lse.ac.uk/people/sir-christopher-pissarides",
+          "prizeUrl": "https://www.nobelprize.org/prizes/economic-sciences/2010/pissarides/facts/"
+        },
+        {
+          "person": "Philippe Aghion",
+          "prize": "Nobel Ekonomi",
+          "year": 2025,
+          "affiliationUrl": "https://www.lse.ac.uk/people/philippe-aghion",
+          "prizeUrl": "https://www.nobelprize.org/prizes/economic-sciences/2025/aghion/facts/"
+        }
+      ]
+    },
+    {
+      "ror": "012a77v79",
+      "names": ["Lund University"],
+      "countryCode": "SE",
+      "countries": ["Sweden"],
+      "awards": [
+        {
+          "person": "Anne L’Huillier",
+          "prize": "Nobel Fizik",
+          "year": 2023,
+          "affiliationUrl": "https://www.lunduniversity.lu.se/lucat/user/6be93cfa56ee8b52e246d95231e0d4b7",
+          "prizeUrl": "https://www.nobelprize.org/prizes/physics/2023/lhuillier/facts/"
+        }
+      ]
+    }
+  ]
+}

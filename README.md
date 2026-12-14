@@ -61,6 +61,8 @@ Canlı hesaplayıcı üniversite kimliğini ROR ile eşler. Kampüs puanında yu
 
 Katalogda ROR kaydı eksikse sunucu kurum adı ve ülke üzerinden tekil eşleşme arar. Atıf etkisi için 2026 Leiden Open Edition arşivindeki 2021–2024 kesirli PP(top %10) oranı kullanılır. EPO açık verisinden içe aktarılan tesciller, DOCDB aile kimliğiyle tekilleştirilerek patent satırında kısmi kanıt olarak görünür. [ROR](https://ror.org/) · [Leiden Open Edition](https://zenodo.org/records/23598718) · [EPO Linked Open EP Data](https://www.epo.org/en/searching-for-patents/data/linked-open-data)
 
+Kampüs taramasına kurumun ROR kimliğiyle doğrulanmış resmî sayfa bağlantıları eklenebilir. Her bağlantıda kanıt yeniden aranır. Nobel ve Fields satırı, güncel akademik görevi ve ödülü iki ayrı resmî kaynaktan doğrulanan araştırmacıların alt sınırını gösterir. Patent arşivi, kuruma resmî belgelerle bağlı olduğu doğrulanan tescil sahiplerinin adlarını da eşleyebilir.
+
 Yayın ve patent hacmi için hedef dönem 2021–2025’tir. Hesaplayıcı, doğrulanmış OpenAlex veya ROR kurum kimliğiyle bu dönemin makale sayısını sunucuda sorgular ve başarılı sayımları bir gün önbellekte tutar. Canlı sayım için `OPENALEX_API_KEY` sunucu sırrını tanımlayın. Kaynak geçici olarak kesilirse mevcut arşiv sayıları kendi kapsadığı dönemle gösterilir. Patentler ortak DOCDB aile kimliğine göre tekilleştirilir. Kapsama göre eldeki tesciller alt sınır olarak işaretlenir. EPO ve USPTO’nun canlı sorguları sunucu anahtarı gerektirir. TÜRKPATENT kapsamı yerel arşive ve EPO DOCDB’de teyit edilebilen belgelere bağlıdır. [OpenAlex](https://openalex.org/) · [ROR](https://ror.org/) · [EPO OPS](https://www.epo.org/en/searching-for-patents/data/web-services/ops) · [USPTO ODP](https://data.uspto.gov/apis/getting-started) · [TÜRKPATENT bültenleri](https://www.turkpatent.gov.tr/bultenler)
 
 ### Sıralama geçmişi ve tahmin aralığı
@@ -114,6 +116,8 @@ node scripts/build-worker.mjs
 ```
 
 Atıf arşivini `python3 scripts/import-leiden-citations.py` ile yenileyin. EPO’nun tek kurumluk, ara sıra yapılan arşiv sorgusu için `node scripts/import-epo-linked.mjs <ROR-kimliği>` komutunu kullanın. Düzenli veya toplu veri için EPO’nun çevrimdışı veri seti gerekir.
+
+Yerel EPO tescil dosyalarını `python3 scripts/import-epo-offline.py --help` ile içe aktarın. Başvuru sahibi ve kurum eşleşmeleri `scripts/epo-linked-applicants.json` içinde kaynaklarıyla tutulur.
 
 | Dizin | İçerik |
 | --- | --- |

@@ -12,14 +12,26 @@ function countryKey(value) {
     "russian federation": "russia", "czech republic": "czechia", "republic of korea": "south korea" }[country] ?? country;
 }
 
+function descriptiveName(value) {
+  const [primary] = String(value ?? "").split(/\s+[–—]\s+/, 1);
+  const key = identityKey(primary).replace(/^universit(?:y|e) (?:of )?/, "");
+  return key.split(" ").length >= 4 ? key : "";
+}
+
 function asEducation(record) {
   return record?.status === "active" && record.types?.includes("education") && rorId.test(record.id);
 }
 
 function matchesProfile(profile, record) {
   const country = countryKey(profile.country);
-  const knownNames = new Set([profile.name, ...(profile.aliases ?? [])].map(identityKey).filter(name => name.length >= 5));
-  return record.names?.some(name => knownNames.has(identityKey(name.value))) && record.locations?.some(({geonames_details: location}) =>
+  const labels = [profile.name, ...(profile.aliases ?? [])];
+  const knownNames = new Set(labels.flatMap(label => [identityKey(label), descriptiveName(label)]).filter(name => name.length >= 5));
+  const matchesName = record.names?.some(name => {
+    const key = identityKey(name.value);
+    return knownNames.has(key) || knownNames.has(descriptiveName(name.value)) ||
+      (name.types?.includes("acronym") && key.length >= 3 && key === identityKey(profile.name));
+  });
+  return matchesName && record.locations?.some(({geonames_details: location}) =>
     profile.countryCode ? location?.country_code === profile.countryCode : country && countryKey(location?.country_name) === country);
 }
 
@@ -29,7 +41,8 @@ export async function resolveRorProfile(profile, suppliedRor, fetcher = (...args
   const needsSearch = profile && !identifier;
   if (!needsSearch && !/^[0-9a-z]{9}$/.test(identifier ?? "")) return profile;
   try {
-    const url = needsSearch ? `${registry}?${new URLSearchParams({query: profile.name})}` : `${registry}/${identifier}`;
+    const query = needsSearch ? profile.name.split(/\s+[–—]\s+/, 1)[0] : "";
+    const url = needsSearch ? `${registry}?${new URLSearchParams({query})}` : `${registry}/${identifier}`;
     const upstream = await fetcher(url, { signal: AbortSignal.timeout(4500), redirect: "manual" });
     if (!upstream.ok) return profile;
     const payload = await upstream.json();
