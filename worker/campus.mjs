@@ -69,8 +69,8 @@ const specialtyFacilities = [
     facts: /\b(?:research reactor\w*|radiation|straling|radyasyon|iyoniz\w*|dosimetr\w*|dozimetr\w*|isotope\w*|izotop\w*|radyoaktivite\w*|radioactiv\w*|reactor\w*|reaktor\w*|onderzoeksreactor\w*)\b/,
   },
 ];
-const multiGpu = /\b(?:[2-9]|[1-9]\d+)(?: (?:(?:x|adet) (?:nvidia|amd) (?:\w+ ){0,2})?(?:gpus?|gpu kart\w*)| (?:new |additional )?gpu (?:compute )?nodes| ?x (?:nvidia|amd) (?:tesla|a100|h100|h200|instinct))\b/;
-const clusteredComputing = /\b(?:compute nodes?|computing nodes?|islem dugum\w*|hesaplama dugum\w*|compute cluster\w*|hesaplama kume\w*)\b/;
+const multiGpu = /\b(?:[2-9]|[1-9]\d+)(?: (?:(?:x|adet) (?:nvidia|amd) (?:\w+ ){0,2})?(?:gpus?|gpu kart\w*)| (?:new |additional )?gpu (?:compute )?nodes| ?x (?:nvidia|amd) (?:tesla|a100|h100|h200|instinct)| ?(?:a100|h100|h200|v100|a40|l40s|mi300x))\b/;
+const clusteredComputing = /\b(?:compute nodes?|computing nodes?|islem dugum\w*|hesaplama dugum\w*|compute cluster\w*|hesaplama kume\w*|cluster (?:de calcul|gpu)|serveurs? gpu|noeuds? de calcul)\b/;
 const parkActivity = /\b(?:tenant companies|companies (?:that are )?operating|(?:companies|startups) (?:are )?(?:located|based) on campus|active (?:technology |research )?companies|r d operations|faaliyetteki sirket\w*|faaliyet gosteren firma\w*|kiraci sirket\w*|bedrijven gevestigd|[1-9]\d+ (?:companies|startups|scale ups|bedrijven))\b/;
 const facilityName = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|research cent\w*|arastirma merkez\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*|reaktor\w*|clean ?room\w*|research facilit\w*|onderzoeksfaciliteit\w*)\b/;
 const laboratoryUnit = /\b(?:labs?|laborator\w*|laboratuvar\w*|laboratoire\w*|clean ?room\w*|research reactor\w*|reactor (?:institute|instituut)|onderzoeksreactor\w*)\b/;
@@ -105,7 +105,7 @@ const excludedAsset = /\.(?:pdf|docx?|xlsx?|pptx?|zip|rar|png|jpe?g|svg|mp4|ics|
 const excludedPath = /\b(?:login|giris yap|signin|admin|logout|iletisim|contact|privacy|kvkk|cookie|duyuru\w*|news|etkinlik\w*|event\w*|gallery|arama|search|player|policy)\b/;
 const absence = /\b(?:bulunmamaktadir|sunulmuyor|verilmemektedir|hizmet vermiyor|insaat asamasinda|planned for construction|temporarily closed|not (?:available|provided)|does not (?:offer|provide)|no (?:student housing|residence halls|sports facilities|campus))\b/;
 const housingReferral = /\b(?:yakinlardaki|universite disindaki|off campus only|municipal dormitor\w*|kyk yurt\w*|kredi ve yurtlar kurum\w*)\b/;
-const housingPartnership = /\b(?:collaborates? with (?:\w+ ){0,3}housing (?:agencies|providers)|partners? with (?:\w+ ){0,3}housing (?:agencies|providers)|reserved (?:student )?rooms?|rooms? (?:are )?(?:allocated|reserved) (?:for|among|to)|samenwerkt met (?:\w+ ){0,3}huisvesting\w*|gereserveerde (?:studenten)?kamers)\b/;
+const housingPartnership = /\b(?:collaborates? with (?:\w+ ){0,3}housing (?:agencies|providers)|partners? with (?:\w+ ){0,3}housing (?:agencies|providers)|reserv(?:e[sd]?|ing) (?:\w+ ){0,5}(?:rooms?|student housing)|manages? (?:\w+ ){0,3}rooms?|rooms? (?:are )?(?:allocated|reserved) (?:for|among|to)|samenwerkt met (?:\w+ ){0,3}huisvesting\w*|gereserveerde (?:studenten)?kamers)\b/;
 const housingReferralOnly = /\b(?:no collaboration|does not collaborate|only listed to aid|geen samenwerkingsverband)\b/;
 const housingService = /\b(?:housing service|student accommodation service|huisvestingsdienst)\b/;
 const housingResidents = /\b(?:students?|studenten|huurcontract|rental contract)\b/;
@@ -276,8 +276,9 @@ function assess(page, url) {
     }
   }
   const inventory = facilityDirectory.test(normalize([page.title,page.headings[0] ?? "",url.pathname].join(" ")));
-  const computingFacility = computingRoute.test(titles+" "+normalize(url.pathname));
   const computingHardware = lines.find(([,line])=>clusteredComputing.test(line) && !futureFacility.test(line));
+  const computingFacility = computingRoute.test(titles+" "+normalize(url.pathname)) ||
+    Boolean(computingHardware && /\bcluster\b/.test(titles));
   const current = lines.filter(([,line])=>!futureFacility.test(line) && !academicListItem.test(line));
   for (const facility of specialtyFacilities) {
     const listed = inventory && facility.key !== "gpu" && [...page.listItems,...page.headings].find(item=>{

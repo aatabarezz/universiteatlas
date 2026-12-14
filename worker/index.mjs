@@ -22,6 +22,12 @@ async function organization(id, ror) {
   return resolveRorProfile(profile, ror);
 }
 
+function matchesCampusDomain(url, domain) {
+  const host = website(url)?.replace(/^www\./, "");
+  const root = domain?.replace(/^www\./, "");
+  return Boolean(host && root && (host === root || host.endsWith(`.${root}`)));
+}
+
 async function research(url, env, ctx) {
   const id = url.searchParams.get("id") ?? "";
   const ror = url.searchParams.get("ror") ?? "";
@@ -37,10 +43,15 @@ async function research(url, env, ctx) {
 
   const institution = await organization(id, ror);
   if (!institution?.name) return response({ error: "Kurum kimliği doğrulanamadı." }, 404);
-  const domain = website(institution.domain);
+  const seeds = campusSeedIndex[institution.ror] ?? [];
+  let domain = website(institution.domain);
+  if (seeds.length && !seeds.some(url => matchesCampusDomain(url, domain))) {
+    const registry = await resolveRorProfile({ ...institution, domain: null }, ror);
+    domain = website(registry?.domain) ?? domain;
+  }
   const linked = epoLinkedIndex?.institutions?.[institution.ror];
   const results = await Promise.allSettled([
-    domain ? campusSources(domain, undefined, campusSeedIndex[institution.ror]) : null,
+    domain ? campusSources(domain, undefined, seeds) : null,
     patentRecords(institution, grantIndex, { ops: queryOps(institution, env), odp: queryOdp(institution, env) }, linked)
   ]);
   const [campus, patents] = results.map(result => result.status === "fulfilled" ? result.value : null);
