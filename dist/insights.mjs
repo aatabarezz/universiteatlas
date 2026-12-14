@@ -1,12 +1,7 @@
 import { entryRouteLabels, medicalBenchmark, median } from "./medical-peers.mjs";
+import { countryScopes } from "./country-scopes.mjs";
 
 export { median };
-
-const scopes = {
-  all: { sentence: "Yurt dışı örnekleminin tamamı seçili.", foreign: "Yurt dışı" },
-  "exclude-us": { sentence: "Yurt dışı örneklemi ABD dışındaki ülkelerden oluşuyor.", foreign: "ABD dışı" },
-  "us-turkey": { sentence: "Yurt dışı karşılaştırmasında yalnız ABD üniversiteleri yer alıyor.", foreign: "ABD" },
-};
 
 const integer = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 1 });
@@ -89,7 +84,7 @@ function appendMedicalInsights(card, { rows, group, localCategory, showTurkey, f
 }
 
 export function renderInsights(container, { scope, axisMode, activeGroups, showTurkey, rows, localCategory, models }) {
-  const scopeInfo = scopes[scope];
+  const scopeInfo = countryScopes[scope];
   const axis = axisMode === "qs-rubric" ? "Bant içi rubrik konumu kullanılıyor." : "QS bantlarının orta noktası kullanılıyor.";
   const context = element("p", `${scopeInfo.sentence} ${axis}`, "insight-context");
   if (!activeGroups.length) {

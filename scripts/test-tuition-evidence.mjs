@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { attachTuitionEvidence } from "../dist/fee-data.mjs";
 import { exportTables } from "../dist/excel.mjs";
+import { rowsForScope } from "../dist/country-scopes.mjs";
 
 const release = path => JSON.parse(readFileSync(new URL(`../dist/${path}`, import.meta.url), "utf-8"));
 const { rows } = release("fees.json");
@@ -39,4 +40,27 @@ test("exports the same estimate, tuition proof and same-route peer count", () =>
   assert.ok(quote[21] > 0);
   assert.match(quote[24], /osym\.gov\.tr/u);
   assert.match(book.view, new RegExp(ranking.version, "u"));
+});
+
+test("keeps Turkish fees in each scope and restricts the Europe workbook to the geographic cohort", () => {
+  const enriched = attachTuitionEvidence(rows, records);
+  const local = enriched.filter(row => row[2] === localCategory);
+  const nonUS = rowsForScope(enriched, "exclude-us", localCategory);
+  const american = rowsForScope(enriched, "us-turkey", localCategory);
+  const europe = rowsForScope(enriched, "europe-turkey", localCategory);
+  assert.ok(nonUS.some(row => row[5].country === "Chile"));
+  assert.ok(nonUS.every(row => row[5].country !== "United States of America"));
+  assert.ok(american.filter(row => row[2] !== localCategory).every(row => row[5].country === "United States of America"));
+  assert.deepEqual(europe.filter(row => row[2] === localCategory), local);
+
+  const originalRanks = new Map(enriched.map(row => [row[5].school, row[0]]));
+  const book = exportTables({
+    rows: europe.map(row => [row[0] ?? ranking.estimates[row[5].school].rank, ...row.slice(1)]),
+    originalRanks, ranking, rankReferences: ranking.rankReferences,
+    areas: [{ id: "medicine", name: "Hekimlik", category: medicalCategory }],
+    axisMode: "qs-rubric", scope: "europe-turkey", localCategory, medicalCategory, showTurkey: true
+  });
+  assert.match(book.view, /^Avrupa ve Türkiye\./u);
+  assert.deepEqual([...new Set(book.rankRows.map(row => row[1]))].sort(),
+    ["Austria", "Belgium", "Hungary", "Italy", "Portugal", "Spain", "Türkiye"]);
 });

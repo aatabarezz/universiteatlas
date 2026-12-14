@@ -24,7 +24,8 @@ Görüntüler sitenin ilk yayımından alınmıştır.
 
 ## Kullanım
 
-- Ülke grubunu ve alanları seçerek **ücretleri karşılaştırın**. Hekimlik, tıp ve diş hekimliği kayıtlarını birleştirir. Kırmızı noktalar Türkiye’deki vakıf üniversiteleridir.
+- **Ülke grubu** filtresinde Tümü, Amerika harici, Amerika ve Türkiye veya Avrupa ve Türkiye’yi seçin. Amerika, ABD’yi ifade eder. Grafik, emsal yorumları ve Excel seçili ülkeleri kullanır. [BM M49 Avrupa kapsamı](https://unstats.un.org/unsd/methodology/m49/#geo-regions)
+- Hekimlik, tıp ve diş hekimliği kayıtlarını birleştirir. Kırmızı noktalar Türkiye’deki vakıf üniversiteleridir.
 - **Grafikteki noktalar** üniversiteyi, alanı, yıllık ücreti ve QS sırasını özetler. Çizgiler hesaplanan regresyon denklemini gösterir. İçi boş bir nokta, tam ücretli YKS kontenjanı açılmamış bir liste ücretidir. Kesik çerçeve tahmini QS konumunu belirtir.
 - QS bantları için **rubrik konumu** ile **bant ortası** arasında geçiş yapabilir ve yatay ekseni logaritmik ölçeğe alabilirsiniz.
 - Seçili ülke ve alan filtreleriyle **karşılaştırma tablosunu Excel olarak** indirin. Ücret kayıtlarında özgün tutarı, para birimini, kuru, kaynakları ve varsa belgelenen burs sonrası ücreti inceleyin.

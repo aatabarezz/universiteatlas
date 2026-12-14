@@ -4,6 +4,7 @@ import { loadRankingSnapshot } from "./ranking-data.mjs";
 import { attachTuitionEvidence } from "./fee-data.mjs";
 import { connectFeeRecords } from "./fee-records.mjs";
 import { medicalBenchmark } from "./medical-peers.mjs";
+import { countryScopes, rowsForScope } from "./country-scopes.mjs";
 
 const root = document.getElementById("atlas-chart");
 const status = root.querySelector("[data-status]");
@@ -50,13 +51,9 @@ function initializeChart(root, rows, ranking) {
   let exporting = false;
   let lastInsightState = "";
   const localCategory = "Türkiye · yerel YKS";
-  const isUS = row => row[5]?.country === "United States of America";
   const medicalCategory = "Tıp ve diş hekimliği";
-  const countryRows = {
-    all: rows,
-    "exclude-us": rows.filter(row => !isUS(row)),
-    "us-turkey": rows.filter(row => isUS(row) || row[2] === localCategory)
-  };
+  const countryRows = Object.fromEntries(Object.keys(countryScopes).map(scope =>
+    [scope, rowsForScope(rows, scope, localCategory)]));
   let countryScope = "all";
   let axisMode = "qs-rubric";
   const axisButtons = [...root.querySelectorAll("[data-axis-mode]")];
@@ -145,7 +142,7 @@ function initializeChart(root, rows, ranking) {
 
   function getModels(shownRows) {
     return areaGroups.flatMap(group => [
-      {id: group.id, area: group.id, name: `${countryScope === "us-turkey" ? "ABD" : "Yurt dışı"} · ${group.name}`,
+      {id: group.id, area: group.id, name: `${countryScopes[countryScope].foreign} · ${group.name}`,
         fit: leastSquares(shownRows.filter(row => byCategory.get(row[2]) === group)), stroke: color(group), dash: group.dash},
       {id: `turkiye-${group.id}`, area: group.id,
         name: `Türkiye · ${group.name}`,

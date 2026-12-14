@@ -1,4 +1,5 @@
 import { entryRouteLabels, medicalBenchmark, median } from "./medical-peers.mjs";
+import { countryScopes } from "./country-scopes.mjs";
 
 const spreadsheet = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
 const officeRelations = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -6,7 +7,6 @@ const packageRelations = "http://schemas.openxmlformats.org/package/2006/relatio
 const xlsxType = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const annualPeriod = /^\d{4}(?:[-–/]\d{2,4})?$/u;
 const schoolOrder = new Intl.Collator("tr");
-const scopeLabels = { all: "Tümü", "exclude-us": "ABD hariç", "us-turkey": "ABD ve Türkiye" };
 const countryLabels = { "United States of America": "ABD", "United Kingdom": "Birleşik Krallık" };
 
 const rankColumns = [
@@ -105,7 +105,7 @@ export function exportTables({
     median(row.fees.engineering), median(row.fees.medicine), median(row.fees.other), row.count, row.estimated,
   ]);
   const axis = axisMode === "qs-rubric" ? "Bant içi rubrik konumu" : "QS bant ortası";
-  const view = `${scopeLabels[scope]}. ${axis}. ${areas.map(area => area.name).join(", ")}. ${showTurkey ? "Türkiye YKS dahil." : "Türkiye YKS hariç."}`;
+  const view = `${countryScopes[scope].label}. ${axis}. ${areas.map(area => area.name).join(", ")}. ${showTurkey ? "Türkiye YKS dahil." : "Türkiye YKS hariç."}`;
   return { rankRows, programRows, view: ranking?.version ? `${view} Model ${ranking.version}.` : view };
 }
 
