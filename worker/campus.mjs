@@ -85,6 +85,7 @@ const academicListItem = /\b(?:course\w*|curricul\w*|syllabus|lesson\w*|ders\w*|
 const maxRequests = 36;
 const maxTotalBytes = 5_500_000;
 const maxBodyBytes = 625_000;
+const maxOfficialPageBytes = 850_000;
 const deadlineMs = 14_000;
 const perRequestMs = 3_300;
 const relevantPath = /\b(?:campus|kampus\w*|yerleske\w*|sks|life|student\w*|ogrenci\w*|research|arastirma|infrastructure|altyapi|facilities|tesisler|giris\w*|innovation|inovasyon|teknoloji|technology transfer|tto|onderwijs|onderzoek\w*|innovatie\w*|ondernemerschap|studievoorlichting|praktische zaken|faculteiten|entrepreneurship)\b/;
@@ -348,6 +349,7 @@ export async function campusSources(rootDomain, fetcher = fetch, officialSeeds =
   const robots = new Map();
   const queued = new Map();
   const fetched = new Set();
+  const officialPages = new Set();
   const result = new Map();
   let parkHost = null;
   let accessible = false;
@@ -459,7 +461,8 @@ export async function campusSources(rootDomain, fetcher = fetch, officialSeeds =
     fetched.add(routeKey(url));
     const rules=await robotFor(url);
     if (!allowed(url,rules.rules)) return;
-    const file=await read(url,maxBodyBytes,true);
+    const allowance = officialPages.has(routeKey(url)) ? maxOfficialPageBytes : maxBodyBytes;
+    const file=await read(url,allowance,true);
     if (!file || !/<(?:html|body|title|main)\b/i.test(file.text)) return;
     fetched.add(routeKey(file.url));
     accessible=true;
@@ -527,7 +530,11 @@ export async function campusSources(rootDomain, fetcher = fetch, officialSeeds =
   // Supplemental primary links nominate pages only. Domain, robots, byte limits
   // and the usual independent evidence checks still apply to every response.
   for (const href of [...new Set(officialSeeds)].slice(0,6)) {
-    if (typeof href === "string" && /^https:\/\//iu.test(href)) enqueue(href,root,"",1,false,22);
+    if (typeof href !== "string" || !/^https:\/\//iu.test(href)) continue;
+    const page = within(href,root,domain);
+    if (!page) continue;
+    officialPages.add(routeKey(page));
+    enqueue(page.href,root,"",1,false,22);
   }
   const rootRules=await robotFor(root);
   await Promise.all([visit(root,0),sitemap(rootRules.sitemaps[0]??new URL("/sitemap.xml",root).href)]);

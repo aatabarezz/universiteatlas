@@ -198,3 +198,18 @@ test("accepts an institution-operated GPU cluster and deployed hardware in an of
     assert.ok(result.sources.some(source => source.specialty === "gpu" && source.verified));
   }
 });
+
+test("allows a larger bounded response for a prevalidated official source", async () => {
+  async function fetcher(url) {
+    const {pathname} = new URL(url);
+    if (pathname === "/robots.txt") return new Response("User-agent: *\nAllow: /");
+    if (pathname === "/") return html('<a href="/high-performance-computing">Research computing</a>');
+    if (pathname === "/high-performance-computing") return html(`<h1>High performance computing</h1>
+      <p>The faculty's own GPU cluster is available.</p><script>${"x".repeat(700_000)}</script>`);
+    return new Response(null, {status:404});
+  }
+  const ordinary = await campusSources("example.edu", fetcher);
+  const sourced = await campusSources("example.edu", fetcher, [bare + "/high-performance-computing"]);
+  assert.equal(ordinary.sources.some(source => source.specialty === "gpu"), false);
+  assert.ok(sourced.sources.some(source => source.specialty === "gpu" && source.verified));
+});
